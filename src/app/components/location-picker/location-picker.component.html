@@ -1,0 +1,50 @@
+<!-- location-picker.component.html -->
+<div class="location-picker-container">
+  <div class="map-header">
+    <h3>Konum Seçin</h3>
+    
+    <!-- Loading durumu -->
+    <div *ngIf="isLoadingLocation" class="loading-container">
+      <div class="spinner"></div>
+      <p>Konumunuz alınıyor...</p>
+    </div>
+    
+ 
+  </div>
+
+  <!-- Harita container -->
+  <div id="map" class="map-container"></div>
+
+  <!-- Kontrol butonları -->
+  <div class="map-controls">
+    <button 
+      class="btn btn-info"
+      (click)="getCurrentUserLocation()"
+      [disabled]="isLoadingLocation"
+      title="Mevcut konumumu seç">
+      📍 Mevcut Konumum
+    </button>
+    
+    <button 
+      class="btn btn-primary" 
+      (click)="confirmLocation()" 
+      [disabled]="!selectedLocation || isLoadingLocation">
+      ✓ Konumu Onayla
+    </button>
+    
+    <button 
+      class="btn btn-secondary" 
+      (click)="clearLocation()"
+      [disabled]="isLoadingLocation">
+      🗑️ Temizle
+    </button>
+  </div>
+
+  <!-- Kullanım talimatları -->
+  <div class="instructions">
+    <small>
+      💡 <strong>Nasıl kullanılır:</strong> Harita üzerinde istediğiniz konuma tıklayarak konum seçebilirsiniz. 
+      Mavi nokta mevcut konumunuzu, yeşil işaretçi ise seçtiğiniz konumu gösterir.
+    </small>
+  </div>
+</div>

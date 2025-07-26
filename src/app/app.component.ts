@@ -1,12 +1,20 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { AfterViewInit, Component, ViewChild, ViewContainerRef } from '@angular/core';
+import { ToastrService } from './services/toastr.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  standalone: false
 })
-export class AppComponent {
-  title = 'AutoParkingClient';
+
+export class AppComponent implements AfterViewInit {
+   title = 'user-management';
+  @ViewChild('toastContainer', { read: ViewContainerRef }) toastContainer!: ViewContainerRef;
+
+  constructor(private toastrService: ToastrService) {}
+
+  ngAfterViewInit() {
+     console.log('toastContainer:', this.toastContainer);
+    this.toastrService.setRootViewContainerRef(this.toastContainer);
+  }
 }

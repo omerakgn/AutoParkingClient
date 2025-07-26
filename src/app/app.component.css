@@ -1,0 +1,56 @@
+:root {
+  --primary-color: #3498db;
+  --secondary-color: #95a5a6;
+  --danger-color: #e74c3c;
+  --success-color: #2ecc71;
+  --text-color: #2c3e50;
+  --light-gray: #f8f9fa;
+}
+
+body {
+  background-color: var(--light-gray);
+  color: var(--text-color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding-top: 200px; /* Adjust this value to match the height of your navbar */
+}
+
+.container {
+  margin-top: 200px; /* Adjust this value to match the height of the navbar */
+  min-height: calc(100vh - 80px); /* Adjust this value as needed */
+  width: 100%;
+}
+
+/* Animation classes */
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Add this line to create space below the navbar */
+.container {
+  margin-top: 120px; /* Adjust this value as needed */
+}
+
+
+.toast-wrapper {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.toast-wrapper app-toastr {
+  pointer-events: auto;
+  display: block;
+}

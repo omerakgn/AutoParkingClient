@@ -1,0 +1,79 @@
+<!-- Güncellenmiş Modern Navbar -->
+<nav class="navbar navbar-expand-lg modern-navbar">
+    <div class="container-fluid">
+      <a class="navbar-brand" routerLink="">
+        <i><img src="../../../assets/cardImgBlue.png" style="width: 30px;"> <img></i>
+        <h2>BeePark</h2>
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        
+            <li class="nav-item" *ngIf="authService.isAuthenticated">
+              <a class="nav-link active" routerLink="autopark">
+                <i class="fas fa-parking nav-icon"></i>
+                Otoparklar
+              </a>
+            </li>
+            
+           
+            
+            
+            <li class="nav-item dropdown" *ngIf="!authService.isAuthenticated">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fas fa-sign-in-alt nav-icon"></i>
+                Giriş Yap
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" routerLink="login">
+                  <i class="fas fa-user me-2"></i>Giriş Yap
+                </a></li>
+                <li><a class="dropdown-item" routerLink="userregister">
+                  <i class="fas fa-user-plus me-2"></i>Kayıt Ol
+                </a></li>
+              </ul>
+            </li>
+            
+            <li class="nav-item dropdown" *ngIf="authService.isAuthenticated">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fas fa-user-circle nav-icon"></i>
+                Hesabım
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item disabled" routerLink="">
+                  <i class="fas fa-user-edit me-2"></i>Profil
+                </a></li>
+                <li><a class="dropdown-item" style="cursor:pointer" (click)="signOut()">
+                  <i class="fas fa-sign-out-alt me-2"></i>Çıkış Yap
+                </a></li>
+              </ul>
+            </li>
+             <!-- ✅ Tema Switch Ekleyin -->
+            <li class="nav-item theme-switch-item">
+              <div class="theme-toggle-container" [attr.data-tooltip]="isDark ? 'Açık temaya geç' : 'Koyu temaya geç'">
+                <span class="theme-label">
+                  <i class="fas fa-sun theme-icon" [class.active]="!isDark"></i>
+                </span>
+                <label class="theme-switch">
+                  <input 
+                    type="checkbox" 
+                    [(ngModel)]="isDark"
+                    (change)="onThemeToggle()"
+                    aria-label="Koyu tema açık/kapalı"
+                  >
+                  <span class="theme-slider"></span>
+                </label>
+                <span class="theme-label">
+                  <i class="fas fa-moon theme-icon" [class.active]="isDark"></i>
+                </span>
+              </div>
+            </li>
+         
+        </ul>
+      </div>
+    </div>
+</nav>

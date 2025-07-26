@@ -1,0 +1,483 @@
+/* Modern Navbar with CSS Variables Theme Support */
+.modern-navbar {
+    height: 80px;
+    background: var(--bg-primary-alpha) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md) !important;
+    position: fixed !important;
+    top: 0 !important;
+    width: 100% !important;
+    z-index: 1030 !important;
+    padding: 0 2rem !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modern-navbar.scrolled {
+    background: var(--bg-primary-solid) !important;
+    box-shadow: var(--shadow-lg) !important;
+    height: 70px;
+}
+
+/* Brand Styling */
+.navbar-brand {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700 !important;
+    font-size: 1.75rem !important;
+    color: var(--accent-color) !important;
+    text-decoration: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    transition: all 0.3s ease !important;
+    position: relative;
+}
+
+.navbar-brand h2 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.navbar-brand::before {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+    transition: width 0.3s ease;
+}
+
+.navbar-brand:hover {
+    color: var(--accent-hover) !important;
+    transform: translateY(-1px);
+}
+
+.navbar-brand:hover::before {
+    width: 100%;
+}
+
+.brand-icon {
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover .brand-icon {
+    transform: scale(1.1);
+}
+
+/* Navigation Links */
+.nav-link {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 500 !important;
+    color: var(--text-secondary) !important;
+    margin: 0 0.25rem !important;
+    padding: 0.75rem 1.25rem !important;
+    border-radius: 12px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    text-decoration: none !important;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--accent-color) !important;
+    background: var(--accent-light) !important;
+    transform: translateY(-1px);
+}
+
+.nav-link:hover::before {
+    width: 80%;
+}
+
+.nav-link.active {
+    color: var(--accent-color) !important;
+    background: var(--accent-light) !important;
+    font-weight: 600 !important;
+}
+
+.nav-link.active::before {
+    width: 80%;
+}
+
+/* Icon Styling */
+.nav-icon {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover .nav-icon {
+    transform: scale(1.1);
+}
+
+/* Dropdown Styles */
+.dropdown-menu {
+    border: none !important;
+    background: var(--bg-primary-alpha) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-lg) !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 0 !important;
+    margin-top: 0.5rem !important;
+    min-width: 200px !important;
+    animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid var(--border-color) !important;
+}
+
+.dropdown-item {
+    padding: 0.75rem 1.5rem !important;
+    color: var(--text-primary) !important;
+    transition: all 0.2s ease !important;
+    font-weight: 500 !important;
+    border-radius: 0 !important;
+    position: relative;
+    overflow: hidden;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.dropdown-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+    transition: width 0.3s ease;
+    z-index: -1;
+}
+
+.dropdown-item:hover {
+    background: transparent !important;
+    color: white !important;
+    transform: translateX(5px);
+}
+
+.dropdown-item:hover::before {
+    width: 100%;
+}
+
+.dropdown-item.disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+}
+
+.dropdown-item.disabled:hover {
+    transform: none !important;
+    color: var(--text-primary) !important;
+}
+
+.dropdown-item.disabled::before {
+    display: none;
+}
+
+/* Hamburger Menu */
+.navbar-toggler {
+    border: none !important;
+    padding: 0.5rem !important;
+    border-radius: 12px !important;
+    background: transparent !important;
+    transition: all 0.3s ease !important;
+    position: relative;
+    width: 45px;
+    height: 45px;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 3px var(--accent-light) !important;
+}
+
+.navbar-toggler:hover {
+    background: var(--accent-light) !important;
+}
+
+.navbar-toggler-icon {
+    width: 1.5em !important;
+    height: 1.5em !important;
+    /* CSS Variables kullanarak dinamik ikon rengi */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgb(37, 99, 235)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+/* Mobile Styles */
+@media (max-width: 991px) {
+    .modern-navbar {
+        padding: 1rem !important;
+    }
+
+    .navbar-collapse {
+        background: var(--bg-primary-solid) !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 1.5rem !important;
+        border-radius: 12px !important;
+        margin-top: 1rem !important;
+        box-shadow: var(--shadow-lg) !important;
+        border: 1px solid var(--border-color) !important;
+    }
+
+    .nav-link {
+        margin: 0.25rem 0 !important;
+        padding: 1rem 1.25rem !important;
+    }
+
+    .dropdown-menu {
+        position: static !important;
+        float: none !important;
+        width: 100% !important;
+        margin-top: 0 !important;
+        background: var(--accent-light) !important;
+        box-shadow: none !important;
+        border-radius: 8px !important;
+        margin-left: 1rem !important;
+        border: 1px solid var(--border-color) !important;
+    }
+
+    .navbar-brand h2 {
+        font-size: 1.5rem;
+    }
+
+    .brand-icon {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* Animations */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Container Adjustments */
+.container-fluid {
+    max-width: 1440px !important;
+    margin: 0 auto !important;
+}
+/* navbar.component.css - Mevcut CSS'inizin altına ekleyin */
+
+/* ✅ Theme Switch Styles */
+.theme-switch-item {
+  display: flex;
+  align-items: center;
+  margin: 0 0.5rem;
+}
+
+.theme-toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  background: var(--accent-light);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.theme-toggle-container:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: var(--accent-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.theme-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.theme-icon {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+}
+
+/* Switch Styles */
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 3rem;
+  height: 1.5rem;
+}
+
+.theme-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.theme-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  transition: all 0.3s ease;
+  border-radius: 1rem;
+}
+
+.theme-slider:before {
+  position: absolute;
+  content: "";
+  height: 1rem;
+  width: 1rem;
+  left: 2px;
+  bottom: 2px;
+  background: var(--accent-color);
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Checked State */
+input:checked + .theme-slider {
+  background: var(--accent-color);
+  border-color: var(--accent-hover);
+}
+
+input:checked + .theme-slider:before {
+  transform: translateX(1.5rem);
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Focus State */
+input:focus + .theme-slider {
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+/* Icon Animation */
+.theme-toggle-container:has(input:checked) .fa-moon {
+  color: var(--accent-color);
+  transform: scale(1.1);
+}
+
+.theme-toggle-container:has(input:not(:checked)) .fa-sun {
+  color: var(--warning-color);
+  transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .theme-switch-item {
+    order: -1;
+    margin: 0.5rem 0;
+    justify-content: center;
+  }
+  
+  .theme-toggle-container {
+    background: var(--bg-primary);
+    padding: 0.75rem;
+    border-radius: var(--radius-lg);
+  }
+}
+
+@media (max-width: 576px) {
+  .theme-toggle-container {
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+  
+  .theme-label {
+    width: 2rem;
+    height: 2rem;
+  }
+  
+  .theme-icon {
+    font-size: 1rem;
+  }
+  
+  .theme-switch {
+    width: 3.5rem;
+    height: 2rem;
+  }
+  
+  .theme-slider:before {
+    height: 1.5rem;
+    width: 1.5rem;
+  }
+  
+  input:checked + .theme-slider:before {
+    transform: translateX(1.5rem);
+  }
+}
+
+/* Animation Enhancement */
+@keyframes themeSwitch {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.theme-toggle-container:active {
+  animation: themeSwitch 0.2s ease;
+}
+
+/* Accessibility */
+.theme-switch input:focus-visible + .theme-slider {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* Tooltip - Optional */
+.theme-toggle-container::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: -2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+}
+
+.theme-toggle-container:hover::after {
+  opacity: 1;
+}

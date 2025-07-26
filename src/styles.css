@@ -1,1 +1,168 @@
-/* You can add global styles to this file, and also import other style files */
+/* styles.css - Düzeltilmiş tema öncelikleri */
+
+:root {
+  /* Light Theme Colors - Varsayılan */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #f1f5f9;
+  --bg-primary-alpha: rgba(255, 255, 255, 0.95);
+  --bg-primary-solid: rgba(255, 255, 255, 0.98);
+  
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  
+  --border-color: #e5e7eb;
+  --border-hover: #d1d5db;
+  --border-focus: #2563eb;
+  
+  --accent-color: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: rgba(37, 99, 235, 0.1);
+  
+  --success-color: #10b981;
+  --success-bg: #f0fdf4;
+  --error-color: #ef4444;
+  --error-bg: #fef2f2;
+  
+  --warning-color: #f59e0b;
+  --warning-bg: #fef3c7;
+  
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+}
+
+/* 🌙 MANUEL KOYU TEMA - En yüksek öncelik */
+.dark-theme {
+    --bg-primary: #1f2937 !important;
+    --bg-secondary: #111827 !important;
+    --bg-tertiary: #0f172a !important;
+    --bg-primary-alpha: rgba(31, 41, 55, 0.95) !important;
+    --bg-primary-solid: rgba(31, 41, 55, 0.98) !important;
+    
+    --text-primary: #f9fafb !important;
+    --text-secondary: #d1d5db !important;
+    --text-muted: #9ca3af !important;
+    
+    --border-color: #4b5563 !important;
+    --border-hover: #6b7280 !important;
+    --border-focus: #3b82f6 !important;
+    
+    --accent-color: #3b82f6 !important;
+    --accent-hover: #2563eb !important;
+    --accent-light: rgba(59, 130, 246, 0.15) !important;
+    
+    --success-color: #34d399 !important;
+    --success-bg: #022c22 !important;
+    --error-color: #f87171 !important;
+    --error-bg: #450a0a !important;
+    --warning-color: #fbbf24 !important;
+    --warning-bg: #451a03 !important;
+    
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3) !important;
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.4) !important;
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 🌞 MANUEL AÇIK TEMA - .dark-theme sınıfını ezer */
+.light-theme {
+    --bg-primary: #ffffff !important;
+    --bg-secondary: #f8fafc !important;
+    --bg-tertiary: #f1f5f9 !important;
+    --bg-primary-alpha: rgba(255, 255, 255, 0.95) !important;
+    --bg-primary-solid: rgba(255, 255, 255, 0.98) !important;
+    
+    --text-primary: #1f2937 !important;
+    --text-secondary: #6b7280 !important;
+    --text-muted: #9ca3af !important;
+    
+    --border-color: #e5e7eb !important;
+    --border-hover: #d1d5db !important;
+    --border-focus: #2563eb !important;
+    
+    --accent-color: #2563eb !important;
+    --accent-hover: #1d4ed8 !important;
+    --accent-light: rgba(37, 99, 235, 0.1) !important;
+    
+    --success-color: #10b981 !important;
+    --success-bg: #f0fdf4 !important;
+    --error-color: #ef4444 !important;
+    --error-bg: #fef2f2 !important;
+    
+    --warning-color: #f59e0b !important;
+    --warning-bg: #fef3c7 !important;
+    
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Global base styles */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+.toastr-global-wrapper {
+  position: fixed !important;
+  top: 20px !important;
+  right: 20px !important;
+  z-index: 999999 !important;
+  pointer-events: none !important;
+  max-width: 500px !important;
+}
+
+.toastr-global-wrapper app-toastr {
+  pointer-events: auto !important;
+  display: block !important;
+  position: relative !important;
+  margin-bottom: 12px !important;
+}
+
+/* Toastr Component Override */
+app-toastr {
+  position: relative !important;
+  z-index: 999999 !important;
+  display: block !important;
+}
+
+/* Toastr Animation */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+app-toastr .toastr-container {
+  animation: slideInRight 0.3s ease-out;
+}
+
+/* Responsive Toastr */
+@media (max-width: 640px) {
+  .toastr-global-wrapper {
+    top: 10px !important;
+    right: 10px !important;
+    left: 10px !important;
+    max-width: none !important;
+  }
+  
+  app-toastr .toastr-container {
+    min-width: auto !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+}

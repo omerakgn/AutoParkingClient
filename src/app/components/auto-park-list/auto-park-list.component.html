@@ -1,0 +1,49 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4" style="margin-top: 30px;">
+    <button class="btn btn-primary" routerLink="/autopark/new" style="padding: 10px 20px;">
+      Yeni Otopark Ekle
+    </button>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">
+    {{ error }}
+  </div>
+
+  <div *ngIf="loading" class="text-center">
+    <ngx-spinner name="s1" type="square-jelly-box"></ngx-spinner>
+  </div>
+
+  <div class="auto-park-list">
+    <ng-container *ngIf="autoParks && autoParks.length > 0">
+      <div *ngFor="let park of autoParks" class="card shadow-sm mb-3">
+        <div class="card-body">
+          <h3>{{ park?.info?.name }}</h3>
+          <div class="auto-park-info">
+            <p><strong>Adres:</strong> {{ park?.info?.address || 'Adres yok' }}</p>
+            <p><strong>Toplam Alan:</strong> {{ park?.info?.totalSpots || 0 }}</p>
+            <p><strong>Mevcut Alan:</strong> {{ park?.info?.availableSpots || 0 }}</p>
+            <p>
+              <strong>Durum:</strong> 
+              <span [ngClass]="{'status-active': park?.info?.isActive, 'status-inactive': !park?.info?.isActive}">
+                {{ park?.info?.isActive ? 'Kullanılabilir' : 'Kullanım dışı' }}
+              </span>
+            </p>
+            <p><strong>Oluşturulma Tarihi:</strong> {{ park?.info?.createdAt | date:'medium' }}</p>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-secondary" (click)="onEditClick(park)">
+              Düzenle
+            </button>
+            <button class="btn btn-danger" (click)="toggleStatus(park)">
+              {{ park?.info?.isActive ? 'Kullanım dışı' : 'Kullanılabilir' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+
+  <div *ngIf="!loading && (!autoParks || autoParks.length === 0)" class="text-center p-4 rounded">
+    No auto parks found.
+  </div>
+</div> 

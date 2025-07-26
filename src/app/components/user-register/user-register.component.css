@@ -1,0 +1,719 @@
+/* CSS Variables ile Tam Tema Desteği - Form/Utility Styles */
+
+/* Temel Reset ve Global Stiller */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--bg-secondary);
+}
+
+/* Layout Utilities */
+.min-h-screen {
+    min-height: 100vh;
+}
+
+.bg-gradient-to-br {
+    background: linear-gradient(to bottom right, var(--bg-secondary), var(--bg-tertiary));
+}
+
+.from-blue-50 {
+    background: var(--bg-secondary);
+}
+
+.to-indigo-100 {
+    background: var(--bg-tertiary);
+}
+
+.py-12 {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.max-w-2xl {
+    max-width: 34rem;
+}
+
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Card Styles */
+.bg-white {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+}
+
+.rounded-2xl {
+    border-radius: 1rem;
+}
+
+.shadow-xl {
+    box-shadow: var(--shadow-lg);
+}
+
+.overflow-hidden {
+    overflow: hidden;
+}
+
+/* Header Styles */
+.bg-gradient-to-r {
+    background: linear-gradient(to right, var(--accent-color), var(--accent-hover));
+}
+
+.from-blue-600 {
+    background: var(--accent-color);
+}
+
+.to-indigo-600 {
+    background: var(--accent-hover);
+}
+
+.px-8 {
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+.py-6 {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+}
+
+.p-8 {
+    padding: 2rem;
+}
+
+.flex {
+    display: flex;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.space-x-3 > * + * {
+    margin-left: 0.75rem;
+}
+
+.space-y-6 > * + * {
+    margin-top: 1.5rem;
+}
+
+.space-y-4 > * + * {
+    margin-top: 1rem;
+}
+
+.text-2xl {
+    font-size: 1.5rem;
+    line-height: 2rem;
+}
+
+.text-lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+}
+
+.text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+
+.text-xs {
+    font-size: 0.75rem;
+    line-height: 1rem;
+}
+
+.font-bold {
+    font-weight: 700;
+}
+
+.font-semibold {
+    font-weight: 600;
+}
+
+.font-medium {
+    font-weight: 500;
+}
+
+/* ✅ Text Color Classes - CSS Variables */
+.text-white {
+    color: white;
+}
+
+.text-gray-800 {
+    color: var(--text-primary);
+}
+
+.text-gray-700 {
+    color: var(--text-primary);
+}
+
+.text-gray-600 {
+    color: var(--text-secondary);
+}
+
+.text-gray-500 {
+    color: var(--text-secondary);
+}
+
+.text-gray-400 {
+    color: var(--text-muted);
+}
+
+.text-blue-100 {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.text-red-500 {
+    color: var(--error-color);
+}
+
+.text-green-500 {
+    color: var(--success-color);
+}
+
+/* Grid System */
+.grid {
+    display: grid;
+}
+
+.grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.gap-4 {
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .md\:grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ✅ Form Styles - Tamamen CSS Variables */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.form-label i {
+    width: 1rem;
+    height: 1rem;
+    margin-right: 0.5rem;
+    color: var(--text-muted);
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.form-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--accent-light);
+    border-color: var(--border-focus);
+}
+
+.form-input.error {
+    border-color: var(--error-color);
+    background-color: var(--error-bg);
+}
+
+.form-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* ✅ Error Messages - CSS Variables */
+.error-message {
+    display: none;
+    align-items: center;
+    color: var(--error-color);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+.error-message.show {
+    display: flex;
+}
+
+.error-message::before {
+    content: "⚠";
+    margin-right: 0.25rem;
+}
+
+/* ✅ File Upload Styles - CSS Variables */
+.file-upload-area {
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    background-color: var(--bg-primary);
+}
+
+.file-upload-area:hover {
+    border-color: var(--accent-color);
+    background-color: var(--accent-light);
+}
+
+.file-upload-area.error {
+    border-color: var(--error-color);
+    background-color: var(--error-bg);
+}
+
+.file-input {
+    display: none;
+}
+
+.file-label {
+    cursor: pointer;
+    display: block;
+    color: var(--text-primary);
+}
+
+.file-upload-icon {
+    width: 2rem;
+    height: 2rem;
+    color: var(--text-muted);
+    margin: 0 auto 0.5rem;
+}
+
+.file-text {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.file-info {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* ✅ Submit Button - CSS Variables */
+.submit-button {
+    width: 100%;
+    background: linear-gradient(to right, var(--accent-color), var(--accent-hover));
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    transform: scale(1);
+}
+
+.submit-button:hover {
+    background: linear-gradient(to right, var(--accent-hover), var(--accent-color));
+    transform: scale(1.02);
+    box-shadow: var(--shadow-md);
+}
+
+.submit-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--accent-light);
+}
+
+.submit-button:disabled {
+    background: var(--text-muted);
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ✅ Success Message - CSS Variables */
+.success-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1rem;
+    background-color: var(--bg-secondary);
+}
+
+.success-message.hidden {
+    display: none;
+}
+
+.check-circle {
+    width: 4rem;
+    height: 4rem;
+    background-color: var(--success-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 0 auto 1rem;
+}
+
+/* ✅ Utility Classes - CSS Variables */
+.text-center {
+    text-align: center;
+}
+
+.mb-2 {
+    margin-bottom: 0.5rem;
+}
+
+.mb-4 {
+    margin-bottom: 1rem;
+}
+
+.mb-6 {
+    margin-bottom: 1.5rem;
+}
+
+.pt-4 {
+    padding-top: 1rem;
+}
+
+.bg-blue-600 {
+    background-color: var(--accent-color);
+}
+
+.bg-blue-700 {
+    background-color: var(--accent-hover);
+}
+
+.px-6 {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.py-2 {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.rounded-lg {
+    border-radius: var(--radius-md);
+}
+
+.transition-colors {
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.w-full {
+    width: 100%;
+}
+
+.max-w-md {
+    max-width: 28rem;
+}
+
+/* ✅ Additional Button Styles */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-tertiary);
+    border-color: var(--border-hover);
+}
+
+/* ✅ Alert Components */
+.alert {
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+}
+
+.alert-success {
+    background-color: var(--success-bg);
+    color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.alert-error {
+    background-color: var(--error-bg);
+    color: var(--error-color);
+    border-color: var(--error-color);
+}
+
+.alert-info {
+    background-color: var(--accent-light);
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .px-8 {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .p-8 {
+        padding: 1.5rem;
+    }
+    
+    .text-2xl {
+        font-size: 1.25rem;
+    }
+    
+    .space-x-3 > * + * {
+        margin-left: 0.5rem;
+    }
+}
+
+/* ✅ Focus & Accessibility */
+.form-input:focus,
+.btn:focus,
+.file-upload-area:focus {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* ✅ High Contrast Mode */
+@media (prefers-contrast: high) {
+    .form-input,
+    .btn,
+    .file-upload-area {
+        border: 2px solid var(--text-primary);
+    }
+}
+
+/* ✅ Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* component.css - Mevcut CSS'inizin altına ekleyin */
+
+/* ✅ Success Message Styles */
+.success-card {
+    background: var(--bg-primary);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-lg);
+    padding: 2rem;
+    max-width: 28rem;
+    width: 100%;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+
+.success-icon {
+    background: var(--success-bg);
+    color: var(--success-color);
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.update-icon {
+    background: var(--warning-bg);
+    color: var(--warning-color);
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.success-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.success-message-text {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.success-description {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.success-button {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.success-button:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ✅ Form Card Styles */
+.form-card {
+    background: var(--bg-primary);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.form-header {
+    background: linear-gradient(to right, var(--accent-color), var(--accent-hover));
+    padding: 1.5rem 2rem;
+}
+
+.form-header-content {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.form-header-icon {
+    color: white;
+    font-size: 1.5rem;
+}
+
+.form-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+}
+
+.form-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+}
+
+.form-body {
+    padding: 2rem;
+}
+
+/* ✅ Form Layout */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .form-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ✅ File Section */
+.file-section {
+    margin-top: 1.5rem;
+}
+
+.file-section-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+/* ✅ Submit Section */
+.submit-section {
+    padding-top: 1rem;
+}
+
+/* ✅ Component Host */
+:host {
+    display: block;
+    background-color: var(--bg-secondary);
+    min-height: 100vh;
+}
+
+/* ✅ Spinner Override */
+::ng-deep ngx-spinner .overlay {
+    background-color: rgba(0, 0, 0, 0.6) !important;
+}
+
+::ng-deep ngx-spinner p {
+    color: var(--text-primary) !important;
+}
+
+/* ✅ Responsive */
+@media (max-width: 768px) {
+    .form-header {
+        padding: 1rem 1.5rem;
+    }
+    
+    .form-body {
+        padding: 1.5rem;
+    }
+    
+    .success-card {
+        padding: 1.5rem;
+        margin: 0 1rem;
+    }
+}

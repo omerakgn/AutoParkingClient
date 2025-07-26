@@ -1,0 +1,1914 @@
+/* auto-park-form.component.css - KOMPLE STİLLER */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #1d4ed8 100%);
+    min-height: 100vh;
+    padding: 1rem;
+    line-height: 1.6;
+}
+
+.form-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    padding: clamp(2rem, 4vw, 3rem);
+    position: relative;
+    overflow: hidden;
+}
+
+.form-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #1e40af, #1d4ed8);
+    border-radius: 20px 20px 0 0;
+}
+
+/* Progress Bar */
+.progress-bar-container {
+    margin-bottom: 2rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 50px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1e40af, #1d4ed8);
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 50px;
+    position: relative;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Step Indicators */
+.step-indicators {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.step-indicator {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid transparent;
+    font-weight: 500;
+    color: #6c757d;
+    min-width: 0;
+    flex: 1;
+}
+
+.step-indicator:hover {
+    background: #e9ecef;
+    transform: translateY(-2px);
+}
+
+.step-indicator.active {
+    background: linear-gradient(135deg, #1e40af, #1d4ed8);
+    color: white;
+    border-color: #1e40af;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(30, 64, 175, 0.3);
+}
+
+.step-indicator.completed {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border-color: #10b981;
+}
+
+/* Step Indicators - Ücretsiz adım için */
+.step-indicator.skipped {
+    background: #f8f9fa;
+    border: 2px dashed #dee2e6;
+    color: #6c757d;
+    opacity: 0.7;
+    font-style: italic;
+}
+
+.step-indicator.skipped .step-skipped-text {
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+.step-indicator.skipped:hover {
+    cursor: not-allowed !important;
+    background: #f8f9fa;
+    transform: none;
+}
+
+/* Form Steps */
+.form-step {
+    display: none;
+    animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-step.active {
+    display: block;
+}
+
+@keyframes slideIn {
+    from { 
+        opacity: 0; 
+        transform: translateX(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateX(0); 
+    }
+}
+
+h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: #1f2937;
+    text-align: center;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #1e40af, #1d4ed8);
+    border-radius: 2px;
+}
+
+/* Alert Stilleri */
+.alert {
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.alert-info {
+    color: #0c5460;
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+}
+
+.alert-warning {
+    color: #856404;
+    background-color: #fff3cd;
+    border-color: #ffeaa7;
+}
+
+.alert h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.alert p {
+    margin-bottom: 10px;
+}
+
+.alert ul {
+    margin-bottom: 0;
+    padding-left: 20px;
+}
+
+.alert li {
+    margin-bottom: 5px;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #374151;
+    font-size: 0.95rem;
+}
+
+input[type='text'],
+input[type='number'],
+input[type='time'],
+input[type='file'] {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: #fff;
+    color: #1f2937;
+}
+
+input[type='text']:focus,
+input[type='number']:focus,
+input[type='time']:focus,
+input[type='file']:focus {
+    outline: none;
+    border-color: #1e40af;
+    box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+    transform: translateY(-1px);
+}
+
+input.error {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.error-message {
+    color: #ef4444;
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: shake 0.5s ease-in-out;
+}
+
+.error-message::before {
+    content: '⚠️';
+    font-size: 0.75rem;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.form-group.error label {
+    color: #ef4444;
+}
+
+.help-text {
+    color: #6c757d;
+    font-size: 12px;
+    display: block;
+    margin-top: 4px;
+    font-style: italic;
+}
+
+/* Form Rows */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ============================================
+   LOCATION PICKER WRAPPER STİLLERİ
+   ============================================ */
+
+/* LOCATION PICKER WRAPPER - Form içinde özel düzenleme */
+.location-picker-wrapper {
+    margin: 25px 0 30px 0;
+    clear: both;
+    width: 100%;
+    position: relative;
+    min-height: 500px; /* Minimum yükseklik garantisi */
+}
+
+.location-picker-wrapper .form-group {
+    margin-bottom: 0;
+}
+
+.location-picker-wrapper label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #374151;
+    font-size: 0.95rem;
+}
+
+/* Location Picker Component Wrapper */
+.location-picker-wrapper app-location-picker {
+    display: block;
+    width: 100%;
+    min-height: 500px;
+    position: relative;
+}
+
+/* Form içinde Leaflet harita düzeltmeleri - KRİTİK */
+.location-picker-wrapper ::ng-deep .location-picker-container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0;
+    background: #fff;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 2px solid #e5e7eb;
+    min-height: 500px;
+}
+
+.location-picker-wrapper ::ng-deep .map-section {
+    margin-bottom: 16px;
+    position: relative;
+    width: 100%;
+    min-height: 450px; /* Sabit minimum yükseklik */
+}
+
+.location-picker-wrapper ::ng-deep .map-container {
+    position: relative;
+    width: 100% !important;
+    height: 450px !important;
+    min-height: 450px !important;
+    border: 2px solid #dee2e6;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #f8f9fa;
+}
+
+.location-picker-wrapper ::ng-deep .map-element {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 450px !important;
+    position: relative;
+    z-index: 1;
+    display: block;
+}
+
+/* LEAFLET CSS DÜZELTMELERİ - EN KRİTİK KISIM */
+/* Bu düzeltmeler Leaflet'in form içinde çalışması için zorunlu */
+
+.location-picker-wrapper ::ng-deep .leaflet-container {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 450px !important;
+    background: #ffffff !important;
+    border-radius: 4px;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* Leaflet pane düzeltmeleri */
+.location-picker-wrapper ::ng-deep .leaflet-map-pane {
+    width: 100% !important;
+    height: 100% !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-tile-pane {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-overlay-pane {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Tile container düzeltmeleri */
+.location-picker-wrapper ::ng-deep .leaflet-tile-container {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-tile {
+    max-width: none !important;
+    max-height: none !important;
+    width: 256px !important;
+    height: 256px !important;
+    position: absolute !important;
+}
+
+/* Leaflet kontrolleri */
+.location-picker-wrapper ::ng-deep .leaflet-control-container {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-top,
+.location-picker-wrapper ::ng-deep .leaflet-bottom {
+    position: absolute !important;
+    z-index: 1000 !important;
+    pointer-events: none !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-left {
+    left: 0 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-right {
+    right: 0 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-top {
+    top: 0 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-bottom {
+    bottom: 0 !important;
+}
+
+/* Zoom kontrolleri */
+.location-picker-wrapper ::ng-deep .leaflet-control-zoom {
+    margin-left: 13px !important;
+    margin-top: 13px !important;
+    pointer-events: auto !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-control-zoom a {
+    background: #fff !important;
+    border: 1px solid #ccc !important;
+    color: #333 !important;
+    transition: all 0.2s ease !important;
+    width: 30px !important;
+    height: 30px !important;
+    line-height: 30px !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    display: block !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-control-zoom a:hover {
+    background: #f8f9fa !important;
+    border-color: #007bff !important;
+}
+
+/* Loading durumu */
+.location-picker-wrapper ::ng-deep .map-loading {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(248, 249, 250, 0.95) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 2000 !important;
+    border-radius: 4px !important;
+}
+
+/* Adres arama bölümü */
+.location-picker-wrapper ::ng-deep .address-search-section {
+    margin-bottom: 16px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+}
+
+.location-picker-wrapper ::ng-deep .search-input-container {
+    display: flex;
+    gap: 8px;
+}
+
+.location-picker-wrapper ::ng-deep .search-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.location-picker-wrapper ::ng-deep .btn-search {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Manuel koordinat girişi */
+.location-picker-wrapper ::ng-deep .manual-input-section {
+    margin-bottom: 16px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+}
+
+.location-picker-wrapper ::ng-deep .coordinate-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.location-picker-wrapper ::ng-deep .coordinate-input {
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: 'Courier New', monospace;
+}
+
+/* Error mesajları */
+.location-picker-wrapper .error-message {
+    color: #ef4444;
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.location-picker-wrapper .error-message::before {
+    content: '⚠️';
+    font-size: 0.75rem;
+}
+
+/* Form içinde error durumu */
+.location-picker-wrapper.error ::ng-deep .location-picker-container {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+/* Z-index sorunları için - Leaflet için gerekli */
+.location-picker-wrapper ::ng-deep .leaflet-pane {
+    z-index: auto !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-tile-pane {
+    z-index: 1 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-overlay-pane {
+    z-index: 2 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-shadow-pane {
+    z-index: 3 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-marker-pane {
+    z-index: 4 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-tooltip-pane {
+    z-index: 5 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-popup-pane {
+    z-index: 6 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-control-pane {
+    z-index: 7 !important;
+}
+
+/* Form validation durumu için ek stiller */
+.form-group.error .location-picker-wrapper ::ng-deep .location-picker-container {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+/* ============================================
+   LEAFLET MARKER DÜZELTMELERİ - YENİ EKLENEN
+   ============================================ */
+
+/* Marker iconları için gerekli düzeltmeler */
+.location-picker-wrapper ::ng-deep .leaflet-marker-icon {
+    display: block !important;
+    position: absolute !important;
+    z-index: 1000 !important;
+    pointer-events: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Marker shadow'ları */
+.location-picker-wrapper ::ng-deep .leaflet-marker-shadow {
+    display: block !important;
+    position: absolute !important;
+    z-index: 999 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Marker pane'in z-index'ini artır */
+.location-picker-wrapper ::ng-deep .leaflet-marker-pane {
+    z-index: 600 !important;
+    position: relative !important;
+}
+
+/* Shadow pane */
+.location-picker-wrapper ::ng-deep .leaflet-shadow-pane {
+    z-index: 500 !important;
+    position: relative !important;
+}
+
+/* Retina display için */
+.location-picker-wrapper ::ng-deep .leaflet-marker-icon.leaflet-retina {
+    background-image: url('https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon-2x.png') !important;
+}
+
+
+
+.location-picker-wrapper ::ng-deep .custom-marker::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) rotate(45deg) !important;
+    width: 10px !important;
+    height: 10px !important;
+    background: #ffffff !important;
+    border-radius: 50% !important;
+}
+
+/* Popup ve tooltip z-index düzeltmeleri */
+.location-picker-wrapper ::ng-deep .leaflet-popup-pane {
+    z-index: 700 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-tooltip-pane {
+    z-index: 650 !important;
+}
+
+/* Genel z-index hiyerarşisi düzeltmesi */
+.location-picker-wrapper ::ng-deep .leaflet-pane {
+    position: relative !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-tile-pane {
+    z-index: 100 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-overlay-pane {
+    z-index: 200 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-shadow-pane {
+    z-index: 500 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-marker-pane {
+    z-index: 600 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-tooltip-pane {
+    z-index: 650 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-popup-pane {
+    z-index: 700 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-control-pane {
+    z-index: 800 !important;
+}
+
+/* Dragging sırasında marker görünürlüğü */
+.location-picker-wrapper ::ng-deep .leaflet-marker-dragging {
+    z-index: 1500 !important;
+    opacity: 0.8 !important;
+}
+
+/* Marker'ların üzerine gelince cursor pointer */
+.location-picker-wrapper ::ng-deep .leaflet-marker-icon {
+    cursor: pointer !important;
+}
+
+/* Marker animasyonları için */
+.location-picker-wrapper ::ng-deep .leaflet-marker-icon {
+    transition: all 0.2s ease !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-marker-icon:hover {
+    transform: scale(1.1) !important;
+    z-index: 1001 !important;
+}
+
+
+
+/* ============================================
+   LOCATION SUMMARY STİLLERİ
+   ============================================ */
+
+.location-summary {
+    margin: 20px 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #e8f5e8 0%, #f1f8e9 100%);
+    border-radius: 8px;
+    border: 2px solid #c8e6c9;
+}
+
+.location-summary h4 {
+    color: #2e7d32;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.summary-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.coordinate-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.coordinate-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.coordinate-label {
+    font-weight: 500;
+    color: #2e7d32;
+    min-width: 60px;
+}
+
+.coordinate-value {
+    font-family: 'Courier New', monospace;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid #c8e6c9;
+}
+
+.location-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.btn-outline-primary {
+    background: transparent;
+    color: #007bff;
+    border: 2px solid #007bff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: #007bff;
+    color: white;
+}
+
+.btn-outline-secondary {
+    background: transparent;
+    color: #6c757d;
+    border: 2px solid #6c757d;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+/* ============================================
+   DİĞER FORM BİLEŞENLERİ
+   ============================================ */
+
+/* CAPACITY SECTION */
+.capacity-section {
+    margin: 30px 0;
+    padding: 25px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 10px;
+    border: 2px solid #dee2e6;
+}
+
+.capacity-section h3 {
+    color: #495057;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.capacity-visual {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: white;
+    border-radius: 6px;
+    border: 1px solid #dee2e6;
+}
+
+.capacity-header h5 {
+    margin: 0 0 10px 0;
+    color: #495057;
+    font-size: 14px;
+}
+
+.capacity-bar {
+    display: flex;
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 10px;
+}
+
+.occupied-bar {
+    background: linear-gradient(90deg, #dc3545, #c82333);
+    transition: width 0.3s ease;
+}
+
+.available-bar {
+    background: linear-gradient(90deg, #28a745, #218838);
+    transition: width 0.3s ease;
+}
+
+.capacity-legend {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+.legend-color.occupied {
+    background: linear-gradient(90deg, #dc3545, #c82333);
+}
+
+.legend-color.available {
+    background: linear-gradient(90deg, #28a745, #218838);
+}
+
+.capacity-percentage {
+    text-align: center;
+    font-weight: 600;
+    color: #495057;
+}
+
+/* FINAL CHECK ALERT */
+.final-check-alert {
+    margin-top: 30px;
+}
+
+.checklist {
+    margin: 15px 0;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 8px;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 4px;
+}
+
+.checklist-item input[type="checkbox"] {
+    margin: 0;
+    transform: scale(1.2);
+}
+
+.checklist-item input[type="checkbox"]:checked {
+    accent-color: #28a745;
+}
+
+.checklist-item label {
+    margin: 0;
+    cursor: default;
+    color: #495057;
+}
+
+.warning-text {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* FEATURES SECTION ENHANCEMENTS */
+.features-intro {
+    margin-bottom: 25px;
+}
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px;
+    background-color: white;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.checkbox-item:hover {
+    border-color: #007bff;
+    background-color: #f8f9ff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.checkbox-item input[type="checkbox"] {
+    display: none;
+}
+
+.checkmark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #dee2e6;
+    border-radius: 4px;
+    background-color: white;
+    position: relative;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: all 0.3s ease;
+}
+
+.checkbox-item input[type="checkbox"]:checked + .checkmark {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.checkbox-item input[type="checkbox"]:checked + .checkmark::after {
+    content: '✓';
+    position: absolute;
+    top: -2px;
+    left: 3px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.checkbox-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.checkbox-title {
+    font-weight: 600;
+    color: #495057;
+    font-size: 14px;
+}
+
+.checkbox-description {
+    color: #6c757d;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.checkbox-item.pricing-option {
+    border-color: #ffc107;
+    background: linear-gradient(135deg, #fffbf0 0%, #fff8e1 100%);
+}
+
+.checkbox-item.pricing-option:hover {
+    border-color: #ffb300;
+    background: linear-gradient(135deg, #fff9c4 0%, #fff176 100%);
+}
+
+/* SELECTED FEATURES SUMMARY */
+.selected-features-summary {
+    margin: 25px 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #e8f5e8 0%, #f1f8e9 100%);
+    border-radius: 8px;
+    border: 2px solid #c8e6c9;
+}
+
+.selected-features-summary h4 {
+    color: #2e7d32;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.feature-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.feature-tag {
+    background-color: #4caf50;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.feature-tag-small {
+    background-color: #6c757d;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* PRICING SECTION ENHANCEMENTS */
+.pricing-intro {
+    margin-bottom: 25px;
+}
+
+.pricing-item {
+    background-color: white;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.item-title {
+    font-weight: 600;
+    color: #495057;
+    font-size: 16px;
+}
+
+/* WORKERS SECTION */
+.workers-intro {
+    margin-bottom: 25px;
+}
+
+.worker-item {
+    background-color: white;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* SPOT ITEMS */
+.spot-item {
+    background-color: white;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.slot-badges {
+    display: inline-flex;
+    gap: 5px;
+    margin-left: 10px;
+}
+
+.badge {
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.badge-charging {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.badge-disabled {
+    background-color: #17a2b8;
+    color: white;
+}
+
+.badge-normal {
+    background-color: #28a745;
+    color: white;
+}
+
+/* INLINE CHECKBOXES */
+.checkbox-item-inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    margin-right: 15px;
+}
+
+.checkbox-item-inline input[type="checkbox"] {
+    display: none;
+}
+
+.checkmark-inline {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #dee2e6;
+    border-radius: 3px;
+    background-color: white;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.checkbox-item-inline input[type="checkbox"]:checked + .checkmark-inline {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.checkbox-item-inline input[type="checkbox"]:checked + .checkmark-inline::after {
+    content: '✓';
+    position: absolute;
+    top: -3px;
+    left: 2px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.feature-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 8px;
+}
+
+.no-features-info {
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    border: 1px solid #dee2e6;
+}
+
+.text-muted {
+    color: #6c757d !important;
+}
+
+/* INFO PANEL */
+.info-panel {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.info-panel h4 {
+    margin: 0 0 1rem 0;
+    color: #495057;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.info-panel p {
+    margin: 0;
+    color: #6c757d;
+    line-height: 1.6;
+}
+
+.feature-list {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.feature-item {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 2px solid;
+}
+
+.feature-item.active {
+    background: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+
+.feature-item.inactive {
+    background: #f8d7da;
+    color: #721c24;
+    border-color: #f1b0b7;
+}
+
+.feature-note {
+    margin: 0.5rem 0 0 0;
+    color: #6c757d;
+}
+
+.feature-note a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.feature-note a:hover {
+    text-decoration: underline;
+}
+
+/* STATS PANEL */
+.stats-panel {
+    background: #e9ecef;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.stats-panel h4 {
+    margin: 0 0 1rem 0;
+    color: #495057;
+    font-size: 1.1rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.stat-label {
+    font-weight: 500;
+    color: #495057;
+}
+
+.stat-value {
+    font-weight: bold;
+    color: #007bff;
+    font-size: 1.25rem;
+}
+
+/* WARNING MESSAGES */
+.warning-message {
+    background: #fff3cd;
+    color: #856404;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    border: 1px solid #ffeaa7;
+}
+
+.warning-message a {
+    color: #856404;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.warning-message a:hover {
+    color: #533f03;
+}
+
+/* NAVIGATION BUTTONS ENHANCED */
+.navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 2px solid #e9ecef;
+    gap: 20px;
+}
+
+.step-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.step-counter {
+    font-weight: 600;
+    color: #495057;
+    font-size: 16px;
+}
+
+.progress-text {
+    font-size: 12px;
+    color: #6c757d;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d 0%, #545b62 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(108, 117, 125, 0.3);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(108, 117, 125, 0.4);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+}
+
+.btn-success:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+
+.btn-danger:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+    color: #212529;
+    box-shadow: 0 2px 8px rgba(255, 193, 7, 0.3);
+}
+
+.btn-warning:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+}
+
+/* ACTION BUTTONS */
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+/* FORM SUMMARY */
+.form-summary {
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.summary-panel {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 2px solid #dee2e6;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.summary-panel h4 {
+    color: #495057;
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.summary-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.summary-section {
+    background-color: white;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.summary-section h5 {
+    color: #495057;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.summary-section p {
+    margin: 5px 0;
+    font-size: 13px;
+    color: #6c757d;
+}
+
+/* LOADING OVERLAY */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loading-content {
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+}
+
+.loading-spinner-large {
+    font-size: 64px;
+    animation: spin 2s linear infinite;
+    margin-bottom: 20px;
+}
+
+.loading-content h3 {
+    color: #495057;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.loading-content p {
+    color: #6c757d;
+    font-size: 14px;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* EMPTY STATES */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #f8f9fa;
+    border: 2px dashed #dee2e6;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.empty-content h3 {
+    color: #6c757d;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.empty-content p {
+    color: #6c757d;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* TOAST CONTAINER */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+}
+
+/* File Input */
+input[type='file'] {
+    padding: 0.75rem;
+    border: 2px dashed #d1d5db;
+    background: #f9fafb;
+    cursor: pointer;
+}
+
+input[type='file']:hover {
+    border-color: #1e40af;
+    background: #f3f4f6;
+}
+
+/* ============================================
+   RESPONSİVE TASARIM
+   ============================================ */
+
+/* Location Picker Responsive Düzeltmeler */
+@media (max-width: 768px) {
+    .location-picker-wrapper {
+        margin: 20px 0 25px 0;
+        min-height: 400px;
+    }
+    
+    .location-picker-wrapper ::ng-deep .map-section {
+        min-height: 350px;
+    }
+    
+    .location-picker-wrapper ::ng-deep .map-container {
+        height: 350px !important;
+        min-height: 350px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .map-element {
+        min-height: 350px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .leaflet-container {
+        min-height: 350px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .coordinate-inputs {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .location-picker-wrapper ::ng-deep .search-input-container {
+        flex-direction: column;
+    }
+
+    /* Responsive marker düzeltmeleri */
+    .location-picker-wrapper ::ng-deep .leaflet-marker-icon {
+        width: 20px !important;
+        height: 33px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .leaflet-marker-shadow {
+        width: 33px !important;
+        height: 33px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .custom-marker {
+        width: 25px !important;
+        height: 25px !important;
+    }
+
+    .form-container {
+        margin: 0.5rem;
+        padding: 1.5rem;
+        border-radius: 16px;
+    }
+
+    .step-indicators {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .step-indicator {
+        flex: none;
+        justify-content: center;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .checkbox-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .navigation-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .step-info {
+        order: -1;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .summary-content {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .feature-list {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .feature-checkboxes {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .loading-content {
+        margin: 20px;
+        padding: 30px 20px;
+    }
+    
+    .empty-state {
+        padding: 30px 15px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .coordinate-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .capacity-legend {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .summary-content {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .location-actions {
+        width: 100%;
+        flex-direction: row;
+    }
+    
+    .btn-outline-primary,
+    .btn-outline-secondary {
+        flex: 1;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .location-picker-wrapper {
+        min-height: 350px;
+    }
+    
+    .location-picker-wrapper ::ng-deep .map-section {
+        min-height: 300px;
+    }
+    
+    .location-picker-wrapper ::ng-deep .map-container {
+        height: 300px !important;
+        min-height: 300px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .map-element {
+        min-height: 300px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .leaflet-container {
+        min-height: 300px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .location-picker-container {
+        padding: 12px;
+    }
+
+    /* Mobile marker düzeltmeleri */
+    .location-picker-wrapper ::ng-deep .leaflet-marker-icon {
+        width: 18px !important;
+        height: 30px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .leaflet-marker-shadow {
+        width: 30px !important;
+        height: 30px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .custom-marker {
+        width: 22px !important;
+        height: 22px !important;
+    }
+
+    .form-container {
+        padding: 1rem;
+    }
+
+    .step-indicators {
+        font-size: 0.875rem;
+    }
+
+    .btn {
+        padding: 0.875rem 1rem;
+        font-size: 0.875rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .item-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    
+    .btn-sm {
+        width: 100%;
+    }
+    
+    .checkbox-item {
+        padding: 12px;
+    }
+    
+    .form-group {
+        margin-bottom: 15px;
+    }
+}
+
+/* ============================================
+   DARK MODE DESTEĞI
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    }
+
+    .form-container {
+        background: rgba(31, 41, 55, 0.95);
+        color: #f9fafb;
+    }
+
+    h2 {
+        color: #f9fafb;
+    }
+
+    label {
+        color: #d1d5db;
+    }
+
+    input[type='text'],
+    input[type='number'],
+    input[type='time'],
+    input[type='file'] {
+        background: #374151;
+        border-color: #4b5563;
+        color: #f9fafb;
+    }
+
+    .worker-item,
+    .spot-item,
+    .pricing-item {
+        background: #374151;
+        border-color: #4b5563;
+    }
+
+    .checkbox-item {
+        background: #374151;
+        border-color: #4b5563;
+    }
+
+    .info-panel,
+    .stats-panel {
+        background: #374151;
+        border-color: #4b5563;
+    }
+
+    .stat-item {
+        background: #4b5563;
+        border-color: #6b7280;
+    }
+
+    .location-picker-wrapper ::ng-deep .location-picker-container {
+        background: #374151 !important;
+        border-color: #4b5563 !important;
+    }
+
+    .location-picker-wrapper ::ng-deep .map-container {
+        background: #4b5563 !important;
+    }
+}
+
+/* ============================================
+   ERİŞİLEBİLİRLİK
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus indicators */
+.btn:focus-visible,
+input:focus-visible {
+    outline: 2px solid #1e40af;
+    outline-offset: 2px;
+}

@@ -1,0 +1,61 @@
+<!-- login.component.html -->
+<div class="login-container">
+  <h2>Giriş Yap</h2>
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    
+    <!-- ✅ Email alanı güncellenmiş validasyonlar ile -->
+    <div class="form-group">
+      <label for="email">E-posta Adresi</label>
+      <input 
+        type="email" 
+        id="email" 
+        formControlName="email" 
+        required
+        placeholder="ornek@email.com"
+        [class.is-invalid]="submitted && f['email'].errors"
+        [class.is-valid]="!f['email'].errors && f['email'].value"
+      >
+      
+      <!-- ✅ Gelişmiş hata mesajları -->
+      <div *ngIf="emailErrors" class="error">
+        {{ emailErrors }}
+      </div>
+    </div>
+
+    <!-- ✅ Şifre alanı güncellenmiş validasyonlar ile -->
+    <div class="form-group">
+      <label for="password">Şifre</label>
+      <input 
+        type="password" 
+        id="password" 
+        formControlName="password" 
+        required
+        placeholder="En az 6 karakter"
+        [class.is-invalid]="submitted && f['password'].errors"
+        [class.is-valid]="!f['password'].errors && f['password'].value"
+      >
+      
+      <!-- ✅ Gelişmiş hata mesajları -->
+      <div *ngIf="passwordErrors" class="error">
+        {{ passwordErrors }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <a class="forgot-password" (click)="goToForgotPassword()">Şifremi Unuttum?</a>
+    </div>
+
+    <!-- ✅ Button durumu loading'e göre -->
+    <button 
+      type="submit" 
+      class="btn btn-primary"
+      [disabled]="isLoading"
+    >
+      <span *ngIf="!isLoading">Giriş Yap</span>
+      <span *ngIf="isLoading">
+        <i class="spinner-border spinner-border-sm me-2"></i>
+        Giriş Yapılıyor...
+      </span>
+    </button>
+  </form>
+</div>

@@ -1,0 +1,145 @@
+:host {
+  display: block;
+  position: relative;
+  z-index: 999999;
+}
+
+.toastr-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 12px;
+  min-width: 320px;
+  max-width: 480px;
+  position: relative;
+  border-left: 4px solid;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  z-index: 999999;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.toastr-container:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px);
+}
+
+/* Success Theme */
+.toastr-success {
+  border-left-color: var(--success-color);
+  background: var(--bg-primary);
+}
+
+.toastr-success .toastr-icon {
+  color: var(--success-color);
+}
+
+.toastr-success .toastr-title {
+  color: var(--success-color);
+}
+
+/* Error Theme */
+.toastr-error {
+  border-left-color: var(--error-color);
+  background: var(--bg-primary);
+}
+
+.toastr-error .toastr-icon {
+  color: var(--error-color);
+}
+
+.toastr-error .toastr-title {
+  color: var(--error-color);
+}
+
+/* Warning Theme */
+.toastr-warning {
+  border-left-color: var(--warning-color);
+  background: var(--bg-primary);
+}
+
+.toastr-warning .toastr-icon {
+  color: var(--warning-color);
+}
+
+.toastr-warning .toastr-title {
+  color: var(--warning-color);
+}
+
+/* Info Theme */
+.toastr-info {
+  border-left-color: var(--accent-color);
+  background: var(--bg-primary);
+}
+
+.toastr-info .toastr-icon {
+  color: var(--accent-color);
+}
+
+.toastr-info .toastr-title {
+  color: var(--accent-color);
+}
+
+/* Icon Styles */
+.toastr-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+}
+
+.toastr-icon svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 2;
+}
+
+/* Content Styles */
+.toastr-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.toastr-title {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.toastr-message {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  word-wrap: break-word;
+}
+
+/* Close Button */
+.toastr-close {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+  border-radius: 50%;
+}
+
+.toastr-close:hover {
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+}
+
+.toastr-close svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 2;
+}

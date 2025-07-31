@@ -29,34 +29,51 @@ export class CompleteAutoParkService {
     
     // AutoPark bilgilerini JSON olarak ekle
     const autoParkData: AutoPark = {
-  info: {
-    name: formData.info.name,
-    address: formData.info.address,
-    latitude: formData.info.latitude,
-    longitude: formData.info.longitude,
-    totalSpots: parseInt(formData.info.totalSpots),
-    availableSpots: parseInt(formData.info.availableSpots),
-    isActive: formData.info.isActive,
-    hasChargingStation: formData.info.hasChargingStation,  // Düzelt
-    hasCarWash: formData.info.hasCarWash,
-    hasToilet: formData.info.hasToilet,
-    hasDisabledParking: formData.info.hasDisabledParking,
-    hasSecurity: formData.info.hasSecurity,
-    hasMotorcycleSlot: formData.info.hasMotorcycleSlot,
-    hasBicycleParking: formData.info.hasBicycleParking,  // Düzelt
-    isFree: formData.info.isFree
-  }
-};
+      info: {
+        name: formData.info.name,
+        address: formData.info.address,
+        latitude: formData.info.latitude,
+        longitude: formData.info.longitude,
+        parkingFloors: parseInt(formData.info.parkingFloors),
+        totalSpots: parseInt(formData.info.totalSpots),
+        availableSpots: parseInt(formData.info.availableSpots),
+        
+        // YENİ MODEL ALANLARI:
+        totalBicycleSpots: parseInt(formData.info.totalBicycleSpots) || 0,
+        availableBicycleSpots: parseInt(formData.info.availableBicycleSpots) || 0,
+        totalMotorcycleSpots: parseInt(formData.info.totalMotorcycleSpots) || 0,
+        availableMotorcycleSpots: parseInt(formData.info.availableMotorcycleSpots) || 0,
+        totalTruckSpots: parseInt(formData.info.totalTruckSpots) || 0,
+        availableTruckSpots: parseInt(formData.info.availableTruckSpots) || 0,
+        totalCarSpots: parseInt(formData.info.totalCarSpots) || 0,
+        availableCarSpots: parseInt(formData.info.availableCarSpots) || 0,
+        totalElectricCarSpots: parseInt(formData.info.totalElectricCarSpots) || 0,
+        availableElectricCarSpots: parseInt(formData.info.availableElectricCarSpots) || 0,
+        totalDisabledCarSpots: parseInt(formData.info.totalDisabledCarSpots) || 0,
+        availableDisabledCarSpots: parseInt(formData.info.availableDisabledCarSpots) || 0,
+        
+        isActive: formData.info.isActive,
+        hasChargingStation: formData.info.hasChargingStation, 
+        hasCarWash: formData.info.hasCarWash,
+        hasToilet: formData.info.hasToilet,
+        hasDisabledSlot: formData.info.hasDisabledSlot,
+        hasSecurity: formData.info.hasSecurity,
+        hasMotorcycleSlot: formData.info.hasMotorcycleSlot,
+        hasBicycleSlot: formData.info.hasBicycleSlot, 
+        isFree: formData.info.isFree,
+        hasMosque: formData.info.hasMosque,
+        hasTruckSlot: formData.info.hasTruckSlot // YENİ EKLENEN
+      }
+    };
 
     // AutoPark bilgilerini JSON string olarak ekle
     formDataToSend.append('autoPark', JSON.stringify(autoParkData));
 
-    // Pricing bilgilerini JSON string olarak ekle
+    // YENİ FİYATLANDIRMA SİSTEMİ - Pricing bilgilerini JSON string olarak ekle
     if (formData.pricing && formData.pricing.length > 0) {
       const pricingData: Pricing[] = formData.pricing.map((p: any) => ({
-        fromHour: p.fromHour,
-        toHour: p.toHour,
-        price: parseFloat(p.price)
+        spotType: p.spotType, // YENİ: Spot type bazında
+        pricePerMinute: parseFloat(p.pricePerMinute) // YENİ: Dakika başına
       }));
       formDataToSend.append('pricing', JSON.stringify(pricingData));
     }
@@ -82,13 +99,13 @@ export class CompleteAutoParkService {
       formDataToSend.append('workers', JSON.stringify(workersInfo));
     }
 
-    // ParkingSpots bilgilerini JSON string olarak ekle
+    // YENİ PARKING SPOTS SİSTEMİ - ParkingSpots bilgilerini JSON string olarak ekle
     if (formData.parkingSpots && formData.parkingSpots.length > 0) {
       const parkingSpotsData: Partial<ParkingSpot>[] = formData.parkingSpots.map((spot: any) => ({
         spotNumber: spot.spotNumber,
-        isOccupied: spot.isOccupied || false,
-        isCharcingStation: spot.isCharcingStation || false,
-        isDisabledParking: spot.isDisabledParking || false
+        floor: parseInt(spot.floor), // YENİ
+        spotType: spot.spotType, // YENİ: Spot type enum
+        isActive: spot.isActive !== false // YENİ: isOccupied yerine isActive
       }));
       formDataToSend.append('parkingSpots', JSON.stringify(parkingSpotsData));
     }
@@ -105,23 +122,41 @@ export class CompleteAutoParkService {
           address: formData.info.address,
           latitude: formData.info.latitude,
           longitude: formData.info.longitude,
+          parkingFloors: parseInt(formData.info.parkingFloors),
           totalSpots: parseInt(formData.info.totalSpots),
           availableSpots: parseInt(formData.info.availableSpots),
+          
+          // YENİ MODEL ALANLARI:
+          totalBicycleSpots: parseInt(formData.info.totalBicycleSpots) || 0,
+          availableBicycleSpots: parseInt(formData.info.availableBicycleSpots) || 0,
+          totalMotorcycleSpots: parseInt(formData.info.totalMotorcycleSpots) || 0,
+          availableMotorcycleSpots: parseInt(formData.info.availableMotorcycleSpots) || 0,
+          totalTruckSpots: parseInt(formData.info.totalTruckSpots) || 0,
+          availableTruckSpots: parseInt(formData.info.availableTruckSpots) || 0,
+          totalCarSpots: parseInt(formData.info.totalCarSpots) || 0,
+          availableCarSpots: parseInt(formData.info.availableCarSpots) || 0,
+          totalElectricCarSpots: parseInt(formData.info.totalElectricCarSpots) || 0,
+          availableElectricCarSpots: parseInt(formData.info.availableElectricCarSpots) || 0,
+          totalDisabledCarSpots: parseInt(formData.info.totalDisabledCarSpots) || 0,
+          availableDisabledCarSpots: parseInt(formData.info.availableDisabledCarSpots) || 0,
+          
           isActive: formData.info.isActive,
           hasChargingStation: formData.info.hasChargingStation,
           hasCarWash: formData.info.hasCarWash,
           hasToilet: formData.info.hasToilet,
-          hasDisabledParking: formData.info.hasDisabledParking,
+          hasDisabledSlot: formData.info.hasDisabledSlot,
           hasSecurity: formData.info.hasSecurity,
           hasMotorcycleSlot: formData.info.hasMotorcycleSlot,
-          hasBicycleParking: formData.info.hasBicycleParking,
-          isFree: formData.info.isFree
+          hasBicycleSlot: formData.info.hasBicycleSlot,
+          isFree: formData.info.isFree,
+          hasMosque: formData.info.hasMosque,
+          hasTruckSlot: formData.info.hasTruckSlot // YENİ EKLENEN
         }
       },
+      // YENİ FİYATLANDIRMA SİSTEMİ
       pricing: formData.pricing?.map((p: any) => ({
-        fromHour: p.fromHour,
-        toHour: p.toHour,
-        price: parseFloat(p.price)
+        spotType: p.spotType, // YENİ: fromHour, toHour yerine
+        pricePerMinute: parseFloat(p.pricePerMinute) // YENİ: price yerine
       })) || [],
       workers: formData.workers?.map((w: any) => ({
         name: w.name,
@@ -129,12 +164,12 @@ export class CompleteAutoParkService {
         phoneNumber: w.phoneNumber,
         identityDocument: w.documentFile
       })) || [],
+      // YENİ PARKING SPOTS SİSTEMİ
       parkingSpots: formData.parkingSpots?.map((spot: any) => ({
         spotNumber: spot.spotNumber,
-        isOccupied: spot.isOccupied || false,
-        autoParkId: '', // Backend'de set edilecek
-        isCharcingStation: spot.isCharcingStation || false,
-        isDisabledParking: spot.isDisabledParking || false
+        floor: parseInt(spot.floor), // YENİ
+        spotType: spot.spotType, // YENİ
+        isActive: spot.isActive !== false // YENİ: isOccupied yerine isActive
       })) || []
     };
 

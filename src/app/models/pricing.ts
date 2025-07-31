@@ -1,9 +1,10 @@
-export interface Pricing{
+import { ParkingSpotType } from "../enums/parkingspottype";
 
-    id?:string;
-    fromHour: string;
-    toHour: string;
-    price: number;
+export interface Pricing {
     
-
+  id?: string;
+  spotType: ParkingSpotType;
+  pricePerMinute: number;
+  createdAt?: Date;
+  updatedAt?: Date;
 }

@@ -1,4 +1,4 @@
-<!-- auto-park-form.component.html - LocationPickerComponent ile güncellenmiş -->
+<!-- auto-park-form.component.html - Yeni alan yönetim sistemiyle güncellenmiş -->
 <div class="form-container" [formGroup]="autoParkForm">
 
   <!-- Progress bar -->
@@ -9,28 +9,28 @@
   </div>
 
   <!-- Step Indicators -->
- <div class="step-indicators">
-  <div 
-    *ngFor="let title of stepTitles; let i = index" 
-    [class.active]="i === currentStep"
-    [class.completed]="isStepCompleted(i) && i < currentStep"
-    [class.skipped]="i === 2 && isFreeParkingSelected()"
-    class="step-indicator"
-    (click)="canGoToStep(i) ? goToStep(i) : null"
-    [style.cursor]="canGoToStep(i) ? 'pointer' : 'not-allowed'"
-    [style.opacity]="canGoToStep(i) ? '1' : '0.5'">
-    
-    <!-- Ücretsiz ise fiyatlandırma adımını farklı göster -->
-    <span *ngIf="i === 2 && isFreeParkingSelected()" class="step-skipped-text">
-      {{ i + 1 }}. {{ title }} (Atlandı - Ücretsiz)
-    </span>
-    <span *ngIf="!(i === 2 && isFreeParkingSelected())">
-      {{ i + 1 }}. {{ title }}
-    </span>
+  <div class="step-indicators">
+    <div 
+      *ngFor="let title of stepTitles; let i = index" 
+      [class.active]="i === currentStep"
+      [class.completed]="isStepCompleted(i) && i < currentStep"
+      [class.skipped]="i === 2 && isFreeParkingSelected()"
+      class="step-indicator"
+      (click)="canGoToStep(i) ? goToStep(i) : null"
+      [style.cursor]="canGoToStep(i) ? 'pointer' : 'not-allowed'"
+      [style.opacity]="canGoToStep(i) ? '1' : '0.5'">
+      
+      <!-- Ücretsiz ise fiyatlandırma adımını farklı göster -->
+      <span *ngIf="i === 2 && isFreeParkingSelected()" class="step-skipped-text">
+        {{ i + 1 }}. {{ title }} (Atlandı - Ücretsiz)
+      </span>
+      <span *ngIf="!(i === 2 && isFreeParkingSelected())">
+        {{ i + 1 }}. {{ title }}
+      </span>
+    </div>
   </div>
-</div>
 
-  <!-- Step 1: Basic Info - LOCATION PICKER İLE GÜNCELLENMİŞ -->
+  <!-- Step 1: Basic Info - Sadece Temel Bilgiler -->
   <div *ngIf="currentStep === 0" class="form-step active" formGroupName="info">
     <h2>Temel Bilgiler</h2>
 
@@ -74,36 +74,39 @@
       </small>
     </div>
 
-    <!-- Toplam Alan Sayısı -->
-    <div class="form-row">
-      <div class="form-group" [class.error]="isFieldInvalid('totalSpots', 'info')">
-        <label for="totalSpots">Toplam Alan Sayısı *</label>
-        <input 
-          type="number" 
-          id="totalSpots" 
-          formControlName="totalSpots"
-          [class.error]="isFieldInvalid('totalSpots', 'info')"
-          placeholder="Örn: 50"
-          min="1" 
-          max="1000">
-        <div class="error-message" *ngIf="isFieldInvalid('totalSpots', 'info')">
-          {{ getFieldError('totalSpots', 'info') }}
-        </div>
+    <!-- Kat Sayısı -->
+    <div class="form-group" [class.error]="isFieldInvalid('parkingFloors', 'info')">
+      <label for="parkingFloors">Kat Sayısı *</label>
+      <input 
+        type="number" 
+        id="parkingFloors" 
+        formControlName="parkingFloors"
+        [class.error]="isFieldInvalid('parkingFloors', 'info')"
+        placeholder="Örn: 3"
+        min="1" 
+        max="10">
+      <div class="error-message" *ngIf="isFieldInvalid('parkingFloors', 'info')">
+        {{ getFieldError('parkingFloors', 'info') }}
       </div>
+    </div>
 
-      <div class="form-group" [class.error]="isFieldInvalid('availableSpots', 'info')">
-        <label for="availableSpots">Boş Alan Sayısı *</label>
-        <input 
-          type="number" 
-          id="availableSpots" 
-          formControlName="availableSpots"
-          [class.error]="isFieldInvalid('availableSpots', 'info')"
-          placeholder="Örn: 45"
-          min="0">
-        <div class="error-message" *ngIf="isFieldInvalid('availableSpots', 'info')">
-          {{ getFieldError('availableSpots', 'info') }}
-        </div>
+    <!-- Toplam Alan Sayısı - Sadece Bu Adımda -->
+    <div class="form-group" [class.error]="isFieldInvalid('totalSpots', 'info')">
+      <label for="totalSpots">Toplam Alan Sayısı *</label>
+      <input 
+        type="number" 
+        id="totalSpots" 
+        formControlName="totalSpots"
+        [class.error]="isFieldInvalid('totalSpots', 'info')"
+        placeholder="Örn: 50"
+        min="1" 
+        max="1000">
+      <div class="error-message" *ngIf="isFieldInvalid('totalSpots', 'info')">
+        {{ getFieldError('totalSpots', 'info') }}
       </div>
+      <small class="help-text">
+        Bu sayı bir sonraki adımda özellik türlerine göre dağıtılacaktır.
+      </small>
     </div>
 
     <!-- LOCATION PICKER COMPONENT ENTEGRASYONU -->
@@ -183,8 +186,8 @@
             <label for="check-location">Haritadaki konum doğru mu?</label>
           </div>
           <div class="checklist-item">
-            <input type="checkbox" id="check-capacity" disabled [checked]="infoForm.get('totalSpots')?.valid && infoForm.get('availableSpots')?.valid">
-            <label for="check-capacity">Kapasite bilgileri doğru mu?</label>
+            <input type="checkbox" id="check-capacity" disabled [checked]="infoForm.get('totalSpots')?.valid">
+            <label for="check-capacity">Toplam alan sayısı doğru mu?</label>
           </div>
         </div>
         <p class="warning-text">
@@ -194,138 +197,341 @@
     </div>
   </div>
 
-  <!-- Step 2: Özellikler -->
-  <div *ngIf="currentStep === 1" class="form-step active" formGroupName="info">
-    <h2>Özellikler ve Hizmetler</h2>
+<!-- Step 2: Özellikler ve Alan Dağılımı - DÜZELTİLMİŞ SİSTEM -->
+<div *ngIf="currentStep === 1" class="form-step active" formGroupName="info">
+  <h2>Özellikler ve Alan Dağılımı</h2>
 
-    <div class="checkbox-group">
-      <label>
-        <input type="checkbox" formControlName="isActive">
-        <span>Aktif</span>
-      </label>
-      <label>
-        <input type="checkbox" formControlName="hasChargingStation">
-        <span>Şarj İstasyonu</span>
-      </label>
-      <label>
-        <input type="checkbox" formControlName="hasCarWash">
-        <span>Araç Yıkama</span>
-      </label>
-      <label>
-        <input type="checkbox" formControlName="hasToilet">
-        <span>Tuvalet</span>
-      </label>
-      <label>
-        <input type="checkbox" formControlName="hasDisabledParking">
-        <span>Engelli Alanı</span>
-      </label>
-      <label>
-        <input type="checkbox" formControlName="hasSecurity">
-        <span>Güvenlik</span>
-      </label>
-      <label>
-        <input type="checkbox" formControlName="hasMotorcycleSlot">
-        <span>Motosiklet Alanı</span>
-      </label>
-      <label>
-        <input type="checkbox" formControlName="hasBycicleParking">
-        <span>Bisiklet Parkı</span>
-      </label>
-      <label>
-        <input type="checkbox" formControlName="isFree">
-        <span>Ücretsiz</span>
-      </label>
+  <!-- Toplam Alan Bilgisi -->
+  <div class="info-panel">
+    <h4>📊 Toplam Alan: {{ infoForm.get('totalSpots')?.value || 0 }}</h4>
+    <p>Bu alanları aşağıdaki özellikler ve türlere göre dağıtınız.</p>
+  </div>
+
+  <div class="features-section">
+  <h4>Otopark Özellikleri</h4>
+  <div class="checkbox-group">
+    <label>
+      <input type="checkbox" formControlName="isActive">
+      <span>Aktif</span>
+    </label>
+    <label>
+      <input type="checkbox" 
+             formControlName="hasChargingStation"
+             (change)="validateExistingPricing(); validateExistingParkingSpots();">
+      <span>Şarj İstasyonu</span>
+    </label>
+    <label>
+      <input type="checkbox" formControlName="hasCarWash">
+      <span>Araç Yıkama</span>
+    </label>
+    <label>
+      <input type="checkbox" formControlName="hasToilet">
+      <span>Tuvalet</span>
+    </label>
+    <label>
+      <input type="checkbox" 
+             formControlName="hasDisabledSlot"
+             (change)="validateExistingPricing(); validateExistingParkingSpots();">
+      <span>Engelli Alanı</span>
+    </label>
+    <label>
+      <input type="checkbox" formControlName="hasSecurity">
+      <span>Güvenlik</span>
+    </label>
+    <label>
+      <input type="checkbox" 
+             formControlName="hasMotorcycleSlot"
+             (change)="validateExistingPricing(); validateExistingParkingSpots();">
+      <span>Motosiklet Alanı</span>
+    </label>
+    <label>
+      <input type="checkbox" 
+             formControlName="hasBicycleSlot"
+             (change)="validateExistingPricing(); validateExistingParkingSpots();">
+      <span>Bisiklet Parkı</span>
+    </label>
+    <label>
+      <input type="checkbox" 
+             formControlName="hasTruckSlot"
+             (change)="validateExistingPricing(); validateExistingParkingSpots();">
+      <span>Kamyon Alanı</span>
+    </label>
+    <label>
+      <input type="checkbox" formControlName="hasMosque">
+      <span>Mescit</span>
+    </label>
+    <label>
+      <input type="checkbox" 
+             formControlName="isFree"
+             (change)="validateExistingPricing(); validateExistingParkingSpots();">
+      <span>Ücretsiz</span>
+    </label>
+  </div>
+</div>
+
+  <!-- Alan Dağılımı -->
+  <div class="spot-distribution-section">
+    <h4>Alan Sayı Dağılımı</h4>
+    <p class="help-text">
+      Toplam <strong>{{ infoForm.get('totalSpots')?.value || 0 }}</strong> alanı aşağıdaki türlere göre dağıtınız.
+      Tüm alanların toplamı bu sayıya eşit olmalıdır.
+    </p>
+
+    <!-- Standart Araç Alanı - Her zaman var -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="totalCarSpots">Standart Araç Alanı Sayısı</label>
+        <input type="number" id="totalCarSpots" formControlName="totalCarSpots" min="0" placeholder="0">
+      </div>
+    </div>
+
+    <!-- Kamyon Alanı - DÜZELTİLDİ: hasTruckSlot kontrolü -->
+    <div class="form-row" *ngIf="infoForm.get('hasTruckSlot')?.value">
+      <div class="form-group">
+        <label for="totalTruckSpots">Kamyon Alanı Sayısı</label>
+        <input type="number" id="totalTruckSpots" formControlName="totalTruckSpots" min="0" placeholder="0">
+        <small class="help-text">Kamyon alanı özelliği aktif olduğu için bu alan türü kullanılabilir.</small>
+      </div>
+    </div>
+
+    <!-- Elektrikli Araç Alanı - Şarj istasyonu varsa -->
+    <div class="form-row" *ngIf="infoForm.get('hasChargingStation')?.value">
+      <div class="form-group">
+        <label for="totalElectricCarSpots">Elektrikli Araç Alanı Sayısı</label>
+        <input type="number" id="totalElectricCarSpots" formControlName="totalElectricCarSpots" min="0" placeholder="0">
+        <small class="help-text">Şarj istasyonu özelliği aktif olduğu için bu alan türü kullanılabilir.</small>
+      </div>
+    </div>
+
+    <!-- Engelli Araç Alanı - DÜZELTİLDİ: hasDisabledSlot kontrolü -->
+    <div class="form-row" *ngIf="infoForm.get('hasDisabledSlot')?.value">
+      <div class="form-group">
+        <label for="totalDisabledCarSpots">Engelli Araç Alanı Sayısı</label>
+        <input type="number" id="totalDisabledCarSpots" formControlName="totalDisabledCarSpots" min="0" placeholder="0">
+        <small class="help-text">Engelli alanı özelliği aktif olduğu için bu alan türü kullanılabilir.</small>
+      </div>
+    </div>
+
+    <!-- Motosiklet Alanı - Motosiklet alanı varsa -->
+    <div class="form-row" *ngIf="infoForm.get('hasMotorcycleSlot')?.value">
+      <div class="form-group">
+        <label for="totalMotorcycleSpots">Motosiklet Alanı Sayısı</label>
+        <input type="number" id="totalMotorcycleSpots" formControlName="totalMotorcycleSpots" min="0" placeholder="0">
+        <small class="help-text">Motosiklet alanı özelliği aktif olduğu için bu alan türü kullanılabilir.</small>
+      </div>
+    </div>
+
+    <!-- Bisiklet Alanı - DÜZELTİLDİ: hasBicycleSlot kontrolü -->
+    <div class="form-row" *ngIf="infoForm.get('hasBicycleSlot')?.value">
+      <div class="form-group">
+        <label for="totalBicycleSpots">Bisiklet Alanı Sayısı</label>
+        <input type="number" id="totalBicycleSpots" formControlName="totalBicycleSpots" min="0" placeholder="0">
+        <small class="help-text">Bisiklet parkı özelliği aktif olduğu için bu alan türü kullanılabilir.</small>
+      </div>
     </div>
   </div>
 
-  <!-- Step 3: Fiyatlandırma -->
-  <div *ngIf="currentStep === 2" class="form-step active" formArrayName="pricing">
-    <h2>Fiyatlandırma</h2>
-    
-    <!-- Ücretsiz uyarısı -->
-    <div class="info-panel" *ngIf="isFreeParkingSelected()">
-      <h4>ℹ️ Ücretsiz Otopark</h4>
-      <p>Otopark ücretsiz olarak seçildiği için fiyatlandırma yapılmayacaktır. Bir sonraki adıma geçebilirsiniz.</p>
-    </div>
-    
-    <!-- Normal fiyatlandırma (sadece ücretli ise) -->
-    <div *ngIf="!isFreeParkingSelected()">
-      <div class="action-buttons">
-        <button type="button" class="btn btn-success" (click)="addPricing()">
-          + Saat Aralığı Ekle
-        </button>
-        <button type="button" class="btn btn-warning" (click)="suggestPricingTimes()">
-          Önerilen Saatler
-        </button>
+  <!-- Alan Dağılımı sonrası özellik kontrol uyarısı -->
+  <div class="feature-requirement-check" *ngIf="getSpotDistributionStatus().isValid">
+    <h4>Özellik-Alan Uyumluluğu</h4>
+    <div class="requirement-status" [ngClass]="validateFeatureSlotRequirements().isValid ? 'valid' : 'invalid'">
+      <div class="status-icon">
+        <span *ngIf="validateFeatureSlotRequirements().isValid">✅</span>
+        <span *ngIf="!validateFeatureSlotRequirements().isValid">❌</span>
       </div>
-
-      <!-- Pricing rules varsa göster -->
-      <div *ngIf="pricing.length > 0">
-        <div *ngFor="let pricingRule of pricing.controls; let i = index" 
-             class="pricing-item" 
-             [formGroupName]="i">
-          
-          <div class="item-header">
-            <h4>Saat Aralığı {{ i + 1 }}</h4>
-            <button type="button" class="btn btn-danger" (click)="removePricing(i)">
-              Sil
-            </button>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group" [class.error]="isArrayFieldInvalid('pricing', i, 'fromHour')">
-              <label>Başlangıç Saati *</label>
-              <input type="number" formControlName="fromHour" class="form-control"
-                     [class.error]="isArrayFieldInvalid('pricing', i, 'fromHour')">
-              <div class="error-message" *ngIf="isArrayFieldInvalid('pricing', i, 'fromHour')">
-                {{ getArrayFieldError('pricing', i, 'fromHour') }}
-              </div>
-            </div>
-            <div class="form-group" [class.error]="isArrayFieldInvalid('pricing', i, 'toHour')">
-              <label>Bitiş Saati *</label>
-              <input type="number" formControlName="toHour" class="form-control"
-                     [class.error]="isArrayFieldInvalid('pricing', i, 'toHour')">
-              <div class="error-message" *ngIf="isArrayFieldInvalid('pricing', i, 'toHour')">
-                {{ getArrayFieldError('pricing', i, 'toHour') }}
-              </div>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group" [class.error]="isArrayFieldInvalid('pricing', i, 'price')">
-              <label>Saatlik Ücret (TL) *</label>
-              <input type="number" formControlName="price" class="form-control" 
-                     [class.error]="isArrayFieldInvalid('pricing', i, 'price')"
-                     step="0.01" min="0" max="10000"
-                     placeholder="15.50">
-              
-              <div class="error-message" *ngIf="isArrayFieldInvalid('pricing', i, 'price')">
-                {{ getArrayFieldError('pricing', i, 'price') }}
-              </div>
-            </div>
-          </div>
-
-          <!-- Zaman aralığı hatası -->
-          <div class="error-message" *ngIf="pricing.at(i).hasError('invalidTimeRange') && (pricing.at(i).dirty || pricing.at(i).touched)">
-            Başlangıç saati bitiş saatinden önce olmalıdır
+      <div class="status-messages">
+        <div *ngIf="validateFeatureSlotRequirements().isValid" class="success-message">
+          <strong>Tüm özellikler için gerekli alan sayıları tanımlandı!</strong>
+        </div>
+        <div *ngIf="!validateFeatureSlotRequirements().isValid" class="error-messages">
+          <div *ngFor="let error of validateFeatureSlotRequirements().missingFeatures" class="error-item">
+            <strong>{{ error }}</strong>
           </div>
         </div>
       </div>
-
-      <!-- Pricing yoksa uyarı -->
-      <div *ngIf="pricing.length === 0" class="empty-state">
-        <h3>Henüz fiyatlandırma kuralı eklenmemiş</h3>
-        <p>Yukarıdaki butona tıklayarak fiyatlandırma kuralı ekleyebilirsiniz.</p>
-      </div>
-
-      <!-- Çakışma uyarısı -->
-      <div class="warning-message" *ngIf="pricing.length > 0 && checkPricingOverlap()">
-        ⚠️ Bazı saat aralıkları çakışıyor. Lütfen kontrol ediniz.
-      </div>
     </div>
   </div>
 
-  <!-- Step 4: Çalışanlar -->
+  <!-- Alan Dağılımı Kontrolü -->
+  <div class="distribution-check">
+    <h4>Alan Dağılımı Kontrol</h4>
+    <div class="distribution-status" [ngClass]="getSpotDistributionStatus().isValid ? 'valid' : 'invalid'">
+      <div class="status-icon">
+        <span *ngIf="getSpotDistributionStatus().isValid">✅</span>
+        <span *ngIf="!getSpotDistributionStatus().isValid">❌</span>
+      </div>
+      <div class="status-message">
+        <strong>{{ getSpotDistributionStatus().message }}</strong>
+      </div>
+    </div>
+    
+    <!-- Toplam hesaplama -->
+    <div class="calculation-summary">
+      <div class="calc-row">
+        <span>Standart Araç:</span>
+        <span>{{ infoForm.get('totalCarSpots')?.value || 0 }}</span>
+      </div>
+      <div class="calc-row" *ngIf="infoForm.get('hasTruckSlot')?.value">
+        <span>Kamyon:</span>
+        <span>{{ infoForm.get('totalTruckSpots')?.value || 0 }}</span>
+      </div>
+      <div class="calc-row" *ngIf="infoForm.get('hasChargingStation')?.value">
+        <span>Elektrikli Araç:</span>
+        <span>{{ infoForm.get('totalElectricCarSpots')?.value || 0 }}</span>
+      </div>
+      <div class="calc-row" *ngIf="infoForm.get('hasDisabledSlot')?.value">
+        <span>Engelli Araç:</span>
+        <span>{{ infoForm.get('totalDisabledCarSpots')?.value || 0 }}</span>
+      </div>
+      <div class="calc-row" *ngIf="infoForm.get('hasMotorcycleSlot')?.value">
+        <span>Motosiklet:</span>
+        <span>{{ infoForm.get('totalMotorcycleSpots')?.value || 0 }}</span>
+      </div>
+      <div class="calc-row" *ngIf="infoForm.get('hasBicycleSlot')?.value">
+        <span>Bisiklet:</span>
+        <span>{{ infoForm.get('totalBicycleSpots')?.value || 0 }}</span>
+      </div>
+      <hr>
+      <div class="calc-row total">
+        <span><strong>Toplam Dağıtılan:</strong></span>
+        <span><strong>{{ 
+          (infoForm.get('totalCarSpots')?.value || 0) +
+          (infoForm.get('totalTruckSpots')?.value || 0) +
+          (infoForm.get('totalElectricCarSpots')?.value || 0) +
+          (infoForm.get('totalDisabledCarSpots')?.value || 0) +
+          (infoForm.get('totalMotorcycleSpots')?.value || 0) +
+          (infoForm.get('totalBicycleSpots')?.value || 0)
+        }}</strong></span>
+      </div>
+      <div class="calc-row total">
+        <span><strong>Hedef Toplam:</strong></span>
+        <span><strong>{{ infoForm.get('totalSpots')?.value || 0 }}</strong></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <div *ngIf="currentStep === 2" class="form-step active" formArrayName="pricing">
+  <h2>Fiyatlandırma</h2>
+  
+  <!-- Ücretsiz uyarısı -->
+  <div class="info-panel" *ngIf="isFreeParkingSelected()">
+    <h4>ℹ️ Ücretsiz Otopark</h4>
+    <p>Otopark ücretsiz olarak seçildiği için fiyatlandırma yapılmayacaktır. Bir sonraki adıma geçebilirsiniz.</p>
+  </div>
+  
+  <!-- Normal fiyatlandırma (sadece ücretli ise) -->
+  <div *ngIf="!isFreeParkingSelected()">
+    <div class="info-panel">
+      <h4>💰 Alan Tipi Bazında Fiyatlandırma</h4>
+      <p>Her alan tipi için dakika başına fiyat belirleyiniz. Fiyatlar TL cinsinden ve dakika başınadır.</p>
+    </div>
+
+    <!-- Önerilen fiyatlar hakkında bilgi paneli -->
+    <div class="info-panel" *ngIf="getAvailableSpotTypes().length > 0 && pricing.length === 0">
+      <h4>💡 Öneri</h4>
+      <p>
+        Mevcut otopark özelliklerinize göre <strong>{{ getAvailableSpotTypes().length }}</strong> 
+        farklı alan tipi için önerilen fiyatlandırma oluşturabilirsiniz:
+      </p>
+      <ul>
+        <li *ngFor="let spotType of getAvailableSpotTypes()">
+          <strong>{{ getSpotTypeLabel(spotType) }}</strong>: 
+          {{ getSuggestedPriceForSpotType(spotType) }} TL/dakika
+          ({{ (getSuggestedPriceForSpotType(spotType) * 60).toFixed(0) }} TL/saat)
+        </li>
+      </ul>
+      <p><em>"Önerilen Fiyatlar" butonuna tıklayarak hepsini otomatik ekleyebilirsiniz.</em></p>
+    </div>
+
+    <!-- Mevcut özelliklere göre uyarı mesajı -->
+    <div class="warning-message" *ngIf="getAvailableSpotTypes().length === 0">
+      ⚠️ Henüz hiçbir otopark özelliği seçilmediği için fiyatlandırma yapılamaz. 
+      <a href="#" (click)="goToStep(1); $event.preventDefault()">
+        Özellikler adımına giderek en az bir özellik seçiniz.
+      </a>
+    </div>
+
+    <div class="action-buttons">
+      <button type="button" class="btn btn-success" (click)="addPricing()">
+        + Fiyat Ekle
+      </button>
+      <button type="button" 
+              class="btn btn-warning" 
+              (click)="suggestPricingTimes()"
+              [disabled]="getAvailableSpotTypes().length === 0">
+        🤖 Önerilen Fiyatlar
+      </button>
+    </div>
+
+    <!-- Pricing rules varsa göster -->
+    <div *ngIf="pricing.length > 0">
+      <div *ngFor="let pricingRule of pricing.controls; let i = index" 
+           class="pricing-item" 
+           [formGroupName]="i">
+        
+        <div class="item-header">
+          <h4>
+            Fiyatlandırma {{ i + 1 }} - 
+            <span class="spot-type-label">
+              {{ getSpotTypeLabel(pricingRule.get('spotType')?.value) }}
+            </span>
+          </h4>
+          <button type="button" class="btn btn-danger" (click)="removePricing(i)">
+            Sil
+          </button>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" [class.error]="isArrayFieldInvalid('pricing', i, 'spotType')">
+            <label>Alan Tipi *</label>
+            <select formControlName="spotType" class="form-control"
+                    [class.error]="isArrayFieldInvalid('pricing', i, 'spotType')">
+              <option value="">Alan Tipi Seçiniz</option>
+              <!-- DİNAMİK: Sadece mevcut özelliklere göre spot types -->
+              <option *ngFor="let spotType of getAvailableSpotTypes()" [value]="spotType">
+                {{ getSpotTypeLabel(spotType) }}
+              </option>
+            </select>
+            <div class="error-message" *ngIf="isArrayFieldInvalid('pricing', i, 'spotType')">
+              {{ getArrayFieldError('pricing', i, 'spotType') }}
+            </div>
+          </div>
+
+          <div class="form-group" [class.error]="isArrayFieldInvalid('pricing', i, 'pricePerMinute')">
+            <label>Dakika Başına Ücret (TL) *</label>
+            <input type="number" formControlName="pricePerMinute" class="form-control" 
+                   [class.error]="isArrayFieldInvalid('pricing', i, 'pricePerMinute')"
+                   step="0.01" min="0" max="100"
+                   placeholder="0.50">
+            
+            <div class="error-message" *ngIf="isArrayFieldInvalid('pricing', i, 'pricePerMinute')">
+              {{ getArrayFieldError('pricing', i, 'pricePerMinute') }}
+            </div>
+            
+            <!-- Saatlik fiyat hesaplama -->
+            <small class="help-text" *ngIf="pricingRule.get('pricePerMinute')?.value">
+              Saatlik: {{ (pricingRule.get('pricePerMinute')?.value * 60).toFixed(2) }} TL
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pricing yoksa uyarı -->
+    <div *ngIf="pricing.length === 0" class="empty-state">
+      <h3>Henüz fiyatlandırma kuralı eklenmemiş</h3>
+      <p>Yukarıdaki butona tıklayarak fiyatlandırma kuralı ekleyebilirsiniz.</p>
+    </div>
+
+    <!-- Çakışma uyarısı -->
+    <div class="warning-message" *ngIf="pricing.length > 0 && checkPricingOverlap()">
+      ⚠️ Aynı alan tipinden birden fazla fiyatlandırma var. Lütfen kontrol ediniz.
+    </div>
+  </div>
+</div>
+
+  <!-- Step 4: Çalışanlar - AYNI KALDI -->
   <div *ngIf="currentStep === 3" class="form-step active" formArrayName="workers">
     <h2>Çalışan Bilgileri</h2>
 
@@ -403,93 +609,166 @@
     </div>
   </div>
 
-  <!-- Step 5: Park Alanları -->
-  <div *ngIf="currentStep === 4" class="form-step active" formArrayName="parkingSpots">
-    <h2>Park Alanları</h2>
+<!-- Step 5: Park Alanları - DÜZELTİLMİŞ -->
+<div *ngIf="currentStep === 4" class="form-step active" formArrayName="parkingSpots">
+  <h2>Park Alanları</h2>
 
-    <!-- Otopark özelliklerine göre bilgilendirme -->
-    <div class="info-panel">
-      <h4>Mevcut Otopark Özellikleri:</h4>
-      <div class="feature-list">
-        <span class="feature-item" 
-              [class.active]="availableSlotFeatures.hasCharging"
-              [class.inactive]="!availableSlotFeatures.hasCharging">
-          🔌 Şarj İstasyonu {{ availableSlotFeatures.hasCharging ? '✓' : '✗' }}
-        </span>
-        <span class="feature-item" 
-              [class.active]="availableSlotFeatures.hasDisabled"
-              [class.inactive]="!availableSlotFeatures.hasDisabled">
-          ♿ Engelli Alanı {{ availableSlotFeatures.hasDisabled ? '✓' : '✗' }}
-        </span>
+  <!-- DEBUG BİLGİSİ - Test için -->
+  <div class="debug-info" style="background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px;">
+    <strong>Debug Bilgisi:</strong>
+    <p>parkingSpots.length: {{ parkingSpots.length }}</p>
+    <p>parkingSpots.controls.length: {{ parkingSpots.controls.length }}</p>
+    <p>getSlotStatistics().total: {{ getSlotStatistics().total }}</p>
+    <p>getAvailableSpotTypes().length: {{ getAvailableSpotTypes().length }}</p>
+  </div>
+
+  <!-- Otopark özelliklerine göre bilgilendirme -->
+  <div class="info-panel">
+    <h4>Mevcut Otopark Özellikleri:</h4>
+    <div class="feature-list">
+      <span class="feature-item" 
+            [class.active]="availableSlotFeatures.hasCharging"
+            [class.inactive]="!availableSlotFeatures.hasCharging">
+        🔌 Şarj İstasyonu {{ availableSlotFeatures.hasCharging ? '✓' : '✗' }}
+      </span>
+      <span class="feature-item" 
+            [class.active]="availableSlotFeatures.hasDisabled"
+            [class.inactive]="!availableSlotFeatures.hasDisabled">
+        ♿ Engelli Alanı {{ availableSlotFeatures.hasDisabled ? '✓' : '✗' }}
+      </span>
+      <span class="feature-item" 
+            [class.active]="availableSlotFeatures.hasMotorcycle"
+            [class.inactive]="!availableSlotFeatures.hasMotorcycle">
+        🏍️ Motosiklet Alanı {{ availableSlotFeatures.hasMotorcycle ? '✓' : '✗' }}
+      </span>
+      <span class="feature-item" 
+            [class.active]="availableSlotFeatures.hasBicycle"
+            [class.inactive]="!availableSlotFeatures.hasBicycle">
+        🚲 Bisiklet Alanı {{ availableSlotFeatures.hasBicycle ? '✓' : '✗' }}
+      </span>
+      <span class="feature-item" 
+            [class.active]="availableSlotFeatures.hasTruck"
+            [class.inactive]="!availableSlotFeatures.hasTruck">
+        🚛 Kamyon Alanı {{ availableSlotFeatures.hasTruck ? '✓' : '✗' }}
+      </span>
+    </div>
+    <p class="feature-note">
+      <small>
+        Slot tiplerini sadece yukarıda aktif olan özellikler için seçebilirsiniz.
+        Eksik özellik varsa "Özellikler ve Alan Dağılımı" adımına geri dönerek ekleyebilirsiniz.
+      </small>
+    </p>
+  </div>
+
+  <!-- İstatistikler -->
+  <div class="stats-panel" *ngIf="parkingSpots.length > 0">
+    <h4>Slot Dağılımı:</h4>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-label">Toplam:</span>
+        <span class="stat-value">{{ getSlotStatistics().total }}</span>
       </div>
-      <p class="feature-note">
-        <small>
-          Slot özelliklerini sadece yukarıda aktif olan özellikler için seçebilirsiniz.
-          Eksik özellik varsa "Özellikler ve Hizmetler" adımına geri dönerek ekleyebilirsiniz.
-        </small>
-      </p>
-    </div>
-
-    <!-- İstatistikler -->
-    <div class="stats-panel" *ngIf="parkingSpots.length > 0">
-      <h4>Slot Dağılımı:</h4>
-      <div class="stats-grid">
-        <div class="stat-item">
-          <span class="stat-label">Toplam:</span>
-          <span class="stat-value">{{ getSlotStatistics().total }}</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-label">Normal:</span>
-          <span class="stat-value">{{ getSlotStatistics().normal }}</span>
-        </div>
-        <div class="stat-item" *ngIf="availableSlotFeatures.hasCharging">
-          <span class="stat-label">Şarj:</span>
-          <span class="stat-value">{{ getSlotStatistics().charging }}</span>
-        </div>
-        <div class="stat-item" *ngIf="availableSlotFeatures.hasDisabled">
-          <span class="stat-label">Engelli:</span>
-          <span class="stat-value">{{ getSlotStatistics().disabled }}</span>
-        </div>
-        <div class="stat-item" *ngIf="getSlotStatistics().both > 0">
-          <span class="stat-label">Şarj+Engelli:</span>
-          <span class="stat-value">{{ getSlotStatistics().both }}</span>
-        </div>
+      <div class="stat-item">
+        <span class="stat-label">Standart:</span>
+        <span class="stat-value">{{ getSlotStatistics().standard }}</span>
+      </div>
+      <div class="stat-item" *ngIf="availableSlotFeatures.hasCharging">
+        <span class="stat-label">Elektrikli:</span>
+        <span class="stat-value">{{ getSlotStatistics().electric }}</span>
+      </div>
+      <div class="stat-item" *ngIf="availableSlotFeatures.hasDisabled">
+        <span class="stat-label">Engelli:</span>
+        <span class="stat-value">{{ getSlotStatistics().disabled }}</span>
+      </div>
+      <div class="stat-item" *ngIf="availableSlotFeatures.hasMotorcycle">
+        <span class="stat-label">Motosiklet:</span>
+        <span class="stat-value">{{ getSlotStatistics().motorcycle }}</span>
+      </div>
+      <div class="stat-item" *ngIf="availableSlotFeatures.hasBicycle">
+        <span class="stat-label">Bisiklet:</span>
+        <span class="stat-value">{{ getSlotStatistics().bicycle }}</span>
+      </div>
+      <div class="stat-item" *ngIf="availableSlotFeatures.hasTruck">
+        <span class="stat-label">Kamyon:</span>
+        <span class="stat-value">{{ getSlotStatistics().truck }}</span>
       </div>
     </div>
+  </div>
 
-    <div class="action-buttons">
-      <button type="button" class="btn btn-warning" (click)="generateParkingSpots()">
-        Otomatik Oluştur
-      </button>
-      <button type="button" class="btn btn-success" (click)="addParkingSpot()">
-        + Alan Ekle
-      </button>
-      <button type="button" class="btn btn-danger" (click)="clearAllParkingSpots()" *ngIf="parkingSpots.length > 0">
-          Tümünü Sil
-        </button>
+  <!-- Action buttons -->
+  <div class="action-buttons">
+    <button type="button" 
+            class="btn btn-warning" 
+            (click)="generateParkingSpots()"
+            [disabled]="getAvailableSpotTypes().length === 0">
+      🤖 Otomatik Oluştur
+    </button>
+    <button type="button" 
+            class="btn btn-success" 
+            (click)="addParkingSpot()"
+            [disabled]="getAvailableSpotTypes().length === 0">
+      + Alan Ekle
+    </button>
+    <button type="button" 
+            class="btn btn-danger" 
+            (click)="clearAllParkingSpots()" 
+            *ngIf="parkingSpots.length > 0">
+      Tümünü Sil
+    </button>
+    <button type="button" 
+            class="btn btn-info btn-sm" 
+            *ngIf="getAvailableSpotTypes().length === 0"
+            (click)="goToStep(1)">
+      ⚠️ Önce özellik seçiniz
+    </button>
+  </div>
+
+  <!-- Empty state - DÜZELTİLDİ: Sadece bir tane -->
+  <div *ngIf="parkingSpots.length === 0" class="empty-state">
+    <h3>Henüz park alanı eklenmemiş</h3>
+    <p>Yukarıdaki "Alan Ekle" butonuna tıklayarak manuel olarak park alanı ekleyebilir veya "Otomatik Oluştur" ile toplam alan sayısı kadar park alanı oluşturabilirsiniz.</p>
+    <p><strong>Not:</strong> Slot tipleri otoparkınızın mevcut özelliklerine göre belirlenecektir.</p>
+    
+    <!-- Özellik uyarısı -->
+    <div class="warning-message" *ngIf="getAvailableSpotTypes().length === 0">
+      ⚠️ Henüz hiçbir otopark özelliği seçilmediği için park alanı oluşturulamaz. 
+      <a href="#" (click)="goToStep(1); $event.preventDefault()">
+        Özellikler adımına giderek gerekli özellikleri seçiniz.
+      </a>
     </div>
+  </div>
 
-    <div *ngIf="parkingSpots.length === 0" class="empty-state">
-      <h3>Henüz park alanı eklenmemiş</h3>
-      <p>Otomatik oluştur butonuna tıklayarak toplam alan sayısı kadar park alanı oluşturabilir veya manuel olarak ekleyebilirsiniz.</p>
-      <p><strong>Not:</strong> Slot özellikleri otoparkınızın mevcut özelliklerine göre belirlenecektir.</p>
-    </div>
-
+  <!-- Park alanları listesi - DÜZELTİLDİ -->
+  <div *ngIf="parkingSpots.length > 0">
+    <h4>Park Alanları Listesi ({{ parkingSpots.length }} adet):</h4>
+    
     <div *ngFor="let spot of parkingSpots.controls; let i = index" 
          class="spot-item" 
          [formGroupName]="i">
       
       <div class="item-header">
         <div class="item-title">
-          Park Alanı {{ i + 1 }}
-          <!-- Slot özellik göstergeleri -->
-          <span class="slot-badges">
-            <span class="badge badge-charging" *ngIf="spot.get('isCharcingStation')?.value">🔌</span>
-            <span class="badge badge-disabled" *ngIf="spot.get('isDisabledParking')?.value">♿</span>
-            <span class="badge badge-normal" *ngIf="!spot.get('isCharcingStation')?.value && !spot.get('isDisabledParking')?.value">🚗</span>
-          </span>
+          <h5>
+            Park Alanı {{ i + 1 }} - {{ spot.get('spotNumber')?.value || 'Belirlenmemiş' }}
+            <!-- Slot tip göstergesi -->
+            <span class="slot-badges">
+              <span class="badge" 
+                    [ngClass]="{
+                      'badge-standard': spot.get('spotType')?.value === ParkingSpotType.Standard,
+                      'badge-electric': spot.get('spotType')?.value === ParkingSpotType.Electric,
+                      'badge-disabled': spot.get('spotType')?.value === ParkingSpotType.DisabledCar,
+                      'badge-motorcycle': spot.get('spotType')?.value === ParkingSpotType.Motorcycle,
+                      'badge-bicycle': spot.get('spotType')?.value === ParkingSpotType.Bicycle,
+                      'badge-truck': spot.get('spotType')?.value === ParkingSpotType.Truck
+                    }">
+                {{ getSpotTypeLabel(spot.get('spotType')?.value) }}
+              </span>
+            </span>
+          </h5>
         </div>
-        <button type="button" class="btn btn-danger" (click)="removeParkingSpot(i)">
+        <button type="button" 
+                class="btn btn-danger btn-sm" 
+                (click)="removeParkingSpot(i)">
           Kaldır
         </button>
       </div>
@@ -500,62 +779,147 @@
           <input 
             formControlName="spotNumber" 
             type="text"
+            class="form-control"
             [class.error]="isArrayFieldInvalid('parkingSpots', i, 'spotNumber')"
             placeholder="Örn: A1, B2">
           <div class="error-message" *ngIf="isArrayFieldInvalid('parkingSpots', i, 'spotNumber')">
             {{ getArrayFieldError('parkingSpots', i, 'spotNumber') }}
           </div>
         </div>
-        
-        <div class="form-group">
-          <div class="checkbox-group">
-            <label>
-              <input type="checkbox" formControlName="isOccupied">
-              <span>Şu anda dolu</span>
-            </label>
+
+        <div class="form-group" [class.error]="isArrayFieldInvalid('parkingSpots', i, 'floor')">
+          <label>Kat *</label>
+          <input 
+            formControlName="floor" 
+            type="number"
+            class="form-control"
+            [class.error]="isArrayFieldInvalid('parkingSpots', i, 'floor')"
+            min="1" max="10"
+            placeholder="1">
+          <div class="error-message" *ngIf="isArrayFieldInvalid('parkingSpots', i, 'floor')">
+            {{ getArrayFieldError('parkingSpots', i, 'floor') }}
           </div>
+        </div>
+
+        <div class="form-group" [class.error]="isArrayFieldInvalid('parkingSpots', i, 'spotType')">
+          <label>Alan Tipi *</label>
+          <select formControlName="spotType" 
+                  class="form-control"
+                  [class.error]="isArrayFieldInvalid('parkingSpots', i, 'spotType')">
+            <option value="">Alan Tipi Seçiniz</option>
+            <!-- Dinamik olarak mevcut özelliklere göre spot tipleri -->
+            <option *ngFor="let spotType of getAvailableSpotTypes()" [value]="spotType">
+              {{ getSpotTypeLabel(spotType) }}
+            </option>
+          </select>
+          <div class="error-message" *ngIf="isArrayFieldInvalid('parkingSpots', i, 'spotType')">
+            {{ getArrayFieldError('parkingSpots', i, 'spotType') }}
+          </div>
+        </div>
+        
+        <div class="form-group" style="text-align: center;">
+          <label>Aktif</label>
+          <div class="checkbox-group">
+            <input type="checkbox" 
+                   formControlName="isActive" 
+                   style="transform: scale(1.2);">
+          </div>
+          <small class="help-text">
+            İşaretli = Aktif
+          </small>
         </div>
       </div>
 
-      <!-- Özellik seçimleri - sadece mevcut özellikler için -->
-      <div class="form-row">
-        <div class="form-group">
-          <label>Slot Özellikleri:</label>
-          <div class="checkbox-group feature-checkboxes">
-            <label *ngIf="availableSlotFeatures.hasCharging">
-              <input type="checkbox" formControlName="isCharcingStation">
-              <span>🔌 Şarj İstasyonu</span>
-            </label>
-            <label *ngIf="availableSlotFeatures.hasDisabled">
-              <input type="checkbox" formControlName="isDisabledParking">
-              <span>♿ Engelli Alanı</span>
-            </label>
-            
-            <!-- Eğer hiç özellik yoksa bilgilendirme -->
-            <div *ngIf="!availableSlotFeatures.hasCharging && !availableSlotFeatures.hasDisabled" 
-                 class="no-features-info">
-              <small class="text-muted">
-                Bu slot için özel özellik mevcut değil. 
-                <a href="#" (click)="goToStep(1); $event.preventDefault()">Otopark özelliklerini düzenlemek için tıklayın.</a>
-              </small>
-            </div>
-          </div>
-        </div>
+      <!-- Yardım metinleri -->
+      <div class="help-section">
+        <small class="help-text">
+          <span *ngIf="getAvailableSpotTypes().length === 1">
+            Sadece <strong>{{ getSpotTypeLabel(getAvailableSpotTypes()[0]) }}</strong> tipi mevcut.
+          </span>
+          <span *ngIf="getAvailableSpotTypes().length > 1">
+            {{ getAvailableSpotTypes().length }} farklı alan tipi mevcut.
+          </span>
+          <span *ngIf="getAvailableSpotTypes().length === 0">
+            Hiçbir alan tipi mevcut değil. Lütfen önce otopark özelliklerini seçiniz.
+          </span>
+        </small>
+        
+        <!-- Seçilen tip hakkında bilgi -->
+        <small class="help-text" 
+               *ngIf="spot.get('spotType')?.value"
+               style="display: block; margin-top: 5px; color: var(--success-color); font-weight: 500;">
+          ✓ Seçilen tip: <strong>{{ getSpotTypeLabel(spot.get('spotType')?.value) }}</strong>
+          <span *ngIf="spot.get('spotType')?.value === ParkingSpotType.Electric">
+            - Şarj istasyonu özelliği gerekli
+          </span>
+          <span *ngIf="spot.get('spotType')?.value === ParkingSpotType.DisabledCar">
+            - Engelli alanı özelliği gerekli
+          </span>
+          <span *ngIf="spot.get('spotType')?.value === ParkingSpotType.Motorcycle">
+            - Motosiklet alanı özelliği gerekli
+          </span>
+          <span *ngIf="spot.get('spotType')?.value === ParkingSpotType.Bicycle">
+            - Bisiklet parkı özelliği gerekli
+          </span>
+          <span *ngIf="spot.get('spotType')?.value === ParkingSpotType.Truck">
+            - Kamyon alanı özelliği gerekli
+          </span>
+        </small>
       </div>
 
       <!-- Uyarı mesajları -->
-      <div class="warning-message" 
-           *ngIf="spot.get('isCharcingStation')?.value && !availableSlotFeatures.hasCharging">
-        ⚠️ Bu slotta şarj özelliği seçili ancak otoparkınızda şarj istasyonu özelliği bulunmuyor.
-        <a href="#" (click)="goToStep(1); $event.preventDefault()">Otopark özelliklerini düzenleyin</a>
-      </div>
-      <div class="warning-message" 
-           *ngIf="spot.get('isDisabledParking')?.value && !availableSlotFeatures.hasDisabled">
-        ⚠️ Bu slotta engelli özelliği seçili ancak otoparkınızda engelli alanı özelliği bulunmuyor.
-        <a href="#" (click)="goToStep(1); $event.preventDefault()">Otopark özelliklerini düzenleyin</a>
+      <div class="warning-messages">
+        <div class="warning-message" 
+             *ngIf="spot.get('spotType')?.value === ParkingSpotType.Electric && !availableSlotFeatures.hasCharging">
+          ⚠️ Bu slotta elektrikli araç tipi seçili ancak otoparkınızda şarj istasyonu özelliği bulunmuyor.
+          <a href="#" (click)="goToStep(1); $event.preventDefault()">Otopark özelliklerini düzenleyin</a>
+        </div>
+        <div class="warning-message" 
+             *ngIf="spot.get('spotType')?.value === ParkingSpotType.DisabledCar && !availableSlotFeatures.hasDisabled">
+          ⚠️ Bu slotta engelli araç tipi seçili ancak otoparkınızda engelli alanı özelliği bulunmuyor.
+          <a href="#" (click)="goToStep(1); $event.preventDefault()">Otopark özelliklerini düzenleyin</a>
+        </div>
+        <div class="warning-message" 
+             *ngIf="spot.get('spotType')?.value === ParkingSpotType.Motorcycle && !availableSlotFeatures.hasMotorcycle">
+          ⚠️ Bu slotta motosiklet tipi seçili ancak otoparkınızda motosiklet alanı özelliği bulunmuyor.
+          <a href="#" (click)="goToStep(1); $event.preventDefault()">Otopark özelliklerini düzenleyin</a>
+        </div>
+        <div class="warning-message" 
+             *ngIf="spot.get('spotType')?.value === ParkingSpotType.Bicycle && !availableSlotFeatures.hasBicycle">
+          ⚠️ Bu slotta bisiklet tipi seçili ancak otoparkınızda bisiklet parkı özelliği bulunmuyor.
+          <a href="#" (click)="goToStep(1); $event.preventDefault()">Otopark özelliklerini düzenleyin</a>
+        </div>
+        <div class="warning-message" 
+             *ngIf="spot.get('spotType')?.value === ParkingSpotType.Truck && !availableSlotFeatures.hasTruck">
+          ⚠️ Bu slotta kamyon tipi seçili ancak otoparkınızda kamyon alanı özelliği bulunmuyor.
+          <a href="#" (click)="goToStep(1); $event.preventDefault()">Otopark özelliklerini düzenleyin</a>
+        </div>
       </div>
     </div>
   </div>
+
+  <!-- Park alanları step'inde özellik uyumluluğu kontrolü -->
+  <div class="parking-spots-feature-check" *ngIf="parkingSpots.length > 0">
+    <h4>Slot-Özellik Uyumluluğu</h4>
+    <div class="requirement-status" [ngClass]="validateParkingSpotsFeatureCompatibility().isValid ? 'valid' : 'invalid'">
+      <div class="status-icon">
+        <span *ngIf="validateParkingSpotsFeatureCompatibility().isValid">✅</span>
+        <span *ngIf="!validateParkingSpotsFeatureCompatibility().isValid">❌</span>
+      </div>
+      <div class="status-messages">
+        <div *ngIf="validateParkingSpotsFeatureCompatibility().isValid" class="success-message">
+          <strong>Tüm özellikler için gerekli slotlar oluşturuldu!</strong>
+        </div>
+        <div *ngIf="!validateParkingSpotsFeatureCompatibility().isValid" class="error-messages">
+          <div *ngFor="let error of validateParkingSpotsFeatureCompatibility().missingSpotTypes" class="error-item">
+            <strong>{{ error }}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 
   <!-- Navigation Buttons -->
   <div class="navigation-buttons">

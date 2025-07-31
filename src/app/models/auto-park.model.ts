@@ -5,43 +5,48 @@ import { Pricing } from "./pricing";
 
 export interface AutoPark {
   id?: string;
-
   info:AutoParkInfo;
-
  
 }
 
-export interface AutoParkInfo{
-
+export interface AutoParkInfo {
   name: string;
   address: string;
-  longitude:string;
-  latitude: string;
+  parkingFloors: number;
+  latitude?: string;
+  longitude?: string;
   totalSpots: number;
   availableSpots: number;
+  createdAt?:Date;
+  // Detaylı spot bilgileri
+  totalBicycleSpots?: number;
+  availableBicycleSpots?: number;
+  totalMotorcycleSpots?: number;
+  availableMotorcycleSpots?: number;
+  totalTruckSpots?: number;
+  availableTruckSpots?: number;
+  totalCarSpots?: number;
+  availableCarSpots?: number;
+  totalElectricCarSpots?: number;
+  availableElectricCarSpots?: number;
+  totalDisabledCarSpots?: number;
+  availableDisabledCarSpots?: number;
+  
+  // Durum ve sahiplik bilgileri
   isActive: boolean;
   ownerId?: string;
-  createdAt?: string;
+  
+  // Özellikler
   hasChargingStation: boolean;
-  hasBicycleParking: boolean;
+  hasBicycleSlot: boolean;
   hasCarWash: boolean;
   hasSecurity: boolean;
-  hasDisabledParking: boolean;
+  hasDisabledSlot: boolean;
   hasMotorcycleSlot: boolean;
   hasToilet: boolean;
-  isFree:boolean;
-
-
-
-
-}
-
-export interface Comment{
-  id:string;
-  rating:string;
-  userId: string;
-  createdAt:string;
-
+  hasMosque: boolean;
+  hasTruckSlot:boolean;
+  isFree: boolean;
 }
 
 

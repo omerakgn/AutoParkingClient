@@ -1,13 +1,10 @@
+import { ParkingSpotType } from "../enums/parkingspottype";
 
 export interface ParkingSpot {
   id?: string;
   spotNumber: string;
-  isOccupied: boolean;
-  autoParkId: string;
-  vehicleId?: number;
-  occupiedSince?: Date;
-  freedAt?: Date;
-  createdAt?: Date;
-  isCharcingStation: boolean;
-  isDisabledParking: boolean;
+  floor: number;
+  spotType: ParkingSpotType;
+  isActive: boolean;
+
 }

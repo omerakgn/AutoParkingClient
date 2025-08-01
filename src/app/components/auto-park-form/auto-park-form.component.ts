@@ -1,3 +1,4 @@
+// auto-park-form.component.ts (Ana Container)
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, FormArray, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { AutoParkService } from '../../services/auto-park.service';
@@ -13,7 +14,6 @@ import { Router } from '@angular/router';
 import { ToastrService } from '../../services/toastr.service';
 import { LocationPickerComponent } from '../location-picker/location-picker.component';
 import { ChangeDetectorRef } from '@angular/core';
-
 
 export const PARKING_SPOT_TYPE_LABELS: Record<ParkingSpotType, string> = {
   [ParkingSpotType.Standard]: 'Standart',
@@ -80,113 +80,6 @@ export class AutoParkFormComponent implements OnInit {
   Math = Math;
   parseFloat = parseFloat;
   parseInt = parseInt;
-  // auto-park-form.component.ts - PART 2 (Helper Methods)
-
-  getSpotTypeLabel(spotType: any): string {
-    if (spotType === null || spotType === undefined) {
-      return 'Seçilmemiş';
-    }
-    return this.PARKING_SPOT_TYPE_LABELS[spotType as ParkingSpotType] || 'Bilinmeyen Tip';
-  }
-
-  getSelectedFeatures(): string[] {
-    const features: string[] = [];
-    const infoValue = this.infoForm.value;
-    
-    if (infoValue.isActive) features.push('Aktif');
-    if (infoValue.hasChargingStation) features.push('Şarj İstasyonu');
-    if (infoValue.hasCarWash) features.push('Araç Yıkama');
-    if (infoValue.hasToilet) features.push('Tuvalet');
-    if (infoValue.hasDisabledSlot) features.push('Engelli Alanı');
-    if (infoValue.hasSecurity) features.push('Güvenlik');
-    if (infoValue.hasMotorcycleSlot) features.push('Motosiklet Alanı');
-    if (infoValue.hasBicycleSlot) features.push('Bisiklet Parkı');
-    if (infoValue.isFree) features.push('Ücretsiz');
-    if (infoValue.hasTruckSlot) features.push('Kamyon Alanı'); // Yeni eklendi
-    
-    return features;
-  }
-
-  isFreeParkingSelected(): boolean {
-    return this.infoForm.get('isFree')?.value || false;
-  }
-
-  getProgressPercentage(): number {
-    let totalSteps = this.totalSteps;
-    let currentProgress = this.currentStep;
-    
-    if (this.isFreeParkingSelected()) {
-      totalSteps = totalSteps - 1;
-      
-      if (this.currentStep > 2) {
-        currentProgress = currentProgress - 1;
-      }
-    }
-    
-    return ((currentProgress + 1) / totalSteps) * 100;
-  }
-
-  scrollToTop(): void {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  showValidationErrors(): void {
-    const firstErrorElement = document.querySelector('.error');
-    if (firstErrorElement) {
-      firstErrorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  }
-
-  generateSpotNumber(): string {
-  const currentCount = this.parkingSpots.length + 1;
-  const letter = String.fromCharCode(65 + Math.floor((currentCount - 1) / 26)); // A, B, C...
-  const number = ((currentCount - 1) % 26) + 1;
-  return `${letter}${number}`;
-}
-
-  generateSequentialSpotNumber(index: number): string {
-    const lettersPerGroup = 26;
-    const letterIndex = Math.floor((index - 1) / lettersPerGroup);
-    const numberInGroup = ((index - 1) % lettersPerGroup) + 1;
-    
-    const letter = String.fromCharCode(65 + letterIndex);
-    return `${letter}${numberInGroup}`;
-  }
-
-  // GETTERS
-  get workers(): FormArray {
-    return this.autoParkForm.get('workers') as FormArray;
-  }
-
-  get parkingSpots(): FormArray {
-    return this.autoParkForm.get('parkingSpots') as FormArray;
-  }
-
-  get infoForm(): FormGroup {
-    return this.autoParkForm.get('info') as FormGroup;
-  }
-
-  get pricing(): FormArray {
-    return this.autoParkForm.get('pricing') as FormArray;
-  }
-
-get availableSlotFeatures(): { 
-  hasCharging: boolean, 
-  hasDisabled: boolean, 
-  hasMotorcycle: boolean, 
-  hasBicycle: boolean,
-  hasTruck: boolean
-} {
-  const infoFormValue = this.infoForm.value;
-  return {
-    hasCharging: infoFormValue.hasChargingStation || false,
-    hasDisabled: infoFormValue.hasDisabledSlot || false,
-    hasMotorcycle: infoFormValue.hasMotorcycleSlot || false,
-    hasBicycle: infoFormValue.hasBicycleSlot || false,
-    hasTruck: infoFormValue.hasTruckSlot || false // DÜZELTİLDİ
-  };
-}
-  // auto-park-form.component.ts - PART 3 (Form Creation & Setup)
 
   createForm(): FormGroup {
     return this.fb.group({
@@ -283,225 +176,332 @@ get availableSlotFeatures(): {
     });
   }
 
-  private updateSlotCompatibility(): void {
-    const features = this.availableSlotFeatures;
-    
-    for (let i = 0; i < this.parkingSpots.length; i++) {
-      const spotGroup = this.parkingSpots.at(i) as FormGroup;
-      const currentValues = spotGroup.value;
-      
-      let needsUpdate = false;
-      const updates: any = {};
-      
-      // Elektrikli araç kontrolü
-      if (currentValues.spotType === ParkingSpotType.Electric && !features.hasCharging) {
-        updates.spotType = ParkingSpotType.Standard;
-        needsUpdate = true;
-      }
-      
-      // Engelli araç kontrolü
-      if (currentValues.spotType === ParkingSpotType.DisabledCar && !features.hasDisabled) {
-        updates.spotType = ParkingSpotType.Standard;
-        needsUpdate = true;
-      }
-      
-      // Motosiklet kontrolü
-      if (currentValues.spotType === ParkingSpotType.Motorcycle && !features.hasMotorcycle) {
-        updates.spotType = ParkingSpotType.Standard;
-        needsUpdate = true;
-      }
-      
-      // Bisiklet kontrolü
-      if (currentValues.spotType === ParkingSpotType.Bicycle && !features.hasBicycle) {
-        updates.spotType = ParkingSpotType.Standard;
-        needsUpdate = true;
-      }
-      
-      // Kamyon kontrolü - EKLENEN KISM
-      if (currentValues.spotType === ParkingSpotType.Truck && !features.hasTruck) {
-        updates.spotType = ParkingSpotType.Standard;
-        needsUpdate = true;
-      }
-      
-      if (needsUpdate) {
-        spotGroup.patchValue(updates);
-        console.log(`Slot ${currentValues.spotNumber} özellikleri güncellendi:`, updates);
-      }
-    }
+  // =============================================
+  // GETTERS
+  // =============================================
+  get workers(): FormArray {
+    return this.autoParkForm.get('workers') as FormArray;
   }
-  // auto-park-form.component.ts - PART 4 (Location Picker & Validation)
 
-  onLocationSelected(event: any): void {
-    console.log('Konum seçildi (onLocationSelected):', event);
-    
-    let coordinates: LocationCoordinates;
-    
-    if (event && typeof event === 'object') {
-      if (event.latitude !== undefined && event.longitude !== undefined) {
-        coordinates = { latitude: event.latitude, longitude: event.longitude };
-      }
-      else if (event.detail && event.detail.latitude !== undefined) {
-        coordinates = { latitude: event.detail.latitude, longitude: event.detail.longitude };
-      }
-      else if (event.coords) {
-        coordinates = { latitude: event.coords.latitude, longitude: event.coords.longitude };
-      }
-      else {
-        console.warn('Beklenmeyen event formatı:', event);
-        return;
-      }
-    } else {
-      console.warn('Geçersiz event:', event);
-      return;
-    }
-    
+  get parkingSpots(): FormArray {
+    return this.autoParkForm.get('parkingSpots') as FormArray;
+  }
+
+  get infoForm(): FormGroup {
+    return this.autoParkForm.get('info') as FormGroup;
+  }
+
+  get pricing(): FormArray {
+    return this.autoParkForm.get('pricing') as FormArray;
+  }
+
+  get availableSlotFeatures(): { 
+    hasCharging: boolean, 
+    hasDisabled: boolean, 
+    hasMotorcycle: boolean, 
+    hasBicycle: boolean,
+    hasTruck: boolean
+  } {
+    const infoFormValue = this.infoForm.value;
+    return {
+      hasCharging: infoFormValue.hasChargingStation || false,
+      hasDisabled: infoFormValue.hasDisabledSlot || false,
+      hasMotorcycle: infoFormValue.hasMotorcycleSlot || false,
+      hasBicycle: infoFormValue.hasBicycleSlot || false,
+      hasTruck: infoFormValue.hasTruckSlot || false
+    };
+  }
+
+  // =============================================
+  // STEP COMPONENT EVENT HANDLERS
+  // =============================================
+  
+  // BasicInfoStep'ten gelen eventler
+  onBasicInfoValidated(isValid: boolean): void {
+    // Event handler sadece bilgi alır, nextStep() otomatik çağrılmaz
+    console.log('Basic info validation:', isValid);
+  }
+
+  onLocationUpdated(coordinates: LocationCoordinates): void {
     this.infoForm.patchValue({
       latitude: coordinates.latitude.toString(),
       longitude: coordinates.longitude.toString()
     });
-    
-    const latControl = this.infoForm.get('latitude');
-    const lngControl = this.infoForm.get('longitude');
-    
-    if (latControl) {
-      latControl.markAsTouched();
-      latControl.markAsDirty();
-      latControl.updateValueAndValidity();
-    }
-    
-    if (lngControl) {
-      lngControl.markAsTouched();
-      lngControl.markAsDirty();
-      lngControl.updateValueAndValidity();
+  }
+
+  // FeaturesStep'ten gelen eventler
+  onFeaturesValidated(isValid: boolean): void {
+    console.log('Features validation:', isValid);
+  }
+
+  onFeatureChanged(): void {
+    this.validateExistingPricing();
+    this.validateExistingParkingSpots();
+    this.updateSlotCompatibility();
+  }
+
+  // PricingStep'ten gelen eventler
+  onPricingValidated(isValid: boolean): void {
+    console.log('Pricing validation:', isValid);
+  }
+
+  // WorkersStep'ten gelen eventler
+  onWorkersValidated(isValid: boolean): void {
+    console.log('Workers validation:', isValid);
+  }
+
+  // ParkingSpotsStep'ten gelen eventler
+  onParkingSpotsValidated(isValid: boolean): void {
+    if (isValid) {
+      this.onSubmit();
     }
   }
 
-  onLocationConfirmed(event: any): void {
-    console.log('Konum onaylandı:', event);
-    
-    let coordinates: LocationCoordinates;
-    
-    if (event && typeof event === 'object') {
-      if (event.latitude !== undefined && event.longitude !== undefined) {
-        coordinates = { latitude: event.latitude, longitude: event.longitude };
-      }
-      else if (event.detail && event.detail.latitude !== undefined) {
-        coordinates = { latitude: event.detail.latitude, longitude: event.detail.longitude };
-      }
-      else if (event.coords) {
-        coordinates = { latitude: event.coords.latitude, longitude: event.coords.longitude };
-      }
-      else {
-        console.warn('Beklenmeyen event formatı:', event);
-        return;
-      }
-    } else {
-      console.warn('Geçersiz event:', event);
-      return;
+  // =============================================
+  // HELPER METHODS (Mevcut metodlarınız)
+  // =============================================
+  
+  getSpotTypeLabel(spotType: any): string {
+    if (spotType === null || spotType === undefined) {
+      return 'Seçilmemiş';
     }
-    
-    this.infoForm.patchValue({
-      latitude: coordinates.latitude.toString(),
-      longitude: coordinates.longitude.toString()
-    });
-    
-    const latControl = this.infoForm.get('latitude');
-    const lngControl = this.infoForm.get('longitude');
-    
-    if (latControl) {
-      latControl.markAsTouched();
-      latControl.markAsDirty();
-      latControl.updateValueAndValidity();
-    }
-    
-    if (lngControl) {
-      lngControl.markAsTouched();
-      lngControl.markAsDirty();
-      lngControl.updateValueAndValidity();
-    }
-    
-    this.toastrService.success('Konum başarıyla seçildi', 'Başarılı');
+    return this.PARKING_SPOT_TYPE_LABELS[spotType as ParkingSpotType] || 'Bilinmeyen Tip';
   }
 
-  onLocationError(event: any): void {
-    console.error('Konum hatası:', event);
+  getSelectedFeatures(): string[] {
+    const features: string[] = [];
+    const infoValue = this.infoForm.value;
     
-    let errorMessage: string;
+    if (infoValue.isActive) features.push('Aktif');
+    if (infoValue.hasChargingStation) features.push('Şarj İstasyonu');
+    if (infoValue.hasCarWash) features.push('Araç Yıkama');
+    if (infoValue.hasToilet) features.push('Tuvalet');
+    if (infoValue.hasDisabledSlot) features.push('Engelli Alanı');
+    if (infoValue.hasSecurity) features.push('Güvenlik');
+    if (infoValue.hasMotorcycleSlot) features.push('Motosiklet Alanı');
+    if (infoValue.hasBicycleSlot) features.push('Bisiklet Parkı');
+    if (infoValue.isFree) features.push('Ücretsiz');
+    if (infoValue.hasTruckSlot) features.push('Kamyon Alanı');
     
-    if (typeof event === 'string') {
-      errorMessage = event;
-    } else if (event && event.message) {
-      errorMessage = event.message;
-    } else if (event && event.detail && event.detail.message) {
-      errorMessage = event.detail.message;
-    } else {
-      errorMessage = 'Bilinmeyen konum hatası';
-    }
-    
-    this.toastrService.error(errorMessage, 'Konum Hatası');
+    return features;
   }
 
-  onMapReady(map: any): void {
-    console.log('Harita hazır:', map);
-    setTimeout(() => {
-      if (map && map.invalidateSize) {
-        map.invalidateSize();
-      }
-    }, 100);
+  isFreeParkingSelected(): boolean {
+    return this.infoForm.get('isFree')?.value || false;
   }
 
-  openInGoogleMaps(): void {
-    const latitude = this.infoForm.get('latitude')?.value;
-    const longitude = this.infoForm.get('longitude')?.value;
+  getProgressPercentage(): number {
+    let totalSteps = this.totalSteps;
+    let currentProgress = this.currentStep;
     
-    if (latitude && longitude) {
-      const url = `https://www.google.com/maps?q=${latitude},${longitude}`;
-      window.open(url, '_blank');
-    }
-  }
-
-  copyCoordinates(): void {
-    const latitude = this.infoForm.get('latitude')?.value;
-    const longitude = this.infoForm.get('longitude')?.value;
-    
-    if (latitude && longitude) {
-      const coordinates = `${parseFloat(latitude).toFixed(6)}, ${parseFloat(longitude).toFixed(6)}`;
+    if (this.isFreeParkingSelected()) {
+      totalSteps = totalSteps - 1;
       
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(coordinates).then(() => {
-          this.toastrService.success('Koordinatlar kopyalandı: ' + coordinates, 'Başarılı');
-        }).catch(err => {
-          console.error('Kopyalama hatası:', err);
-          this.fallbackCopyToClipboard(coordinates);
-        });
+      if (this.currentStep > 2) {
+        currentProgress = currentProgress - 1;
+      }
+    }
+    
+    return ((currentProgress + 1) / totalSteps) * 100;
+  }
+
+  // =============================================
+  // NAVIGATION METHODS
+  // =============================================
+  nextStep(): void {
+    if (this.currentStep < this.totalSteps - 1) {
+      if (this.validateCurrentStep()) {
+        let nextStep = this.currentStep + 1;
+        
+        if (nextStep === 2 && this.isFreeParkingSelected()) {
+          nextStep = 3;
+        }
+        
+        this.currentStep = nextStep;
+        this.scrollToTop();
       } else {
-        this.fallbackCopyToClipboard(coordinates);
+        this.markCurrentStepAsTouched();
+        this.showValidationErrors();
+      }
+    } else {
+      this.onSubmit();
+    }
+  }
+
+  prevStep(): void {
+    if (this.currentStep > 0) {
+      let prevStep = this.currentStep - 1;
+      
+      if (prevStep === 2 && this.isFreeParkingSelected()) {
+        prevStep = 1;
+      }
+      
+      this.currentStep = prevStep;
+      this.scrollToTop();
+    }
+  }
+
+  goToStep(step: number): void {
+    if (step >= 0 && step < this.totalSteps) {
+      if (step === 2 && this.isFreeParkingSelected()) {
+        return;
+      }
+      
+      if (this.canGoToStep(step)) {
+        this.currentStep = step;
+        this.scrollToTop();
       }
     }
   }
 
-  private fallbackCopyToClipboard(text: string): void {
-    const textArea = document.createElement('textarea');
-    textArea.value = text;
-    textArea.style.position = 'fixed';
-    textArea.style.left = '-999999px';
-    textArea.style.top = '-999999px';
-    document.body.appendChild(textArea);
-    textArea.focus();
-    textArea.select();
-    
-    try {
-      document.execCommand('copy');
-      this.toastrService.success('Koordinatlar kopyalandı: ' + text, 'Başarılı');
-    } catch (err) {
-      console.error('Kopyalama hatası:', err);
-      this.toastrService.error('Kopyalama başarısız. Koordinatlar: ' + text, 'Hata');
+  canGoToStep(step: number): boolean {
+    if (step <= this.currentStep) {
+      return true;
     }
     
-    document.body.removeChild(textArea);
+    if (step === 2 && this.isFreeParkingSelected()) {
+      return false;
+    }
+    
+    for (let i = 0; i < step; i++) {
+      if (i === 2 && this.isFreeParkingSelected()) {
+        continue;
+      }
+      
+      if (!this.isStepValid(i)) {
+        return false;
+      }
+    }
+    
+    return true;
   }
 
-  // VALIDATORS
+  isStepValid(step: number): boolean {
+    switch (step) {
+      case 0:
+        const basicFieldsValid = 
+          this.infoForm.get('name')?.valid &&
+          this.infoForm.get('address')?.valid &&
+          this.infoForm.get('parkingFloors')?.valid &&
+          this.infoForm.get('latitude')?.valid &&
+          this.infoForm.get('longitude')?.valid &&
+          this.infoForm.get('totalSpots')?.valid;
+        
+        return !!basicFieldsValid;
+        
+      case 1:
+        const distributionStatus = this.getSpotDistributionStatus();
+        const featureSlotRequirements = this.validateFeatureSlotRequirements();
+        
+        return distributionStatus.isValid && featureSlotRequirements.isValid;
+        
+      case 2:
+        if (this.isFreeParkingSelected()) {
+          return true;
+        }
+        const pricingValid = this.pricing.valid && this.pricing.length > 0;
+        return pricingValid;
+        
+      case 3:
+        const workersValid = this.workers.length === 0 || this.workers.valid;
+        return workersValid;
+        
+      case 4:
+        const spotsValid = this.parkingSpots.length === 0 || this.parkingSpots.valid;
+        const spotsFeatureCompatibility = this.validateParkingSpotsFeatureCompatibility();
+        
+        return spotsValid && spotsFeatureCompatibility.isValid;
+        
+      default:
+        return false;
+    }
+  }
+
+  validateCurrentStep(): boolean {
+    if (this.currentStep === 0) {
+      const nameValid = this.infoForm.get('name')?.valid;
+      const addressValid = this.infoForm.get('address')?.valid;
+      const latControl = this.infoForm.get('latitude');
+      const lngControl = this.infoForm.get('longitude');
+      const latValue = latControl?.value;
+      const lngValue = lngControl?.value;
+      const totalSpotsValid = this.infoForm.get('totalSpots')?.valid;
+      
+      if (!nameValid) {
+        this.toastrService.error('Lütfen otopark adını giriniz', 'Eksik Bilgi');
+        return false;
+      }
+      
+      if (!addressValid) {
+        this.toastrService.error('Lütfen adres bilgisini giriniz', 'Eksik Bilgi');
+        return false;
+      }
+      
+      if (!totalSpotsValid) {
+        this.toastrService.error('Lütfen toplam alan sayısını giriniz', 'Eksik Bilgi');
+        return false;
+      }
+      
+      if (!latValue) {
+        this.toastrService.error('Lütfen haritadan konum seçiniz (Enlem)', 'Konum Gerekli');
+        latControl?.setErrors({ required: true });
+        latControl?.markAsTouched();
+        return false;
+      }
+      
+      if (!lngValue) {
+        this.toastrService.error('Lütfen haritadan konum seçiniz (Boylam)', 'Konum Gerekli');
+        lngControl?.setErrors({ required: true });
+        lngControl?.markAsTouched();
+        return false;
+      }
+      
+      if (!this.isValidCoordinates(latValue, lngValue)) {
+        this.toastrService.error('Seçilen koordinatlar geçerli değil', 'Konum Hatası');
+        return false;
+      }
+      
+      return true;
+    }
+    
+    if (this.currentStep === 1) {
+      const distributionStatus = this.getSpotDistributionStatus();
+      const featureSlotRequirements = this.validateFeatureSlotRequirements();
+      
+      if (!distributionStatus.isValid) {
+        this.toastrService.error(distributionStatus.message, 'Alan Dağılımı Hatası');
+        return false;
+      }
+    
+      if (!featureSlotRequirements.isValid) {
+        const errorMessage = featureSlotRequirements.missingFeatures.join('\n');
+        this.toastrService.error(errorMessage, 'Özellik-Alan Uyumsuzluğu');
+        return false;
+      }
+      
+      return true;
+    }
+    
+    const isValid = this.isStepValid(this.currentStep);
+    
+    if (this.currentStep === 4 && isValid && this.parkingSpots.length > 0) {
+      const slotFeatureValid = this.validateSlotFeatures();
+      const spotsFeatureCompatibility = this.validateParkingSpotsFeatureCompatibility();
+      
+      if (!spotsFeatureCompatibility.isValid) {
+        const errorMessage = spotsFeatureCompatibility.missingSpotTypes.join('\n');
+        this.toastrService.error(errorMessage, 'Slot-Özellik Uyumsuzluğu');
+        return false;
+      }
+      
+      return slotFeatureValid;
+    }
+    return isValid;
+  }
+
+  // =============================================
+  // VALIDATORS (Mevcut validatorlarınız)
+  // =============================================
   latitudeValidator(control: AbstractControl): ValidationErrors | null {
     if (!control.value) return null;
     
@@ -574,8 +574,10 @@ get availableSlotFeatures(): {
     
     return null;
   }
-  // auto-park-form.component.ts - PART 5 (Spot Distribution & Navigation)
 
+  // =============================================
+  // VALIDATION HELPER METHODS
+  // =============================================
   validateSpotDistribution(): boolean {
     const infoValues = this.infoForm.value;
     const totalSpots = parseInt(infoValues.totalSpots) || 0;
@@ -593,7 +595,6 @@ get availableSlotFeatures(): {
     const difference = totalSpots - detailedSpotsTotal;
     
     if (difference !== 0) {
-      console.log(`Alan dağılımı uyumsuzluğu: Toplam ${totalSpots}, Detay toplamı ${detailedSpotsTotal}, Fark: ${difference}`);
       return false;
     }
     
@@ -639,232 +640,95 @@ get availableSlotFeatures(): {
     }
   }
 
-  // NAVIGATION METHODS
-  nextStep(): void {
-    console.log('nextStep çağrıldı, currentStep:', this.currentStep);
-    console.log('Form valid durumu:', this.autoParkForm.valid);
-    console.log('Mevcut adım valid durumu:', this.validateCurrentStep());
+  validateFeatureSlotRequirements(): { isValid: boolean, missingFeatures: string[] } {
+    const infoValues = this.infoForm.value;
+    const missingFeatures: string[] = [];
     
-    if (this.currentStep < this.totalSteps - 1) {
-      if (this.validateCurrentStep()) {
-        let nextStep = this.currentStep + 1;
-        
-        if (nextStep === 2 && this.isFreeParkingSelected()) {
-          nextStep = 3;
-        }
-        
-        this.currentStep = nextStep;
-        this.scrollToTop();
-        console.log('Yeni adım:', this.currentStep);
-      } else {
-        console.log('Adım validasyonu başarısız');
-        this.markCurrentStepAsTouched();
-        this.showValidationErrors();
-      }
-    } else {
-      this.onSubmit();
+    if (infoValues.hasChargingStation && (!infoValues.totalElectricCarSpots || infoValues.totalElectricCarSpots <= 0)) {
+      missingFeatures.push('Şarj istasyonu özelliği için en az 1 elektrikli araç alanı gerekli');
     }
+    
+    if (infoValues.hasDisabledSlot && (!infoValues.totalDisabledCarSpots || infoValues.totalDisabledCarSpots <= 0)) {
+      missingFeatures.push('Engelli alanı özelliği için en az 1 engelli araç alanı gerekli');
+    }
+    
+    if (infoValues.hasMotorcycleSlot && (!infoValues.totalMotorcycleSpots || infoValues.totalMotorcycleSpots <= 0)) {
+      missingFeatures.push('Motosiklet alanı özelliği için en az 1 motosiklet alanı gerekli');
+    }
+    
+    if (infoValues.hasBicycleSlot && (!infoValues.totalBicycleSpots || infoValues.totalBicycleSpots <= 0)) {
+      missingFeatures.push('Bisiklet parkı özelliği için en az 1 bisiklet alanı gerekli');
+    }
+    
+    if (infoValues.hasTruckSlot && (!infoValues.totalTruckSpots || infoValues.totalTruckSpots <= 0)) {
+      missingFeatures.push('Kamyon alanı özelliği için en az 1 kamyon alanı gerekli');
+    }
+    
+    return {
+      isValid: missingFeatures.length === 0,
+      missingFeatures
+    };
   }
 
-  prevStep(): void {
-    if (this.currentStep > 0) {
-      let prevStep = this.currentStep - 1;
-      
-      if (prevStep === 2 && this.isFreeParkingSelected()) {
-        prevStep = 1;
+  validateParkingSpotsFeatureCompatibility(): { isValid: boolean, missingSpotTypes: string[] } {
+    const infoValues = this.infoForm.value;
+    const spots = this.parkingSpots.value || [];
+    const missingSpotTypes: string[] = [];
+    
+    if (infoValues.hasChargingStation) {
+      const electricSpots = spots.filter((s: any) => s.spotType === ParkingSpotType.Electric);
+      if (electricSpots.length === 0) {
+        missingSpotTypes.push('Şarj istasyonu özelliği için en az 1 elektrikli araç slotu oluşturun');
       }
-      
-      this.currentStep = prevStep;
-      this.scrollToTop();
     }
+    
+    if (infoValues.hasDisabledSlot) {
+      const disabledSpots = spots.filter((s: any) => s.spotType === ParkingSpotType.DisabledCar);
+      if (disabledSpots.length === 0) {
+        missingSpotTypes.push('Engelli alanı özelliği için en az 1 engelli araç slotu oluşturun');
+      }
+    }
+    
+    if (infoValues.hasMotorcycleSlot) {
+      const motorcycleSpots = spots.filter((s: any) => s.spotType === ParkingSpotType.Motorcycle);
+      if (motorcycleSpots.length === 0) {
+        missingSpotTypes.push('Motosiklet alanı özelliği için en az 1 motosiklet slotu oluşturun');
+      }
+    }
+    
+    if (infoValues.hasBicycleSlot) {
+      const bicycleSpots = spots.filter((s: any) => s.spotType === ParkingSpotType.Bicycle);
+      if (bicycleSpots.length === 0) {
+        missingSpotTypes.push('Bisiklet parkı özelliği için en az 1 bisiklet slotu oluşturun');
+      }
+    }
+    
+    if (infoValues.hasTruckSlot) {
+      const truckSpots = spots.filter((s: any) => s.spotType === ParkingSpotType.Truck);
+      if (truckSpots.length === 0) {
+        missingSpotTypes.push('Kamyon alanı özelliği için en az 1 kamyon slotu oluşturun');
+      }
+    }
+    
+    return {
+      isValid: missingSpotTypes.length === 0,
+      missingSpotTypes
+    };
   }
 
-  goToStep(step: number): void {
-    if (step >= 0 && step < this.totalSteps) {
-      if (step === 2 && this.isFreeParkingSelected()) {
-        return;
-      }
-      
-      if (this.canGoToStep(step)) {
-        this.currentStep = step;
-        this.scrollToTop();
-      }
-    }
+  // =============================================
+  // UTILITY METHODS
+  // =============================================
+  scrollToTop(): void {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  canGoToStep(step: number): boolean {
-    if (step <= this.currentStep) {
-      return true;
+  showValidationErrors(): void {
+    const firstErrorElement = document.querySelector('.error');
+    if (firstErrorElement) {
+      firstErrorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-    
-    if (step === 2 && this.isFreeParkingSelected()) {
-      return false;
-    }
-    
-    for (let i = 0; i < step; i++) {
-      if (i === 2 && this.isFreeParkingSelected()) {
-        continue;
-      }
-      
-      if (!this.isStepValid(i)) {
-        return false;
-      }
-    }
-    
-    return true;
   }
-
-  isStepValid(step: number): boolean {
-  console.log(`isStepValid çağrıldı, step: ${step}`);
-  
-  switch (step) {
-    case 0:
-      const basicFieldsValid = 
-        this.infoForm.get('name')?.valid &&
-        this.infoForm.get('address')?.valid &&
-        this.infoForm.get('parkingFloors')?.valid &&
-        this.infoForm.get('latitude')?.valid &&
-        this.infoForm.get('longitude')?.valid &&
-        this.infoForm.get('totalSpots')?.valid;
-      
-      console.log('Basic fields valid:', basicFieldsValid);
-      return !!basicFieldsValid;
-      
-    case 1:
-      const distributionStatus = this.getSpotDistributionStatus();
-      const featureSlotRequirements = this.validateFeatureSlotRequirements();
-      
-      console.log('Distribution status:', distributionStatus);
-      console.log('Feature slot requirements:', featureSlotRequirements);
-      
-      return distributionStatus.isValid && featureSlotRequirements.isValid;
-      
-    case 2:
-      if (this.isFreeParkingSelected()) {
-        return true;
-      }
-      const pricingValid = this.pricing.valid && this.pricing.length > 0;
-      console.log('Pricing valid:', pricingValid);
-      return pricingValid;
-      
-    case 3:
-      const workersValid = this.workers.length === 0 || this.workers.valid;
-      console.log('Workers valid:', workersValid);
-      return workersValid;
-      
-    case 4:
-      const spotsValid = this.parkingSpots.length === 0 || this.parkingSpots.valid;
-      const spotsFeatureCompatibility = this.validateParkingSpotsFeatureCompatibility();
-      
-      console.log('Spots valid:', spotsValid);
-      console.log('Spots feature compatibility:', spotsFeatureCompatibility);
-      
-      return spotsValid && spotsFeatureCompatibility.isValid;
-      
-    default:
-      return false;
-  }
-}
-
-  validateCurrentStep(): boolean {
-    console.log('validateCurrentStep çağrıldı, currentStep:', this.currentStep);
-    
-    if (this.currentStep === 0) {
-      const nameValid = this.infoForm.get('name')?.valid;
-      const addressValid = this.infoForm.get('address')?.valid;
-      const latControl = this.infoForm.get('latitude');
-      const lngControl = this.infoForm.get('longitude');
-      const latValue = latControl?.value;
-      const lngValue = lngControl?.value;
-      const totalSpotsValid = this.infoForm.get('totalSpots')?.valid;
-      
-      console.log('Name valid:', nameValid);
-      console.log('Address valid:', addressValid);
-      console.log('Total spots valid:', totalSpotsValid);
-      console.log('Latitude valid:', latControl?.valid, 'Value:', latValue);
-      console.log('Longitude valid:', lngControl?.valid, 'Value:', lngValue);
-      
-      if (!nameValid) {
-        this.toastrService.error('Lütfen otopark adını giriniz', 'Eksik Bilgi');
-        return false;
-      }
-      
-      if (!addressValid) {
-        this.toastrService.error('Lütfen adres bilgisini giriniz', 'Eksik Bilgi');
-        return false;
-      }
-      
-      if (!totalSpotsValid) {
-        this.toastrService.error('Lütfen toplam alan sayısını giriniz', 'Eksik Bilgi');
-        return false;
-      }
-      
-      if (!latValue) {
-        this.toastrService.error('Lütfen haritadan konum seçiniz (Enlem)', 'Konum Gerekli');
-        latControl?.setErrors({ required: true });
-        latControl?.markAsTouched();
-        return false;
-      }
-      
-      if (!lngValue) {
-        this.toastrService.error('Lütfen haritadan konum seçiniz (Boylam)', 'Konum Gerekli');
-        lngControl?.setErrors({ required: true });
-        lngControl?.markAsTouched();
-        return false;
-      }
-      
-      if (!this.isValidCoordinates(latValue, lngValue)) {
-        this.toastrService.error('Seçilen koordinatlar geçerli değil', 'Konum Hatası');
-        return false;
-      }
-      
-      return true;
-    }
-    
-   if (this.currentStep === 1) {
-    const distributionStatus = this.getSpotDistributionStatus();
-    const featureSlotRequirements = this.validateFeatureSlotRequirements();
-    
-    if (!distributionStatus.isValid) {
-      this.toastrService.error(distributionStatus.message, 'Alan Dağılımı Hatası');
-      return false;
-    }
-  
-    if (!featureSlotRequirements.isValid) {
-      const errorMessage = featureSlotRequirements.missingFeatures.join('\n');
-      this.toastrService.error(errorMessage, 'Özellik-Alan Uyumsuzluğu');
-      return false;
-    }
-    
-    return true;
-}
-    
-    const isValid = this.isStepValid(this.currentStep);
-    
-    if (this.currentStep === 4 && isValid && this.parkingSpots.length > 0) {
-      const slotFeatureValid = this.validateSlotFeatures();
-      const spotsFeatureCompatibility = this.validateParkingSpotsFeatureCompatibility();
-      
-      if (!spotsFeatureCompatibility.isValid) {
-        const errorMessage = spotsFeatureCompatibility.missingSpotTypes.join('\n');
-        this.toastrService.error(errorMessage, 'Slot-Özellik Uyumsuzluğu');
-        return false;
-      }
-      
-      return slotFeatureValid;
-    }
-    return isValid;
-  }
-
-  private isValidCoordinates(lat: number | string, lng: number | string): boolean {
-    const latNum = typeof lat === 'string' ? parseFloat(lat) : lat;
-    const lngNum = typeof lng === 'string' ? parseFloat(lng) : lng;
-    
-    return !isNaN(latNum) && !isNaN(lngNum) && 
-           latNum >= -90 && latNum <= 90 && 
-           lngNum >= -180 && lngNum <= 180;
-  }
-  // auto-park-form.component.ts - PART 6 (Touch & Error Handling)
 
   markCurrentStepAsTouched(): void {
     switch (this.currentStep) {
@@ -911,7 +775,22 @@ get availableSlotFeatures(): {
     this.autoParkForm.markAllAsTouched();
   }
 
+  isStepCompleted(step: number): boolean {
+    return this.isStepValid(step);
+  }
+
+  private isValidCoordinates(lat: number | string, lng: number | string): boolean {
+    const latNum = typeof lat === 'string' ? parseFloat(lat) : lat;
+    const lngNum = typeof lng === 'string' ? parseFloat(lng) : lng;
+    
+    return !isNaN(latNum) && !isNaN(lngNum) && 
+           latNum >= -90 && latNum <= 90 && 
+           lngNum >= -180 && lngNum <= 180;
+  }
+
+  // =============================================
   // ERROR HANDLING METHODS
+  // =============================================
   isFieldInvalid(fieldName: string, groupName?: string): boolean {
     const control = groupName 
       ? this.autoParkForm.get(`${groupName}.${fieldName}`)
@@ -981,46 +860,167 @@ get availableSlotFeatures(): {
     return '';
   }
 
-  isStepCompleted(step: number): boolean {
-    return this.isStepValid(step);
+  // =============================================
+  // LOCATION PICKER METHODS
+  // =============================================
+  onLocationSelected(event: any): void {
+    let coordinates: LocationCoordinates;
+    
+    if (event && typeof event === 'object') {
+      if (event.latitude !== undefined && event.longitude !== undefined) {
+        coordinates = { latitude: event.latitude, longitude: event.longitude };
+      }
+      else if (event.detail && event.detail.latitude !== undefined) {
+        coordinates = { latitude: event.detail.latitude, longitude: event.detail.longitude };
+      }
+      else if (event.coords) {
+        coordinates = { latitude: event.coords.latitude, longitude: event.coords.longitude };
+      }
+      else {
+        console.warn('Beklenmeyen event formatı:', event);
+        return;
+      }
+    } else {
+      console.warn('Geçersiz event:', event);
+      return;
+    }
+    
+    this.infoForm.patchValue({
+      latitude: coordinates.latitude.toString(),
+      longitude: coordinates.longitude.toString()
+    });
+    
+    const latControl = this.infoForm.get('latitude');
+    const lngControl = this.infoForm.get('longitude');
+    
+    if (latControl) {
+      latControl.markAsTouched();
+      latControl.markAsDirty();
+      latControl.updateValueAndValidity();
+    }
+    
+    if (lngControl) {
+      lngControl.markAsTouched();
+      lngControl.markAsDirty();
+      lngControl.updateValueAndValidity();
+    }
   }
 
-  getStepValidationSummary(): string[] {
-    const summary: string[] = [];
+  onLocationConfirmed(event: any): void {
+    let coordinates: LocationCoordinates;
     
-    if (!this.isStepValid(0)) {
-      summary.push('Temel bilgiler eksik veya hatalı');
+    if (event && typeof event === 'object') {
+      if (event.latitude !== undefined && event.longitude !== undefined) {
+        coordinates = { latitude: event.latitude, longitude: event.longitude };
+      }
+      else if (event.detail && event.detail.latitude !== undefined) {
+        coordinates = { latitude: event.detail.latitude, longitude: event.detail.longitude };
+      }
+      else if (event.coords) {
+        coordinates = { latitude: event.coords.latitude, longitude: event.coords.longitude };
+      }
+      else {
+        console.warn('Beklenmeyen event formatı:', event);
+        return;
+      }
+    } else {
+      console.warn('Geçersiz event:', event);
+      return;
     }
     
-    if (!this.isStepValid(1)) {
-      summary.push('Alan dağılımı eksik veya hatalı');
+    this.infoForm.patchValue({
+      latitude: coordinates.latitude.toString(),
+      longitude: coordinates.longitude.toString()
+    });
+    
+    const latControl = this.infoForm.get('latitude');
+    const lngControl = this.infoForm.get('longitude');
+    
+    if (latControl) {
+      latControl.markAsTouched();
+      latControl.markAsDirty();
+      latControl.updateValueAndValidity();
     }
     
-    if (!this.isStepValid(2)) {
-      summary.push('Fiyatlandırma bilgileri eksik veya hatalı');
+    if (lngControl) {
+      lngControl.markAsTouched();
+      lngControl.markAsDirty();
+      lngControl.updateValueAndValidity();
     }
     
-    if (!this.isStepValid(3) && this.workers.length > 0) {
-      summary.push('Çalışan bilgileri eksik veya hatalı');
-    }
-    
-    if (!this.isStepValid(4) && this.parkingSpots.length > 0) {
-      summary.push('Park alanı bilgileri eksik veya hatalı');
-    }
-    
-    return summary;
+    this.toastrService.success('Konum başarıyla seçildi', 'Başarılı');
   }
 
-  resetForm(): void {
-    this.autoParkForm.reset();
-    this.currentStep = 0;
-    this.workers.clear();
-    this.parkingSpots.clear();
-    this.pricing.clear();
-    this.addDefaultPricing(false);
+  onLocationError(event: any): void {
+    let errorMessage: string;
+    
+    if (typeof event === 'string') {
+      errorMessage = event;
+    } else if (event && event.message) {
+      errorMessage = event.message;
+    } else if (event && event.detail && event.detail.message) {
+      errorMessage = event.detail.message;
+    } else {
+      errorMessage = 'Bilinmeyen konum hatası';
+    }
+    
+    this.toastrService.error(errorMessage, 'Konum Hatası');
   }
-  // auto-park-form.component.ts - PART 7 (Pricing Methods)
 
+  openInGoogleMaps(): void {
+    const latitude = this.infoForm.get('latitude')?.value;
+    const longitude = this.infoForm.get('longitude')?.value;
+    
+    if (latitude && longitude) {
+      const url = `https://www.google.com/maps?q=${latitude},${longitude}`;
+      window.open(url, '_blank');
+    }
+  }
+
+  copyCoordinates(): void {
+    const latitude = this.infoForm.get('latitude')?.value;
+    const longitude = this.infoForm.get('longitude')?.value;
+    
+    if (latitude && longitude) {
+      const coordinates = `${parseFloat(latitude).toFixed(6)}, ${parseFloat(longitude).toFixed(6)}`;
+      
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(coordinates).then(() => {
+          this.toastrService.success('Koordinatlar kopyalandı: ' + coordinates, 'Başarılı');
+        }).catch(err => {
+          console.error('Kopyalama hatası:', err);
+          this.fallbackCopyToClipboard(coordinates);
+        });
+      } else {
+        this.fallbackCopyToClipboard(coordinates);
+      }
+    }
+  }
+
+  private fallbackCopyToClipboard(text: string): void {
+    const textArea = document.createElement('textarea');
+    textArea.value = text;
+    textArea.style.position = 'fixed';
+    textArea.style.left = '-999999px';
+    textArea.style.top = '-999999px';
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    
+    try {
+      document.execCommand('copy');
+      this.toastrService.success('Koordinatlar kopyalandı: ' + text, 'Başarılı');
+    } catch (err) {
+      console.error('Kopyalama hatası:', err);
+      this.toastrService.error('Kopyalama başarısız. Koordinatlar: ' + text, 'Hata');
+    }
+    
+    document.body.removeChild(textArea);
+  }
+
+  // =============================================
+  // PRICING METHODS
+  // =============================================
   addDefaultPricing(isFree: boolean = false): void {
     this.parkingSpotTypes.forEach(spotType => {
       const pricingGroup = this.fb.group({
@@ -1048,52 +1048,63 @@ get availableSlotFeatures(): {
   }
 
   checkPricingOverlap(): boolean {
-  const spotTypes = this.pricing.controls.map(control => control.get('spotType')?.value);
-  const uniqueSpotTypes = [...new Set(spotTypes)];
-  return spotTypes.length !== uniqueSpotTypes.length;
-}
+    const spotTypes = this.pricing.controls.map(control => control.get('spotType')?.value);
+    const uniqueSpotTypes = [...new Set(spotTypes)];
+    return spotTypes.length !== uniqueSpotTypes.length;
+  }
 
-  
   suggestPricingTimes(): void {
-  // Önce mevcut fiyatlandırmaları temizle
-  while (this.pricing.length !== 0) {
-    this.pricing.removeAt(0);
-  }
-  
-  // Mevcut özelliklere göre önerilen fiyatlar
-  const availableSpotTypes = this.getAvailableSpotTypes();
-  
-  // Her mevcut slot tipi için önerilen fiyat ekle
-  availableSpotTypes.forEach(spotType => {
-    const suggestedPrice = this.getSuggestedPriceForSpotType(spotType);
-    const pricingGroup = this.fb.group({
-      spotType: [spotType, [Validators.required]],
-      pricePerMinute: [suggestedPrice, [Validators.required, Validators.min(0), Validators.max(100)]]
+    while (this.pricing.length !== 0) {
+      this.pricing.removeAt(0);
+    }
+    
+    const availableSpotTypes = this.getAvailableSpotTypes();
+    
+    availableSpotTypes.forEach(spotType => {
+      const suggestedPrice = this.getSuggestedPriceForSpotType(spotType);
+      const pricingGroup = this.fb.group({
+        spotType: [spotType, [Validators.required]],
+        pricePerMinute: [suggestedPrice, [Validators.required, Validators.min(0), Validators.max(100)]]
+      });
+      this.pricing.push(pricingGroup);
     });
-    this.pricing.push(pricingGroup);
-  });
-}
-getSuggestedPriceForSpotType(spotType: any): number {
-  // Türkiye için makul dakika başı fiyatlar (TL)
-  switch (spotType) {
-    case this.ParkingSpotType.Standard:
-      return 0.50; // Standart araç: 30 TL/saat
-    case this.ParkingSpotType.Electric:
-      return 0.75; // Elektrikli araç: 45 TL/saat (premium)
-    case this.ParkingSpotType.DisabledCar:
-      return 0.25; // Engelli araç: 15 TL/saat (indirimli)
-    case this.ParkingSpotType.Motorcycle:
-      return 0.25; // Motosiklet: 15 TL/saat
-    case this.ParkingSpotType.Bicycle:
-      return 0.08; // Bisiklet: 5 TL/saat
-    case this.ParkingSpotType.Truck:
-      return 1.00; // Kamyon: 60 TL/saat (büyük araç)
-    default:
-      return 0.50;
   }
-}
-  // auto-park-form.component.ts - PART 8 (Worker Methods)
 
+  getSuggestedPriceForSpotType(spotType: any): number {
+    switch (spotType) {
+      case this.ParkingSpotType.Standard:
+        return 0.50;
+      case this.ParkingSpotType.Electric:
+        return 0.75;
+      case this.ParkingSpotType.DisabledCar:
+        return 0.25;
+      case this.ParkingSpotType.Motorcycle:
+        return 0.25;
+      case this.ParkingSpotType.Bicycle:
+        return 0.08;
+      case this.ParkingSpotType.Truck:
+        return 1.00;
+      default:
+        return 0.50;
+    }
+  }
+
+  validateExistingPricing(): void {
+    const availableTypes = this.getAvailableSpotTypes();
+    
+    for (let i = this.pricing.length - 1; i >= 0; i--) {
+      const pricingControl = this.pricing.at(i);
+      const spotType = pricingControl.get('spotType')?.value;
+      
+      if (spotType && !availableTypes.includes(spotType)) {
+        this.pricing.removeAt(i);
+      }
+    }
+  }
+
+  // =============================================
+  // WORKER METHODS
+  // =============================================
   addWorker(): void {
     const workerGroup = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]],
@@ -1128,23 +1139,24 @@ getSuggestedPriceForSpotType(spotType: any): number {
       this.workers.at(index).patchValue({ documentFile: file });
     }
   }
-  // auto-park-form.component.ts - PART 9 (Parking Spot Methods)
 
+  // =============================================
+  // PARKING SPOTS METHODS
+  // =============================================
   addParkingSpot(): void {
-    const spotNumber = this.generateSpotNumber(); // Otomatik spot numarası
+    const spotNumber = this.generateSpotNumber();
     
     const spotGroup = this.fb.group({
-      spotNumber: [spotNumber, [Validators.required, this.spotNumberValidator]], // Otomatik değer
+      spotNumber: [spotNumber, [Validators.required, this.spotNumberValidator]],
       floor: [1, [Validators.required, Validators.min(1), Validators.max(10)]],
-      spotType: [ParkingSpotType.Standard, [Validators.required]], // Default Standard
-      isActive: [true] // Default true
+      spotType: [ParkingSpotType.Standard, [Validators.required]],
+      isActive: [true]
     });
     
     this.parkingSpots.push(spotGroup);
     this.cdr.detectChanges();
-    console.log('Parking spot eklendi:', spotNumber, 'Toplam:', this.parkingSpots.length);
-    console.log('parkingSpots.controls:', this.parkingSpots.controls);
   }
+
   generateParkingSpots(): void {
     const totalSpots = this.infoForm.get('totalSpots')?.value;
     
@@ -1187,15 +1199,13 @@ getSuggestedPriceForSpotType(spotType: any): number {
           spotNumber: [spotNumber, [Validators.required, this.spotNumberValidator]],
           floor: [floor, [Validators.required, Validators.min(1), Validators.max(10)]],
           spotType: [distribution.type, Validators.required],
-          isActive: [true] // isOccupied yerine isActive
+          isActive: [true]
         });
         
         this.parkingSpots.push(spotGroup);
         spotIndex++;
       }
     });
-    
-    console.log(`${totalSpots} adet park alanı dağılıma göre oluşturuldu.`);
   }
 
   clearAllParkingSpots(): void {
@@ -1207,7 +1217,6 @@ getSuggestedPriceForSpotType(spotType: any): number {
     const slotCount = this.parkingSpots.length;
     if (confirm(`${slotCount} adet park slotu silinecek. Emin misiniz?`)) {
       this.parkingSpots.clear();
-      console.log('Tüm park slotları silindi.');
     }
   }
 
@@ -1215,6 +1224,22 @@ getSuggestedPriceForSpotType(spotType: any): number {
     if (this.parkingSpots.length > 0) {
       this.parkingSpots.removeAt(index);
     }
+  }
+
+  generateSpotNumber(): string {
+    const currentCount = this.parkingSpots.length + 1;
+    const letter = String.fromCharCode(65 + Math.floor((currentCount - 1) / 26));
+    const number = ((currentCount - 1) % 26) + 1;
+    return `${letter}${number}`;
+  }
+
+  generateSequentialSpotNumber(index: number): string {
+    const lettersPerGroup = 26;
+    const letterIndex = Math.floor((index - 1) / lettersPerGroup);
+    const numberInGroup = ((index - 1) % lettersPerGroup) + 1;
+    
+    const letter = String.fromCharCode(65 + letterIndex);
+    return `${letter}${numberInGroup}`;
   }
 
   getSlotStatistics(): { 
@@ -1227,7 +1252,6 @@ getSuggestedPriceForSpotType(spotType: any): number {
     truck: number
   } {
     const controls = this.parkingSpots.controls || [];
-    console.log('getSlotStatistics çağrıldı, controls uzunluğu:', controls.length);
     
     const stats = {
       total: controls.length,
@@ -1251,7 +1275,6 @@ getSuggestedPriceForSpotType(spotType: any): number {
       ).length
     };
     
-    console.log('Stats:', stats);
     return stats;
   }
 
@@ -1290,66 +1313,114 @@ getSuggestedPriceForSpotType(spotType: any): number {
   }
 
   getAvailableSpotTypes(): any[] {
-  const availableTypes: any[] = [];
-  
-  // Standart araç alanı her zaman mevcut
-  availableTypes.push(this.ParkingSpotType.Standard);
-  
-  // Diğer tipler özellik durumuna göre eklenir
-  if (this.infoForm.get('hasChargingStation')?.value) {
-    availableTypes.push(this.ParkingSpotType.Electric);
-  }
-  
-  if (this.infoForm.get('hasDisabledSlot')?.value) {
-    availableTypes.push(this.ParkingSpotType.DisabledCar);
-  }
-  
-  if (this.infoForm.get('hasMotorcycleSlot')?.value) {
-    availableTypes.push(this.ParkingSpotType.Motorcycle);
-  }
-  
-  if (this.infoForm.get('hasBicycleSlot')?.value) {
-    availableTypes.push(this.ParkingSpotType.Bicycle);
-  }
-  
-  if (this.infoForm.get('hasTruckSlot')?.value) {
-    availableTypes.push(this.ParkingSpotType.Truck);
-  }
-  
-  return availableTypes;
-}
-validateExistingPricing(): void {
-  const availableTypes = this.getAvailableSpotTypes();
-  
-  // Geriye doğru git ki index karışmasın
-  for (let i = this.pricing.length - 1; i >= 0; i--) {
-    const pricingControl = this.pricing.at(i);
-    const spotType = pricingControl.get('spotType')?.value;
+    const availableTypes: any[] = [];
     
-    // Eğer bu spot type artık mevcut değilse, fiyatlandırmayı kaldır
-    if (spotType && !availableTypes.includes(spotType)) {
-      this.pricing.removeAt(i);
+    availableTypes.push(this.ParkingSpotType.Standard);
+    
+    if (this.infoForm.get('hasChargingStation')?.value) {
+      availableTypes.push(this.ParkingSpotType.Electric);
+    }
+    
+    if (this.infoForm.get('hasDisabledSlot')?.value) {
+      availableTypes.push(this.ParkingSpotType.DisabledCar);
+    }
+    
+    if (this.infoForm.get('hasMotorcycleSlot')?.value) {
+      availableTypes.push(this.ParkingSpotType.Motorcycle);
+    }
+    
+    if (this.infoForm.get('hasBicycleSlot')?.value) {
+      availableTypes.push(this.ParkingSpotType.Bicycle);
+    }
+    
+    if (this.infoForm.get('hasTruckSlot')?.value) {
+      availableTypes.push(this.ParkingSpotType.Truck);
+    }
+    
+    return availableTypes;
+  }
+
+  validateExistingParkingSpots(): void {
+    const availableTypes = this.getAvailableSpotTypes();
+    
+    this.parkingSpots.controls.forEach((spotControl) => {
+      const spotType = spotControl.get('spotType')?.value;
+      
+      if (spotType && !availableTypes.includes(spotType)) {
+        spotControl.get('spotType')?.setValue('');
+      }
+    });
+  }
+
+  private updateSlotCompatibility(): void {
+    const features = this.availableSlotFeatures;
+    
+    for (let i = 0; i < this.parkingSpots.length; i++) {
+      const spotGroup = this.parkingSpots.at(i) as FormGroup;
+      const currentValues = spotGroup.value;
+      
+      let needsUpdate = false;
+      const updates: any = {};
+      
+      if (currentValues.spotType === ParkingSpotType.Electric && !features.hasCharging) {
+        updates.spotType = ParkingSpotType.Standard;
+        needsUpdate = true;
+      }
+      
+      if (currentValues.spotType === ParkingSpotType.DisabledCar && !features.hasDisabled) {
+        updates.spotType = ParkingSpotType.Standard;
+        needsUpdate = true;
+      }
+      
+      if (currentValues.spotType === ParkingSpotType.Motorcycle && !features.hasMotorcycle) {
+        updates.spotType = ParkingSpotType.Standard;
+        needsUpdate = true;
+      }
+      
+      if (currentValues.spotType === ParkingSpotType.Bicycle && !features.hasBicycle) {
+        updates.spotType = ParkingSpotType.Standard;
+        needsUpdate = true;
+      }
+      
+      if (currentValues.spotType === ParkingSpotType.Truck && !features.hasTruck) {
+        updates.spotType = ParkingSpotType.Standard;
+        needsUpdate = true;
+      }
+      
+      if (needsUpdate) {
+        spotGroup.patchValue(updates);
+      }
     }
   }
-}
-validateExistingParkingSpots(): void {
-  const availableTypes = this.getAvailableSpotTypes();
-  
-  // Parking spot'ları kontrol et ve geçersiz olanları işaretle
-  this.parkingSpots.controls.forEach((spotControl) => {
-    const spotType = spotControl.get('spotType')?.value;
-    
-    if (spotType && !availableTypes.includes(spotType)) {
-      // Spot type'ı sıfırla
-      spotControl.get('spotType')?.setValue('');
+
+  // =============================================
+  // SUBMIT METHODS
+  // =============================================
+  onSubmit(): void {
+    if (this.autoParkForm.valid) {
+      this.isLoading = true;
+      
+      const formData = this.prepareCompleteFormData();
+      const hasFiles = this.hasWorkerFiles();
+      
+      const multipartFormData = this.prepareFormData();
+      this.completeAutoParkService.createCompleteAutoPark(multipartFormData).subscribe({
+        next: (response) => {
+          this.handleSuccess(response);
+        },
+        error: (error) => {
+          this.handleError(error);
+        }
+      });
+    } else {
+      alert('Lütfen tüm gerekli alanları doldurun ve hataları düzeltin.');
+      this.markAllAsTouched();
+      this.showValidationErrors();
     }
-  });
-}
-  // auto-park-form.component.ts - PART 10 (Form Preparation & Submit)
+  }
 
   prepareCompleteFormData(): CompleteAutoParkRequest {
     const formValue = this.autoParkForm.value;
-    
     const calculatedSpotCounts = this.calculateAvailableSpotsByType();
     
     const autoPark: AutoPark = {
@@ -1384,7 +1455,7 @@ validateExistingParkingSpots(): void {
         hasMotorcycleSlot: formValue.info.hasMotorcycleSlot,
         hasBicycleSlot: formValue.info.hasBicycleSlot,
         hasMosque: formValue.info.hasMosque,
-        hasTruckSlot:formValue.info.hasTruckSlot,
+        hasTruckSlot: formValue.info.hasTruckSlot,
         isFree: formValue.info.isFree
       }
     };
@@ -1405,7 +1476,7 @@ validateExistingParkingSpots(): void {
       spotNumber: s.spotNumber,
       floor: parseInt(s.floor),
       spotType: s.spotType,
-      isActive: s.isActive !== false // isOccupied yerine isActive
+      isActive: s.isActive !== false
     }));
 
     return {
@@ -1416,72 +1487,7 @@ validateExistingParkingSpots(): void {
     };
   }
 
-  calculateAvailableSpotsByType(): {
-    totalAvailable: number,
-    standard: number,
-    electric: number,
-    disabled: number,
-    motorcycle: number,
-    bicycle: number,
-    truck: number
-  } {
-    const spots = this.parkingSpots.value || [];
-    const activeSpots = spots.filter((s: any) => s.isActive);
-    
-    return {
-      totalAvailable: activeSpots.length,
-      standard: activeSpots.filter((s: any) => s.spotType === ParkingSpotType.Standard).length,
-      electric: activeSpots.filter((s: any) => s.spotType === ParkingSpotType.Electric).length,
-      disabled: activeSpots.filter((s: any) => s.spotType === ParkingSpotType.DisabledCar).length,
-      motorcycle: activeSpots.filter((s: any) => s.spotType === ParkingSpotType.Motorcycle).length,
-      bicycle: activeSpots.filter((s: any) => s.spotType === ParkingSpotType.Bicycle).length,
-      truck: activeSpots.filter((s: any) => s.spotType === ParkingSpotType.Truck).length
-    };
-  }
-
-  onSubmit(): void {
-    console.log('onSubmit çağrıldı');
-    console.log('Form valid:', this.autoParkForm.valid);
-    
-    if (this.autoParkForm.valid) {
-      this.isLoading = true;
-      
-      const formData = this.prepareCompleteFormData();
-      console.log('Complete Form Data:', formData);
-      
-      const hasFiles = this.hasWorkerFiles();
-      console.log('Has worker files:', hasFiles);
-      
-      if (hasFiles) {
-        // Dosya varsa FormData kullan
-        const multipartFormData = this.prepareFormData();
-        this.completeAutoParkService.createCompleteAutoPark(multipartFormData).subscribe({
-          next: (response) => {
-            this.handleSuccess(response);
-          },
-          error: (error) => {
-            this.handleError(error);
-          }
-        });
-      } else {
-  
-        const multipartFormData = this.prepareFormData();
-        this.completeAutoParkService.createCompleteAutoPark(multipartFormData).subscribe({
-          next: (response) => {
-            this.handleSuccess(response);
-          },
-          error: (error) => {
-            this.handleError(error);
-          }
-        });
-      }
-    } else {
-      alert('Lütfen tüm gerekli alanları doldurun ve hataları düzeltin.');
-      this.markAllAsTouched();
-      this.showValidationErrors();
-    }
-  }
-prepareFormData(): any {
+  prepareFormData(): any {
     const formValue = this.autoParkForm.value;
     const calculatedSpotCounts = this.calculateAvailableSpotsByType();
 
@@ -1517,12 +1523,35 @@ prepareFormData(): any {
         hasMotorcycleSlot: formValue.info.hasMotorcycleSlot,
         hasBicycleSlot: formValue.info.hasBicycleSlot,
         hasMosque: formValue.info.hasMosque,
-        hasTruckSlot:formValue.info.hasTruckSlot,
+        hasTruckSlot: formValue.info.hasTruckSlot,
         isFree: formValue.info.isFree
       },
       pricing: formValue.pricing || [],
       workers: formValue.workers || [],
       parkingSpots: formValue.parkingSpots || []
+    };
+  }
+
+  calculateAvailableSpotsByType(): {
+    totalAvailable: number,
+    standard: number,
+    electric: number,
+    disabled: number,
+    motorcycle: number,
+    bicycle: number,
+    truck: number
+  } {
+    const spots = this.parkingSpots.value || [];
+    const activeSpots = spots.filter((s: any) => s.isActive);
+    
+    return {
+      totalAvailable: activeSpots.length,
+      standard: activeSpots.filter((s: any) => s.spotType === ParkingSpotType.Standard).length,
+      electric: activeSpots.filter((s: any) => s.spotType === ParkingSpotType.Electric).length,
+      disabled: activeSpots.filter((s: any) => s.spotType === ParkingSpotType.DisabledCar).length,
+      motorcycle: activeSpots.filter((s: any) => s.spotType === ParkingSpotType.Motorcycle).length,
+      bicycle: activeSpots.filter((s: any) => s.spotType === ParkingSpotType.Bicycle).length,
+      truck: activeSpots.filter((s: any) => s.spotType === ParkingSpotType.Truck).length
     };
   }
 
@@ -1534,7 +1563,6 @@ prepareFormData(): any {
 
   private handleSuccess(response: any): void {
     this.isLoading = false;
-    console.log('Otopark başarıyla oluşturuldu:', response);
     this.toastrService.success("Otopark Başarıyla Oluşturuldu", "Başarılı");
     
     if (response.data) {
@@ -1553,7 +1581,6 @@ prepareFormData(): any {
 
   private handleError(error: any): void {
     this.isLoading = false;
-    console.error('Otopark oluşturulurken hata oluştu:', error);
     
     let errorMessage = "Otopark oluşturulurken hata oluştu!";
     
@@ -1566,90 +1593,12 @@ prepareFormData(): any {
     this.toastrService.error(errorMessage, "Hata!");
   }
 
-validateFeatureSlotRequirements(): { isValid: boolean, missingFeatures: string[] } {
-  const infoValues = this.infoForm.value;
-  const missingFeatures: string[] = [];
-  
-  // Şarj istasyonu varsa en az 1 elektrikli araç alanı olmalı
-  if (infoValues.hasChargingStation && (!infoValues.totalElectricCarSpots || infoValues.totalElectricCarSpots <= 0)) {
-    missingFeatures.push('Şarj istasyonu özelliği için en az 1 elektrikli araç alanı gerekli');
+  resetForm(): void {
+    this.autoParkForm.reset();
+    this.currentStep = 0;
+    this.workers.clear();
+    this.parkingSpots.clear();
+    this.pricing.clear();
+    this.addDefaultPricing(false);
   }
-  
-  // Engelli alanı varsa en az 1 engelli araç alanı olmalı
-  if (infoValues.hasDisabledSlot && (!infoValues.totalDisabledCarSpots || infoValues.totalDisabledCarSpots <= 0)) {
-    missingFeatures.push('Engelli alanı özelliği için en az 1 engelli araç alanı gerekli');
-  }
-  
-  // Motosiklet alanı varsa en az 1 motosiklet alanı olmalı
-  if (infoValues.hasMotorcycleSlot && (!infoValues.totalMotorcycleSpots || infoValues.totalMotorcycleSpots <= 0)) {
-    missingFeatures.push('Motosiklet alanı özelliği için en az 1 motosiklet alanı gerekli');
-  }
-  
-  // Bisiklet parkı varsa en az 1 bisiklet alanı olmalı
-  if (infoValues.hasBicycleSlot && (!infoValues.totalBicycleSpots || infoValues.totalBicycleSpots <= 0)) {
-    missingFeatures.push('Bisiklet parkı özelliği için en az 1 bisiklet alanı gerekli');
-  }
-  
-  // Kamyon alanı varsa en az 1 kamyon alanı olmalı - DÜZELTİLDİ
-  if (infoValues.hasTruckSlot && (!infoValues.totalTruckSpots || infoValues.totalTruckSpots <= 0)) {
-    missingFeatures.push('Kamyon alanı özelliği için en az 1 kamyon alanı gerekli');
-  }
-  
-  return {
-    isValid: missingFeatures.length === 0,
-    missingFeatures
-  };
 }
-
-
-validateParkingSpotsFeatureCompatibility(): { isValid: boolean, missingSpotTypes: string[] } {
-  const infoValues = this.infoForm.value;
-  const spots = this.parkingSpots.value || [];
-  const missingSpotTypes: string[] = [];
-  
-  // Şarj istasyonu özelliği varsa en az 1 elektrikli spot olmalı
-  if (infoValues.hasChargingStation) {
-    const electricSpots = spots.filter((s: any) => s.spotType === ParkingSpotType.Electric);
-    if (electricSpots.length === 0) {
-      missingSpotTypes.push('Şarj istasyonu özelliği için en az 1 elektrikli araç slotu oluşturun');
-    }
-  }
-  
-  // Engelli alanı özelliği varsa en az 1 engelli spot olmalı
-  if (infoValues.hasDisabledSlot) {
-    const disabledSpots = spots.filter((s: any) => s.spotType === ParkingSpotType.DisabledCar);
-    if (disabledSpots.length === 0) {
-      missingSpotTypes.push('Engelli alanı özelliği için en az 1 engelli araç slotu oluşturun');
-    }
-  }
-  
-  // Motosiklet alanı özelliği varsa en az 1 motosiklet spot olmalı
-  if (infoValues.hasMotorcycleSlot) {
-    const motorcycleSpots = spots.filter((s: any) => s.spotType === ParkingSpotType.Motorcycle);
-    if (motorcycleSpots.length === 0) {
-      missingSpotTypes.push('Motosiklet alanı özelliği için en az 1 motosiklet slotu oluşturun');
-    }
-  }
-  
-  // Bisiklet parkı özelliği varsa en az 1 bisiklet spot olmalı
-  if (infoValues.hasBicycleSlot) {
-    const bicycleSpots = spots.filter((s: any) => s.spotType === ParkingSpotType.Bicycle);
-    if (bicycleSpots.length === 0) {
-      missingSpotTypes.push('Bisiklet parkı özelliği için en az 1 bisiklet slotu oluşturun');
-    }
-  }
-  
-  // Kamyon alanı özelliği varsa en az 1 kamyon spot olmalı - DÜZELTİLDİ
-  if (infoValues.hasTruckSlot) {
-    const truckSpots = spots.filter((s: any) => s.spotType === ParkingSpotType.Truck);
-    if (truckSpots.length === 0) {
-      missingSpotTypes.push('Kamyon alanı özelliği için en az 1 kamyon slotu oluşturun');
-    }
-  }
-  
-  return {
-    isValid: missingSpotTypes.length === 0,
-    missingSpotTypes
-  };
-}
-} 

@@ -1,0 +1,140 @@
+<!-- steps/workers-step/workers-step.component.html -->
+<div class="form-step">
+  <h2>👥 Çalışan Bilgileri</h2>
+
+  <div class="info-panel">
+    <div class="icon">👥</div>
+    <div class="content">
+      <h4>Çalışan Kayıt Formu</h4>
+      <p>Otopark çalışanlarının bilgilerini ekleyiniz. Her çalışan için gerekli bilgileri doldurunuz.</p>
+    </div>
+  </div>
+
+  <!-- Aksiyon butonları -->
+  <div class="action-buttons">
+    <button type="button" 
+            class="btn btn-primary" 
+            (click)="onAddWorker()">
+      + Çalışan Ekle
+    </button>
+    
+    <button type="button" 
+            class="btn btn-danger" 
+            (click)="clearAllWorkers()"
+            *ngIf="formArray.length > 0">
+      🗑️ Tümünü Temizle
+    </button>
+  </div>
+
+  <!-- Workers list -->
+  <div class="workers-section" *ngIf="formArray.length > 0">
+    <h4>📋 Çalışan Listesi</h4>
+    <div class="help-text">
+      <span class="badge badge-standard">{{ getValidWorkers() }}/{{ getTotalWorkers() }} Geçerli</span>
+    </div>
+
+    <div *ngFor="let worker of formArray.controls; let i = index" 
+         class="worker-item"
+         [formGroup]="getWorkerFormGroup(i)">
+      
+      <div class="item-header">
+        <div class="item-title">
+          <span class="badge badge-standard">{{ i + 1 }}</span>
+          <h5>Çalışan {{ i + 1 }}</h5>
+          <span class="badge" 
+               [ngClass]="isWorkerValid(i) ? 'badge-standard' : 'badge-electric'">
+            {{ isWorkerValid(i) ? '✅ Geçerli' : '⏳ Bekliyor' }}
+          </span>
+        </div>
+        <button type="button" 
+                class="btn btn-danger" 
+                (click)="onRemoveWorker(i)"
+                title="Bu çalışanı sil">
+          🗑️ Sil
+        </button>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group" [class.error]="isArrayFieldInvalid('workers', i, 'name')">
+          <label>Ad *</label>
+          <input 
+            formControlName="name" 
+            type="text"
+            [class.error]="isArrayFieldInvalid('workers', i, 'name')"
+            placeholder="Çalışan adı">
+          <div class="error-message" *ngIf="isArrayFieldInvalid('workers', i, 'name')">
+            {{ getArrayFieldError('workers', i, 'name') }}
+          </div>
+        </div>
+        
+        <div class="form-group" [class.error]="isArrayFieldInvalid('workers', i, 'surname')">
+          <label>Soyad *</label>
+          <input 
+            formControlName="surname" 
+            type="text"
+            [class.error]="isArrayFieldInvalid('workers', i, 'surname')"
+            placeholder="Çalışan soyadı">
+          <div class="error-message" *ngIf="isArrayFieldInvalid('workers', i, 'surname')">
+            {{ getArrayFieldError('workers', i, 'surname') }}
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group" [class.error]="isArrayFieldInvalid('workers', i, 'phoneNumber')">
+          <label>Telefon *</label>
+          <input 
+            formControlName="phoneNumber" 
+            type="text"
+            [class.error]="isArrayFieldInvalid('workers', i, 'phoneNumber')"
+            placeholder="5xxxxxxxxx">
+          <div class="error-message" *ngIf="isArrayFieldInvalid('workers', i, 'phoneNumber')">
+            {{ getArrayFieldError('workers', i, 'phoneNumber') }}
+          </div>
+        </div>
+        
+        <div class="form-group" [class.error]="isArrayFieldInvalid('workers', i, 'documentFile')">
+          <label>Kimlik Belgesi *</label>
+          <input 
+            type="file" 
+            (change)="onFileSelected($event, i)"
+            [class.error]="isArrayFieldInvalid('workers', i, 'documentFile')"
+            accept=".pdf,.jpg,.jpeg,.png">
+          <div class="error-message" *ngIf="isArrayFieldInvalid('workers', i, 'documentFile')">
+            {{ getArrayFieldError('workers', i, 'documentFile') }}
+          </div>
+          <small class="help-text">
+            Maksimum dosya boyutu: 5MB. Desteklenen formatlar: PDF, JPG, PNG
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="formArray.length === 0">
+    <h3>👥 Henüz çalışan eklenmemiş</h3>
+    <p>Yukarıdaki butona tıklayarak çalışan ekleyebilirsiniz.</p>
+  </div>
+
+  <!-- Özet bilgiler -->
+  <div class="distribution-check" *ngIf="formArray.length > 0">
+    <h4>📊 Çalışan Özeti</h4>
+    <div class="calculation-summary">
+      <div class="calc-row">
+        <span>Toplam Çalışan:</span>
+        <span><strong>{{ getTotalWorkers() }}</strong></span>
+      </div>
+      <div class="calc-row">
+        <span>Geçerli Kayıt:</span>
+        <span><strong>{{ getValidWorkers() }}</strong></span>
+      </div>
+      <div class="calc-row total">
+        <span>Kayıt Durumu:</span>
+        <span class="badge" [ngClass]="getValidWorkers() === getTotalWorkers() ? 'badge-standard' : 'badge-electric'">
+          {{ getValidWorkers() === getTotalWorkers() ? '✅ Tamamlandı' : '⏳ Devam Ediyor' }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

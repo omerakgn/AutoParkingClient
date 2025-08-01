@@ -1,0 +1,164 @@
+<!-- steps/basic-info-step/basic-info-step.component.html -->
+<div class="form-step active" [formGroup]="formGroup">
+  <h2>Temel Bilgiler</h2>
+
+  <!-- Başlık Uyarısı -->
+  <div class="alert alert-info">
+    <h4>📋 Otopark Temel Bilgileri</h4>
+    <p>
+      Otoparkınızın temel bilgilerini doğru bir şekilde doldurunuz. 
+      Özellikle konum bilgisi müşterilerin sizi bulabilmesi için kritik öneme sahiptir.
+    </p>
+  </div>
+
+  <!-- Otopark Adı -->
+  <div class="form-group" [class.error]="isFieldInvalid('name')">
+    <label for="name">Otopark Adı *</label>
+    <input 
+      type="text" 
+      id="name" 
+      formControlName="name"
+      [class.error]="isFieldInvalid('name')"
+      placeholder="Örn: Merkez Otopark, Alışveriş Merkezi Parkı">
+    <div class="error-message" *ngIf="isFieldInvalid('name')">
+      {{ getFieldError('name') }}
+    </div>
+  </div>
+
+  <!-- Adres -->
+  <div class="form-group" [class.error]="isFieldInvalid('address')">
+    <label for="address">Tam Adres *</label>
+    <input 
+      type="text" 
+      id="address" 
+      formControlName="address"
+      [class.error]="isFieldInvalid('address')"
+      placeholder="Mahalle, sokak, no, ilçe, il bilgilerini giriniz">
+    <div class="error-message" *ngIf="isFieldInvalid('address')">
+      {{ getFieldError('address') }}
+    </div>
+    <small class="help-text">
+      Bu adres müşterilere gösterilecektir. Mümkün olduğunca detaylı yazınız.
+    </small>
+  </div>
+
+  <!-- Kat Sayısı -->
+  <div class="form-group" [class.error]="isFieldInvalid('parkingFloors')">
+    <label for="parkingFloors">Kat Sayısı *</label>
+    <input 
+      type="number" 
+      id="parkingFloors" 
+      formControlName="parkingFloors"
+      [class.error]="isFieldInvalid('parkingFloors')"
+      placeholder="Örn: 3"
+      min="1" 
+      max="10">
+    <div class="error-message" *ngIf="isFieldInvalid('parkingFloors')">
+      {{ getFieldError('parkingFloors') }}
+    </div>
+  </div>
+
+  <!-- Toplam Alan Sayısı -->
+  <div class="form-group" [class.error]="isFieldInvalid('totalSpots')">
+    <label for="totalSpots">Toplam Alan Sayısı *</label>
+    <input 
+      type="number" 
+      id="totalSpots" 
+      formControlName="totalSpots"
+      [class.error]="isFieldInvalid('totalSpots')"
+      placeholder="Örn: 50"
+      min="1" 
+      max="1000">
+    <div class="error-message" *ngIf="isFieldInvalid('totalSpots')">
+      {{ getFieldError('totalSpots') }}
+    </div>
+    <small class="help-text">
+      Bu sayı bir sonraki adımda özellik türlerine göre dağıtılacaktır.
+    </small>
+  </div>
+
+  <!-- LOCATION PICKER COMPONENT -->
+  <div class="location-picker-wrapper">
+    <div class="form-group">
+      <label>Konum Seçimi *</label>
+      
+      <app-location-picker
+        #locationPicker
+        [initialLatitude]="41.0082"
+        [initialLongitude]="28.9784"
+        [initialZoom]="13"
+        [useUserLocation]="true"
+        (locationSelected)="onLocationSelected($event)"
+        (locationConfirmed)="onLocationConfirmed($event)"
+        (locationError)="onLocationError($event)">
+      </app-location-picker>
+      
+      <div class="error-message" *ngIf="isFieldInvalid('latitude')">
+        {{ getFieldError('latitude') }}
+      </div>
+      <div class="error-message" *ngIf="isFieldInvalid('longitude')">
+        {{ getFieldError('longitude') }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Konum Bilgisi Özeti -->
+  <div class="location-summary" *ngIf="formGroup.get('latitude')?.value && formGroup.get('longitude')?.value">
+    <h4>📍 Seçilen Konum Özeti</h4>
+    <div class="summary-content">
+      <div class="coordinate-info">
+        <div class="coordinate-row">
+          <span class="coordinate-label">Enlem:</span>
+          <span class="coordinate-value">{{ parseFloat(formGroup.get('latitude')?.value).toFixed(6) }}</span>
+        </div>
+        <div class="coordinate-row">
+          <span class="coordinate-label">Boylam:</span>
+          <span class="coordinate-value">{{ parseFloat(formGroup.get('longitude')?.value).toFixed(6) }}</span>
+        </div>
+      </div>
+      
+      <div class="location-actions">
+        <button 
+          type="button" 
+          class="btn btn-outline-primary btn-sm"
+          (click)="openInGoogleMaps()">
+          🗺️ Google Maps'te Aç
+        </button>
+        <button 
+          type="button" 
+          class="btn btn-outline-secondary btn-sm"
+          (click)="copyCoordinates()">
+          📋 Koordinatları Kopyala
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Son Kontrol Uyarısı -->
+  <div class="final-check-alert">
+    <div class="alert alert-warning">
+      <h4>⚠️ İlerlemeden Önce Kontrol Ediniz</h4>
+      <div class="checklist">
+        <div class="checklist-item">
+          <input type="checkbox" id="check-name" disabled [checked]="formGroup.get('name')?.valid">
+          <label for="check-name">Otopark adı doğru mu?</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="check-address" disabled [checked]="formGroup.get('address')?.valid">
+          <label for="check-address">Adres bilgisi tam mı?</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="check-location" disabled [checked]="formGroup.get('latitude')?.valid && formGroup.get('longitude')?.valid">
+          <label for="check-location">Haritadaki konum doğru mu?</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="check-capacity" disabled [checked]="formGroup.get('totalSpots')?.valid">
+          <label for="check-capacity">Toplam alan sayısı doğru mu?</label>
+        </div>
+      </div>
+      <p class="warning-text">
+        <strong>Önemli:</strong> Bu bilgiler değiştirilmesi zor olduğu için lütfen dikkatli kontrol ediniz.
+      </p>
+    </div>
+  </div>
+</div>

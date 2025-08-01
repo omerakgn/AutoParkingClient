@@ -1,0 +1,277 @@
+<!-- steps/features-distribution-step/features-distribution-step.component.html -->
+<div class="form-step active" [formGroup]="formGroup">
+  <h2>Özellikler ve Alan Dağılımı</h2>
+
+  <!-- Toplam Alan Bilgisi -->
+  <div class="info-panel">
+    <h4>📊 Toplam Alan: {{ formGroup.get('totalSpots')?.value || 0 }}</h4>
+    <p>Bu alanları aşağıdaki özellikler ve türlere göre dağıtınız.</p>
+  </div>
+
+  <div class="features-section">
+    <h4>Otopark Özellikleri</h4>
+    <div class="checkbox-group">
+      <label>
+        <input type="checkbox" formControlName="isActive">
+        <span>Aktif</span>
+      </label>
+      <label>
+        <input type="checkbox" 
+               formControlName="hasChargingStation"
+               (change)="onFeatureChange()">
+        <span>⚡ Şarj İstasyonu</span>
+      </label>
+      <label>
+        <input type="checkbox" formControlName="hasCarWash">
+        <span>🚿 Araç Yıkama</span>
+      </label>
+      <label>
+        <input type="checkbox" formControlName="hasToilet">
+        <span>🚻 Tuvalet</span>
+      </label>
+      <label>
+        <input type="checkbox" 
+               formControlName="hasDisabledSlot"
+               (change)="onFeatureChange()">
+        <span>♿ Engelli Alanı</span>
+      </label>
+      <label>
+        <input type="checkbox" formControlName="hasSecurity">
+        <span>🛡️ Güvenlik</span>
+      </label>
+      <label>
+        <input type="checkbox" 
+               formControlName="hasMotorcycleSlot"
+               (change)="onFeatureChange()">
+        <span>🏍️ Motosiklet Alanı</span>
+      </label>
+      <label>
+        <input type="checkbox" 
+               formControlName="hasBicycleSlot"
+               (change)="onFeatureChange()">
+        <span>🚲 Bisiklet Parkı</span>
+      </label>
+      <label>
+        <input type="checkbox" 
+               formControlName="hasTruckSlot"
+               (change)="onFeatureChange()">
+        <span>🚛 Kamyon Alanı</span>
+      </label>
+      <label>
+        <input type="checkbox" formControlName="hasMosque">
+        <span>🕌 Mescit</span>
+      </label>
+      <label>
+        <input type="checkbox" 
+               formControlName="isFree"
+               (change)="onFeatureChange()">
+        <span>🆓 Ücretsiz</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Alan Dağılımı -->
+  <div class="spot-distribution-section">
+    <div class="section-header">
+      <h4>Alan Sayı Dağılımı</h4>
+      <button type="button" 
+              class="btn btn-outline-primary btn-sm"
+              (click)="suggestSpotDistribution()"
+              [disabled]="!formGroup.get('totalSpots')?.value">
+        🎯 Otomatik Dağıt
+      </button>
+    </div>
+    
+    <p class="help-text">
+      Toplam <strong>{{ formGroup.get('totalSpots')?.value || 0 }}</strong> alanı aşağıdaki türlere göre dağıtınız.
+      Tüm alanların toplamı bu sayıya eşit olmalıdır.
+    </p>
+
+    <!-- Standart Araç Alanı - Her zaman gösterilir -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="totalCarSpots">🚗 Standart Araç Alanı Sayısı</label>
+        <input type="number" 
+               id="totalCarSpots" 
+               formControlName="totalCarSpots" 
+               min="0" 
+               placeholder="0"
+               [class.error]="isFieldInvalid('totalCarSpots', 'info')">
+        <div class="error-message" *ngIf="isFieldInvalid('totalCarSpots', 'info')">
+          {{ getFieldError('totalCarSpots', 'info') }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Kamyon Alanı - Sadece özellik aktifse gösterilir -->
+    <div class="form-row animate-slide" *ngIf="isTruckSlotEnabled()">
+      <div class="form-group">
+        <label for="totalTruckSpots">🚛 Kamyon Alanı Sayısı</label>
+        <input type="number" 
+               id="totalTruckSpots" 
+               formControlName="totalTruckSpots" 
+               min="0" 
+               [placeholder]="'Önerilen minimum: ' + getSuggestedMinimumSpots('truck')"
+               [class.error]="isFieldInvalid('totalTruckSpots', 'info')">
+        <small class="help-text success">
+          ✅ Kamyon alanı özelliği aktif. Önerilen minimum: {{ getSuggestedMinimumSpots('truck') }} alan
+        </small>
+        <div class="error-message" *ngIf="isFieldInvalid('totalTruckSpots', 'info')">
+          {{ getFieldError('totalTruckSpots', 'info') }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Elektrikli Araç Alanı - Sadece şarj istasyonu aktifse gösterilir -->
+    <div class="form-row animate-slide" *ngIf="isChargingStationEnabled()">
+      <div class="form-group">
+        <label for="totalElectricCarSpots">⚡ Elektrikli Araç Alanı Sayısı</label>
+        <input type="number" 
+               id="totalElectricCarSpots" 
+               formControlName="totalElectricCarSpots" 
+               min="0" 
+               [placeholder]="'Önerilen minimum: ' + getSuggestedMinimumSpots('electric')"
+               [class.error]="isFieldInvalid('totalElectricCarSpots', 'info')">
+        <small class="help-text success">
+          ✅ Şarj istasyonu özelliği aktif. Önerilen minimum: {{ getSuggestedMinimumSpots('electric') }} alan
+        </small>
+        <div class="error-message" *ngIf="isFieldInvalid('totalElectricCarSpots', 'info')">
+          {{ getFieldError('totalElectricCarSpots', 'info') }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Engelli Araç Alanı - Sadece engelli alanı aktifse gösterilir -->
+    <div class="form-row animate-slide" *ngIf="isDisabledSlotEnabled()">
+      <div class="form-group">
+        <label for="totalDisabledCarSpots">♿ Engelli Araç Alanı Sayısı</label>
+        <input type="number" 
+               id="totalDisabledCarSpots" 
+               formControlName="totalDisabledCarSpots" 
+               min="0" 
+               [placeholder]="'Önerilen minimum: ' + getSuggestedMinimumSpots('disabled')"
+               [class.error]="isFieldInvalid('totalDisabledCarSpots', 'info')">
+        <small class="help-text success">
+          ✅ Engelli alanı özelliği aktif. Önerilen minimum: {{ getSuggestedMinimumSpots('disabled') }} alan
+        </small>
+        <div class="error-message" *ngIf="isFieldInvalid('totalDisabledCarSpots', 'info')">
+          {{ getFieldError('totalDisabledCarSpots', 'info') }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Motosiklet Alanı - Sadece motosiklet alanı aktifse gösterilir -->
+    <div class="form-row animate-slide" *ngIf="isMotorcycleSlotEnabled()">
+      <div class="form-group">
+        <label for="totalMotorcycleSpots">🏍️ Motosiklet Alanı Sayısı</label>
+        <input type="number" 
+               id="totalMotorcycleSpots" 
+               formControlName="totalMotorcycleSpots" 
+               min="0" 
+               [placeholder]="'Önerilen minimum: ' + getSuggestedMinimumSpots('motorcycle')"
+               [class.error]="isFieldInvalid('totalMotorcycleSpots', 'info')">
+        <small class="help-text success">
+          ✅ Motosiklet alanı özelliği aktif. Önerilen minimum: {{ getSuggestedMinimumSpots('motorcycle') }} alan
+        </small>
+        <div class="error-message" *ngIf="isFieldInvalid('totalMotorcycleSpots', 'info')">
+          {{ getFieldError('totalMotorcycleSpots', 'info') }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Bisiklet Alanı - Sadece bisiklet parkı aktifse gösterilir -->
+    <div class="form-row animate-slide" *ngIf="isBicycleSlotEnabled()">
+      <div class="form-group">
+        <label for="totalBicycleSpots">🚲 Bisiklet Alanı Sayısı</label>
+        <input type="number" 
+               id="totalBicycleSpots" 
+               formControlName="totalBicycleSpots" 
+               min="0" 
+               [placeholder]="'Önerilen minimum: ' + getSuggestedMinimumSpots('bicycle')"
+               [class.error]="isFieldInvalid('totalBicycleSpots', 'info')">
+        <small class="help-text success">
+          ✅ Bisiklet parkı özelliği aktif. Önerilen minimum: {{ getSuggestedMinimumSpots('bicycle') }} alan
+        </small>
+        <div class="error-message" *ngIf="isFieldInvalid('totalBicycleSpots', 'info')">
+          {{ getFieldError('totalBicycleSpots', 'info') }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Özellik-Alan Uyumluluğu Kontrolü -->
+  <div class="feature-requirement-check" *ngIf="getSpotDistributionStatus().isValid">
+    <h4>🔗 Özellik-Alan Uyumluluğu</h4>
+    <div class="requirement-status" [ngClass]="validateFeatureSlotRequirements().isValid ? 'valid' : 'invalid'">
+      <div class="status-icon">
+        <span *ngIf="validateFeatureSlotRequirements().isValid">✅</span>
+        <span *ngIf="!validateFeatureSlotRequirements().isValid">❌</span>
+      </div>
+      <div class="status-messages">
+        <div *ngIf="validateFeatureSlotRequirements().isValid" class="success-message">
+          <strong>Tüm özellikler için gerekli alan sayıları tanımlandı!</strong>
+        </div>
+        <div *ngIf="!validateFeatureSlotRequirements().isValid" class="error-messages">
+          <div *ngFor="let error of validateFeatureSlotRequirements().missingFeatures" class="error-item">
+            <strong>⚠️ {{ error }}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alan Dağılımı Kontrolü -->
+  <div class="distribution-check">
+    <h4>📊 Alan Dağılımı Kontrol</h4>
+    <div class="distribution-status" [ngClass]="getSpotDistributionStatus().isValid ? 'valid' : 'invalid'">
+      <div class="status-icon">
+        <span *ngIf="getSpotDistributionStatus().isValid">✅</span>
+        <span *ngIf="!getSpotDistributionStatus().isValid">❌</span>
+      </div>
+      <div class="status-message">
+        <strong>{{ getSpotDistributionStatus().message }}</strong>
+      </div>
+    </div>
+    
+    <!-- Toplam hesaplama -->
+    <div class="calculation-summary">
+      <div class="calc-row">
+        <span>🚗 Standart Araç:</span>
+        <span>{{ formGroup.get('totalCarSpots')?.value || 0 }}</span>
+      </div>
+      <div class="calc-row" *ngIf="isTruckSlotEnabled()">
+        <span>🚛 Kamyon:</span>
+        <span>{{ formGroup.get('totalTruckSpots')?.value || 0 }}</span>
+      </div>
+      <div class="calc-row" *ngIf="isChargingStationEnabled()">
+        <span>⚡ Elektrikli Araç:</span>
+        <span>{{ formGroup.get('totalElectricCarSpots')?.value || 0 }}</span>
+      </div>
+      <div class="calc-row" *ngIf="isDisabledSlotEnabled()">
+        <span>♿ Engelli Araç:</span>
+        <span>{{ formGroup.get('totalDisabledCarSpots')?.value || 0 }}</span>
+      </div>
+      <div class="calc-row" *ngIf="isMotorcycleSlotEnabled()">
+        <span>🏍️ Motosiklet:</span>
+        <span>{{ formGroup.get('totalMotorcycleSpots')?.value || 0 }}</span>
+      </div>
+      <div class="calc-row" *ngIf="isBicycleSlotEnabled()">
+        <span>🚲 Bisiklet:</span>
+        <span>{{ formGroup.get('totalBicycleSpots')?.value || 0 }}</span>
+      </div>
+      <hr>
+      <div class="calc-row total">
+        <span><strong>📈 Toplam Dağıtılan:</strong></span>
+        <span><strong>{{ getTotalDistributedSpots() }}</strong></span>
+      </div>
+      <div class="calc-row total">
+        <span><strong>🎯 Hedef Toplam:</strong></span>
+        <span><strong>{{ formGroup.get('totalSpots')?.value || 0 }}</strong></span>
+      </div>
+      <div class="calc-row difference" *ngIf="!getSpotDistributionStatus().isValid">
+        <span><strong>⚖️ Fark:</strong></span>
+        <span><strong>{{ getSpotDistributionStatus().difference }}</strong></span>
+      </div>
+    </div>
+  </div>
+</div>

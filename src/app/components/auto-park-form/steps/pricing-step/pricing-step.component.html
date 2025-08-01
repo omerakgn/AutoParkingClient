@@ -1,0 +1,205 @@
+<!-- steps/pricing-step/pricing-step.component.html -->
+<div class="form-step">
+  <h2>💰 Fiyatlandırma</h2>
+  
+  <!-- Ücretsiz uyarısı -->
+  <div class="info-panel" *ngIf="isFreeParkingSelected">
+    <div class="icon">🆓</div>
+    <div class="content">
+      <h4>Ücretsiz Otopark</h4>
+      <p>Otopark ücretsiz olarak seçildiği için fiyatlandırma yapılmayacaktır. Bir sonraki adıma geçebilirsiniz.</p>
+    </div>
+  </div>
+  
+  <!-- Normal fiyatlandırma -->
+  <div *ngIf="!isFreeParkingSelected">
+    <div class="info-panel">
+      <div class="icon">💰</div>
+      <div class="content">
+        <h4>Alan Tipi Bazında Fiyatlandırma</h4>
+        <p>Her alan tipi için dakika başına fiyat belirleyiniz. Fiyatlar TL cinsinden ve dakika başınadır.</p>
+      </div>
+    </div>
+
+    <!-- Mevcut özelliklere göre öneriler -->
+    <div class="features-section" *ngIf="getAvailableSpotTypes().length > 0">
+      <h4>🎯 Mevcut Alan Tipleri</h4>
+      <div class="checkbox-group">
+        <div *ngFor="let spotType of getAvailableSpotTypes()">
+          <label>
+            <span class="spot-type-label">{{ getSpotTypeLabel(spotType) }}</span>
+            <span class="help-text">
+              Önerilen: {{ getSuggestedPriceForSpotType(spotType) }} TL/dk
+              ({{ calculateHourlyPrice(getSuggestedPriceForSpotType(spotType)) }} TL/saat)
+            </span>
+            <span class="badge" 
+                 [ngClass]="isPricingConfiguredForType(spotType) ? 'badge-standard' : 'badge-electric'">
+              {{ isPricingConfiguredForType(spotType) ? '✅ Yapılandırıldı' : '⏳ Bekliyor' }}
+            </span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Özellik uyarısı -->
+    <div class="warning-message" *ngIf="getAvailableSpotTypes().length === 0">
+      ⚠️ Henüz hiçbir otopark özelliği seçilmediği için fiyatlandırma yapılamaz. 
+      Lütfen önceki adımda en az bir özellik seçiniz.
+    </div>
+
+    <!-- Aksiyon butonları -->
+    <div class="action-buttons">
+      <button type="button" 
+              class="btn btn-primary" 
+              (click)="onAddPricing()"
+              [disabled]="getAvailableSpotTypes().length === 0">
+        + Fiyat Ekle
+      </button>
+      
+      <button type="button" 
+              class="btn btn-success" 
+              (click)="onSuggestPricing()"
+              [disabled]="getAvailableSpotTypes().length === 0">
+        🤖 Önerilen Fiyatlar
+      </button>
+      
+      <button type="button" 
+              class="btn btn-danger" 
+              (click)="clearAllPricing()"
+              *ngIf="formArray.length > 0">
+        🗑️ Tümünü Temizle
+      </button>
+    </div>
+
+    <!-- Pricing rules -->
+    <div class="spot-distribution-section" *ngIf="formArray.length > 0">
+      <h4>📋 Fiyatlandırma Kuralları</h4>
+      <div class="help-text">
+        <span class="badge badge-standard">{{ getValidPricingRules() }}/{{ getTotalPricingRules() }} Geçerli</span>
+        <span class="badge badge-electric" *ngIf="!isPricingComplete()">
+          {{ getMissingPricingTypes().length }} Eksik
+        </span>
+      </div>
+
+      <div *ngFor="let pricingRule of formArray.controls; let i = index" 
+           class="pricing-item"
+           [formGroup]="getPricingFormGroup(i)">
+        
+        <div class="item-header">
+          <div class="item-title">
+            <span class="badge badge-standard">{{ i + 1 }}</span>
+            <h5>
+              <span *ngIf="isSpotTypeSelected(i)" class="spot-type-label">
+                {{ getSpotTypeLabel(getPricingFormGroup(i).get('spotType')?.value) }}
+              </span>
+              <span *ngIf="!isSpotTypeSelected(i)" class="help-text">
+                Yeni Fiyatlandırma Kuralı
+              </span>
+            </h5>
+          </div>
+          <button type="button" 
+                  class="btn btn-danger" 
+                  (click)="onRemovePricing(i)"
+                  title="Bu kuralı sil">
+            🗑️ Sil
+          </button>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" [class.error]="isArrayFieldInvalid('pricing', i, 'spotType')">
+            <label>Alan Tipi *</label>
+            <select formControlName="spotType" 
+                    [class.error]="isArrayFieldInvalid('pricing', i, 'spotType')"
+                    style="-webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: none;">
+              <option value="">Alan Tipi Seçiniz</option>
+              <option *ngFor="let spotType of getAvailableSpotTypes()" 
+                      [value]="spotType"
+                      [disabled]="isSpotTypeAlreadyUsed(spotType, i)">
+                {{ getSpotTypeLabel(spotType) }}
+                <span *ngIf="isSpotTypeAlreadyUsed(spotType, i)"> (Zaten Kullanılıyor)</span>
+              </option>
+            </select>
+            <div class="error-message" *ngIf="isArrayFieldInvalid('pricing', i, 'spotType')">
+              {{ getArrayFieldError('pricing', i, 'spotType') }}
+            </div>
+          </div>
+
+          <div class="form-group" [class.error]="isArrayFieldInvalid('pricing', i, 'pricePerMinute')">
+            <label>Dakika Başına Ücret (TL) *</label>
+            <input type="number" 
+                   formControlName="pricePerMinute" 
+                   [class.error]="isArrayFieldInvalid('pricing', i, 'pricePerMinute')"
+                   step="0.01" 
+                   min="0" 
+                   max="100"
+                   [placeholder]="getSpotTypeSelected(i) ? getSuggestedPriceForSpotType(getPricingFormGroup(i).get('spotType')?.value).toString() : '0.50'">
+            
+            <div class="error-message" *ngIf="isArrayFieldInvalid('pricing', i, 'pricePerMinute')">
+              {{ getArrayFieldError('pricing', i, 'pricePerMinute') }}
+            </div>
+            
+            <!-- Hesaplanan fiyatlar -->
+            <div class="calculation-summary" *ngIf="getPricingFormGroup(i).get('pricePerMinute')?.value > 0">
+              <div class="calc-row">
+                <span>⏰ Saatlik:</span>
+                <span><strong>{{ calculateHourlyPrice(getPricingFormGroup(i).get('pricePerMinute')?.value) }} TL</strong></span>
+              </div>
+              <div class="calc-row">
+                <span>📅 Günlük:</span>
+                <span><strong>{{ calculateDailyPrice(getPricingFormGroup(i).get('pricePerMinute')?.value) }} TL</strong></span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fiyat özeti -->
+    <div class="distribution-check" *ngIf="formArray.length > 0 && getTotalPricingRules() > 0">
+      <h4>📊 Fiyat Özeti</h4>
+      <div class="calculation-summary">
+        <div class="calc-row">
+          <span>En Düşük Fiyat:</span>
+          <span><strong>{{ getMinPrice() }} TL/dk</strong></span>
+        </div>
+        <div class="calc-row">
+          <span>En Yüksek Fiyat:</span>
+          <span><strong>{{ getMaxPrice() }} TL/dk</strong></span>
+        </div>
+        <div class="calc-row">
+          <span>Ortalama Fiyat:</span>
+          <span><strong>{{ getAveragePrice().toFixed(2) }} TL/dk</strong></span>
+        </div>
+        <div class="calc-row total">
+          <span>Yapılandırma Durumu:</span>
+          <span class="badge" [ngClass]="isPricingComplete() ? 'badge-standard' : 'badge-electric'">
+            {{ isPricingComplete() ? '✅ Tamamlandı' : '⏳ Devam Ediyor' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-state" *ngIf="formArray.length === 0 && getAvailableSpotTypes().length > 0">
+      <h3>💸 Henüz fiyatlandırma kuralı eklenmemiş</h3>
+      <p>Otopark alanlarınız için fiyatlandırma kuralları ekleyerek devam edebilirsiniz.</p>
+    </div>
+
+    <!-- Çakışma uyarısı -->
+    <div class="warning-message" *ngIf="formArray.length > 0 && checkPricingOverlap()">
+      ⚠️ Aynı alan tipinden birden fazla fiyatlandırma var. Lütfen kontrol ediniz.
+    </div>
+
+    <!-- Eksik alan tipleri uyarısı -->
+    <div class="help-section" *ngIf="!isPricingComplete() && formArray.length > 0">
+      <h4>ℹ️ Tamamlanmamış Fiyatlandırma</h4>
+      <p>Aşağıdaki alan tipleri için henüz fiyatlandırma yapılmamış:</p>
+      <ul>
+        <li *ngFor="let missingType of getMissingPricingTypes()">
+          <strong>{{ getSpotTypeLabel(missingType) }}</strong>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

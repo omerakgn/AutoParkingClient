@@ -24,6 +24,11 @@ import { ChangePasswordWithMailComponent } from './components/changepasswordwith
 import { AngularFireModule } from '@angular/fire/compat';
 import { AngularFireAuthModule } from '@angular/fire/compat/auth';
 import { LocationPickerComponent } from './components/location-picker/location-picker.component';
+import { BasicInfoStepComponent } from './components/auto-park-form/steps/basic-info-step/basic-info-step.component';
+import { FeaturesDistributionStepComponent } from './components/auto-park-form/steps/features-distribution-step/features-distribution-step.component';
+import { PricingStepComponent } from './components/auto-park-form/steps/pricing-step/pricing-step.component';
+import { WorkersStepComponent } from './components/auto-park-form/steps/workers-step/workers-step.component';
+import { ParkingSpotsStepComponent } from './components/auto-park-form/steps/parking-spots-step/parking-spots-step.component';
 
 const firebaseConfig = {
   apiKey: "AIzaSyBZl_5cLtvID8EXH34W8pOG-B4uMPM6ppo",
@@ -48,6 +53,11 @@ const firebaseConfig = {
     ToastrComponent,
     ChangePasswordWithMailComponent,
     LocationPickerComponent,
+    BasicInfoStepComponent,
+    FeaturesDistributionStepComponent,
+    PricingStepComponent,
+    WorkersStepComponent,
+    ParkingSpotsStepComponent,
     
   ],
   imports: [

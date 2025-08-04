@@ -31,7 +31,6 @@ export class ToastrService {
       type: 'error',
       message,
       title,
-      duration: 0, // Error mesajları otomatik kapanmasın
       ...options
     });
   }
@@ -68,7 +67,7 @@ export class ToastrService {
     id: this.generateId(),
     type: 'info',
     message: '',
-    duration: 5000,
+    duration: 3000,
     showCloseButton: true,
     ...config
   };

@@ -840,3 +840,715 @@ app-toastr .toastr-container {
     display: none;
   }
 }
+/* ============================================
+   DARK THEME DÜZELTMELERİ - YENİ EKLEMELER
+   ============================================ */
+
+/* 1. FORM LABEL VE INPUT DÜZELTMELERİ */
+/* Basic Info Step için özel label stilleri */
+.dark-theme .form-group label,
+.dark-theme label.form-label {
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+}
+
+.dark-theme .form-group label.required::after,
+.dark-theme label.form-label.required::after {
+    content: ' *';
+    color: var(--error-color) !important;
+}
+
+/* Input field dark theme fixes */
+.dark-theme input[type='text'],
+.dark-theme input[type='number'],
+.dark-theme input[type='time'],
+.dark-theme input[type='file'],
+.dark-theme select,
+.dark-theme textarea {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    border: 2px solid var(--border-color) !important;
+}
+
+/* Focus durumları */
+.dark-theme input[type='text']:focus,
+.dark-theme input[type='number']:focus,
+.dark-theme input[type='time']:focus,
+.dark-theme input[type='file']:focus,
+.dark-theme select:focus,
+.dark-theme textarea:focus {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-focus) !important;
+    box-shadow: 0 0 0 3px var(--accent-light) !important;
+}
+
+/* Placeholder text dark theme */
+.dark-theme input::placeholder,
+.dark-theme textarea::placeholder {
+    color: var(--text-muted) !important;
+    opacity: 0.7;
+}
+
+/* 2. LOCATION PICKER DARK THEME DÜZELTMELERİ */
+/* Ana container */
+.dark-theme .location-picker-wrapper ::ng-deep .location-picker-container {
+    background: var(--bg-primary) !important;
+    border: 2px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Map container dark theme */
+.dark-theme .location-picker-wrapper ::ng-deep .map-container {
+    border: 2px solid var(--border-color) !important;
+    background: var(--bg-secondary) !important;
+}
+
+/* Leaflet container dark theme düzeltmeleri */
+.dark-theme .location-picker-wrapper ::ng-deep .leaflet-container {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Leaflet kontrolleri dark theme */
+.dark-theme .location-picker-wrapper ::ng-deep .leaflet-control-zoom a {
+    background: var(--bg-primary) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+.dark-theme .location-picker-wrapper ::ng-deep .leaflet-control-zoom a:hover {
+    background: var(--bg-tertiary) !important;
+    border-color: var(--accent-color) !important;
+    color: var(--accent-color) !important;
+}
+
+/* Attribution dark theme */
+.dark-theme .location-picker-wrapper ::ng-deep .leaflet-control-attribution {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.dark-theme .location-picker-wrapper ::ng-deep .leaflet-control-attribution a {
+    color: var(--accent-color) !important;
+}
+
+/* 3. ADRES ARAMA DARK THEME */
+.dark-theme .location-picker-wrapper ::ng-deep .address-search-section {
+    background: var(--bg-secondary) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.dark-theme .location-picker-wrapper ::ng-deep .search-input {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.dark-theme .location-picker-wrapper ::ng-deep .search-input:focus {
+    border-color: var(--border-focus) !important;
+    box-shadow: 0 0 0 2px var(--accent-light) !important;
+}
+
+.dark-theme .location-picker-wrapper ::ng-deep .search-input::placeholder {
+    color: var(--text-muted) !important;
+}
+
+.dark-theme .location-picker-wrapper ::ng-deep .btn-search {
+    background: var(--accent-color) !important;
+    color: white !important;
+    border: none !important;
+}
+
+.dark-theme .location-picker-wrapper ::ng-deep .btn-search:hover {
+    background: var(--accent-hover) !important;
+}
+
+/* 4. MANUEL KOORDİNAT GİRİŞİ DARK THEME */
+.dark-theme .location-picker-wrapper ::ng-deep .manual-input-section {
+    background: var(--bg-secondary) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.dark-theme .location-picker-wrapper ::ng-deep .coordinate-input {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.dark-theme .location-picker-wrapper ::ng-deep .coordinate-input:focus {
+    border-color: var(--border-focus) !important;
+    box-shadow: 0 0 0 2px var(--accent-light) !important;
+}
+
+.dark-theme .location-picker-wrapper ::ng-deep .coordinate-input::placeholder {
+    color: var(--text-muted) !important;
+}
+
+/* 5. LOCATION PICKER BAŞLIKLARI VE METINLER */
+.dark-theme .location-picker-wrapper ::ng-deep .section-title,
+.dark-theme .location-picker-wrapper ::ng-deep h4,
+.dark-theme .location-picker-wrapper ::ng-deep h5,
+.dark-theme .location-picker-wrapper ::ng-deep .search-title,
+.dark-theme .location-picker-wrapper ::ng-deep .manual-title {
+    color: var(--text-primary) !important;
+}
+
+.dark-theme .location-picker-wrapper ::ng-deep .help-text,
+.dark-theme .location-picker-wrapper ::ng-deep .instruction-text,
+.dark-theme .location-picker-wrapper ::ng-deep small {
+    color: var(--text-muted) !important;
+}
+
+/* 6. LOCATION PICKER POPUP VE TOOLTIP DARK THEME */
+.dark-theme .location-picker-wrapper ::ng-deep .leaflet-popup-content-wrapper {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.dark-theme .location-picker-wrapper ::ng-deep .leaflet-popup-content {
+    color: var(--text-primary) !important;
+}
+
+.dark-theme .location-picker-wrapper ::ng-deep .leaflet-popup-tip {
+    background: var(--bg-primary) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.dark-theme .location-picker-wrapper ::ng-deep .leaflet-tooltip {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+/* 7. LOADING VE ERROR DURUMLAR DARK THEME */
+.dark-theme .location-picker-wrapper ::ng-deep .map-loading {
+    background: var(--bg-primary-alpha) !important;
+    color: var(--text-primary) !important;
+}
+
+.dark-theme .location-picker-wrapper ::ng-deep .loading-spinner {
+    color: var(--accent-color) !important;
+}
+
+.dark-theme .location-picker-wrapper ::ng-deep .error-message {
+    color: var(--error-color) !important;
+    background: var(--error-bg) !important;
+    border: 1px solid var(--error-color) !important;
+}
+
+/* 8. LOCATION SUMMARY DARK THEME DÜZELTMELERİ */
+.dark-theme .location-summary {
+    background: var(--success-bg) !important;
+    border: 2px solid var(--success-color) !important;
+}
+
+.dark-theme .location-summary h4 {
+    color: var(--success-color) !important;
+}
+
+.dark-theme .coordinate-label {
+    color: var(--success-color) !important;
+}
+
+.dark-theme .coordinate-value {
+    background-color: var(--bg-primary-alpha) !important;
+    border: 1px solid var(--success-color) !important;
+    color: var(--text-primary) !important;
+}
+
+.dark-theme .btn-outline-primary {
+    color: var(--accent-color) !important;
+    border: 2px solid var(--accent-color) !important;
+    background: transparent !important;
+}
+
+.dark-theme .btn-outline-primary:hover {
+    background: var(--accent-color) !important;
+    color: white !important;
+}
+
+.dark-theme .btn-outline-secondary {
+    color: var(--text-secondary) !important;
+    border: 2px solid var(--text-secondary) !important;
+    background: transparent !important;
+}
+
+.dark-theme .btn-outline-secondary:hover {
+    background: var(--text-secondary) !important;
+    color: var(--bg-primary) !important;
+}
+
+/* 9. FORM ALERT VE INFO PANELLER DARK THEME */
+.dark-theme .alert {
+    border: 1px solid var(--border-color) !important;
+}
+
+.dark-theme .alert-info {
+    color: var(--accent-color) !important;
+    background-color: var(--accent-light) !important;
+    border-color: var(--accent-color) !important;
+}
+
+.dark-theme .alert-warning {
+    color: var(--warning-color) !important;
+    background-color: var(--warning-bg) !important;
+    border-color: var(--warning-color) !important;
+}
+
+.dark-theme .alert h4 {
+    color: inherit !important;
+}
+
+/* 10. HELP TEXT VE SMALL ELEMENTLER */
+.dark-theme .help-text,
+.dark-theme small {
+    color: var(--text-muted) !important;
+}
+
+.dark-theme .help-icon {
+    color: var(--accent-color) !important;
+}
+
+/* 11. PHOTO UPLOAD DARK THEME DÜZELTMELERİ */
+.dark-theme .photo-container {
+    background: var(--bg-secondary) !important;
+    border: 2px dashed var(--border-color) !important;
+}
+
+.dark-theme .photo-container:hover {
+    border-color: var(--accent-color) !important;
+    background: var(--bg-tertiary) !important;
+}
+
+.dark-theme .photo-instruction {
+    color: var(--accent-color) !important;
+}
+
+.dark-theme .photo-instruction:hover {
+    color: var(--accent-hover) !important;
+}
+
+.dark-theme .photo-info {
+    background: var(--bg-primary) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.dark-theme .file-info {
+    color: var(--text-secondary) !important;
+}
+
+/* 12. FINAL CHECK ALERT DARK THEME */
+.dark-theme .final-check-alert .alert-warning {
+    background: var(--warning-bg) !important;
+    border-color: var(--warning-color) !important;
+}
+
+.dark-theme .checklist-item {
+    background-color: var(--bg-primary-alpha) !important;
+    color: var(--text-primary) !important;
+}
+
+.dark-theme .checklist-item input[type="checkbox"] {
+    accent-color: var(--success-color) !important;
+}
+
+.dark-theme .checklist-item label {
+    color: var(--text-primary) !important;
+}
+
+.dark-theme .warning-text {
+    color: var(--warning-color) !important;
+}
+
+/* 13. PHOTO TIPS DARK THEME */
+.dark-theme .photo-tips {
+    background: var(--bg-secondary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.dark-theme .photo-tips h5 {
+    color: var(--text-primary) !important;
+    margin-bottom: 10px;
+}
+
+.dark-theme .photo-tips ul {
+    color: var(--text-secondary) !important;
+}
+
+.dark-theme .photo-tips li {
+    margin-bottom: 5px;
+    color: var(--text-secondary) !important;
+}
+
+/* 14. FORM VALIDATION ERROR STATES DARK THEME */
+.dark-theme .form-group.error input,
+.dark-theme .form-group.error select,
+.dark-theme .form-group.error textarea {
+    border-color: var(--error-color) !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2) !important;
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+}
+
+.dark-theme .form-group.error label {
+    color: var(--error-color) !important;
+}
+
+.dark-theme .error-message {
+    color: var(--error-color) !important;
+}
+
+/* 15. APP-PHOTO-UPLOAD DARK THEME DÜZELTMELERİ */
+.dark-theme app-photo-upload ::ng-deep .photo-upload-container {
+    background: var(--bg-secondary) !important;
+    border: 2px dashed var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+.dark-theme app-photo-upload ::ng-deep .photo-upload-container:hover {
+    border-color: var(--accent-color) !important;
+    background: var(--bg-tertiary) !important;
+}
+
+.dark-theme app-photo-upload ::ng-deep .photo-upload-text {
+    color: var(--text-primary) !important;
+}
+
+.dark-theme app-photo-upload ::ng-deep .photo-upload-help {
+    color: var(--text-muted) !important;
+}
+
+.dark-theme app-photo-upload ::ng-deep .photo-preview-container {
+    background: var(--bg-primary) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+/* 16. APP-LOCATION-PICKER DARK THEME DÜZELTMELERİ */
+.dark-theme app-location-picker ::ng-deep .location-picker-wrapper {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+}
+
+.dark-theme app-location-picker ::ng-deep .location-picker-title {
+    color: var(--text-primary) !important;
+}
+
+.dark-theme app-location-picker ::ng-deep .location-picker-description {
+    color: var(--text-secondary) !important;
+}
+
+/* 17. INPUT FILE DARK THEME ÖZELLEŞTİRMESİ */
+.dark-theme input[type='file'] {
+    background: var(--bg-secondary) !important;
+    border: 2px dashed var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+.dark-theme input[type='file']:hover {
+    border-color: var(--accent-color) !important;
+    background: var(--bg-tertiary) !important;
+}
+
+.dark-theme input[type='file']:focus {
+    border-color: var(--border-focus) !important;
+    box-shadow: 0 0 0 3px var(--accent-light) !important;
+}
+
+/* 18. SELECT DROPDOWN DARK THEME */
+.dark-theme select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23d1d5db' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.5rem center !important;
+    background-size: 1.5em 1.5em !important;
+    padding-right: 2.5rem !important;
+}
+
+.dark-theme select option {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+}
+
+/* 19. RESPONSIVE DARK THEME IMPROVEMENTS */
+@media (max-width: 768px) {
+    .dark-theme .location-picker-wrapper ::ng-deep .coordinate-inputs {
+        gap: 12px;
+    }
+    
+    .dark-theme .location-picker-wrapper ::ng-deep .search-input-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .dark-theme .coordinate-info {
+        gap: 15px;
+    }
+    
+    .dark-theme .location-actions {
+        width: 100%;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .dark-theme .location-picker-wrapper ::ng-deep .location-picker-container {
+        padding: 12px !important;
+    }
+    
+    .dark-theme .photo-container {
+        margin: 10px 0;
+    }
+    
+    .dark-theme .form-container {
+        padding: 1rem !important;
+    }
+}
+
+/* 20. Z-INDEX DÜZELTMELERİ DARK THEME İÇİN */
+.dark-theme .location-picker-wrapper ::ng-deep .leaflet-control-container {
+    z-index: 1000 !important;
+}
+
+.dark-theme .location-picker-wrapper ::ng-deep .leaflet-control-zoom {
+    z-index: 1001 !important;
+}
+
+/* 21. HOVER STATES İYİLEŞTİRMELERİ */
+.dark-theme .form-group:hover label {
+    color: var(--text-primary) !important;
+    transition: color 0.3s ease;
+}
+
+.dark-theme input:hover {
+    border-color: var(--border-hover) !important;
+    transition: border-color 0.3s ease;
+}
+
+/* 22. FOCUS-WITHIN DÜZELTMELERİ */
+.dark-theme .form-group:focus-within label {
+    color: var(--accent-color) !important;
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+/* 23. GENEL TEMA GEÇİŞ ANİMASYONLARI */
+.dark-theme * {
+    transition: background-color 0.3s ease, 
+                color 0.3s ease, 
+                border-color 0.3s ease,
+                box-shadow 0.3s ease !important;
+}
+
+/* 24. CRITICAL FIX - Form elementlerinin görünürlüğü */
+.dark-theme .form-step.active {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+}
+
+.dark-theme .form-step.active * {
+    color: inherit;
+}
+
+/* 25. OVERRIDE GÜÇLENDIRILMIŞ STİLLER */
+.dark-theme .location-picker-wrapper *,
+.dark-theme .location-picker-wrapper ::ng-deep * {
+    transition: all 0.3s ease !important;
+}
+
+.dark-theme .location-picker-wrapper ::ng-deep input,
+.dark-theme .location-picker-wrapper ::ng-deep button,
+.dark-theme .location-picker-wrapper ::ng-deep select {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+}
+.dark-theme .location-picker-wrapper ::ng-deep .element {
+    property: value !important;
+}
+/* Global Modal Styles - src/styles.css dosyasına eklenecek */
+
+/* === IMAGE MODAL GLOBAL === */
+.image-modal-overlay {
+  position: fixed;
+  top: 8%;
+  left: 50;
+  right: 0;
+  width: 100%;
+  height: 80%;
+  z-index: 999999;
+  display:flex;
+  align-items: fixed;
+  justify-content: center;
+
+}
+
+.modal-container {
+  position: fixed;
+  width: 100%;
+  height: 80%;
+  max-width: 1200px;
+  max-height: 800px;
+  min-width: 600px;
+  min-height: 400px;
+  background: rgba(30, 30, 30, 0.95);
+  border-radius: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+}
+
+.modal-image {
+  max-width: calc(100% - 140px);
+  max-height: calc(100% - 140px);
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+  background: white;
+  transform: scale(1.1);
+}
+
+.nav-prev,
+.nav-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.nav-prev {
+  left: 15px;
+}
+
+.nav-next {
+  right: 15px;
+}
+
+.nav-prev:hover,
+.nav-next:hover {
+  background: white;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.modal-info {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  z-index: 10;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-container {
+    width: 95vw;
+    height: 95vh;
+    min-width: auto;
+    min-height: auto;
+  }
+  
+  .modal-image {
+    max-width: calc(100% - 80px);
+    max-height: calc(100% - 100px);
+  }
+  
+  .modal-close {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+  
+  .nav-prev,
+  .nav-next {
+    width: 45px;
+    height: 45px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-container {
+    width: 98vw;
+    height: 98vh;
+    padding: 10px;
+  }
+  
+  .modal-image {
+    max-width: calc(100% - 60px);
+    max-height: calc(100% - 80px);
+  }
+  
+  .modal-close {
+    top: 10px;
+    right: 10px;
+    width: 35px;
+    height: 35px;
+    font-size: 14px;
+  }
+  
+  .nav-prev,
+  .nav-next {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+  
+  .nav-prev {
+    left: 10px;
+  }
+  
+  .nav-next {
+    right: 10px;
+  }
+  
+  .modal-info {
+    bottom: 10px;
+    font-size: 12px;
+    padding: 8px 15px;
+  }
+}

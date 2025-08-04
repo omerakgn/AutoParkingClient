@@ -29,6 +29,7 @@ import { FeaturesDistributionStepComponent } from './components/auto-park-form/s
 import { PricingStepComponent } from './components/auto-park-form/steps/pricing-step/pricing-step.component';
 import { WorkersStepComponent } from './components/auto-park-form/steps/workers-step/workers-step.component';
 import { ParkingSpotsStepComponent } from './components/auto-park-form/steps/parking-spots-step/parking-spots-step.component';
+import { PhotoUploadComponent } from './components/photo-upload/photo-upload.component';
 
 const firebaseConfig = {
   apiKey: "AIzaSyBZl_5cLtvID8EXH34W8pOG-B4uMPM6ppo",
@@ -58,6 +59,7 @@ const firebaseConfig = {
     PricingStepComponent,
     WorkersStepComponent,
     ParkingSpotsStepComponent,
+    PhotoUploadComponent,
     
   ],
   imports: [

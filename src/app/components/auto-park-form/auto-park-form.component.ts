@@ -41,6 +41,8 @@ export class AutoParkFormComponent implements OnInit {
   totalSteps = 5;
   isLoading = false;
   
+  selectedParkingLotImages: File[] = [];
+  
   ParkingSpotType = ParkingSpotType;
   PARKING_SPOT_TYPE_LABELS = PARKING_SPOT_TYPE_LABELS;
   parkingSpotTypes = [
@@ -81,7 +83,7 @@ export class AutoParkFormComponent implements OnInit {
   parseFloat = parseFloat;
   parseInt = parseInt;
 
-  createForm(): FormGroup {
+   createForm(): FormGroup {
     return this.fb.group({
       info: this.fb.group({
         name: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(100)]],
@@ -123,6 +125,39 @@ export class AutoParkFormComponent implements OnInit {
     });
   }
 
+  onParkingLotImagesSelected(files: File[]): void { // ✅ Çoğul form
+    console.log('🔥 Ana Component: Fotoğraflar seçildi:', files.length, 'dosya');
+    
+    this.selectedParkingLotImages = files; // Array'i güncelle
+    
+    files.forEach((file, index) => {
+      console.log(`🔥 Ana Component: Dosya ${index + 1}:`, file.name, this.formatFileSize(file.size));
+    });
+    
+    console.log('🔥 Ana Component: selectedParkingLotImages güncel durumu:', this.selectedParkingLotImages.length, 'dosya');
+  }
+
+  // ✅ YENİ EKLEME: Dosya silme event handler'ı
+  onParkingLotImageCleared(index: number): void {
+    console.log('🔥 Ana Component: Fotoğraf silindi, index:', index);
+    // Photo upload component kendi state'ini yönetiyor, biz sadece log alıyoruz
+  }
+
+  // ✅ YENİ EKLEME: Tüm dosyaları temizleme event handler'ı
+  onAllParkingLotImagesCleared(): void {
+    console.log('🔥 Ana Component: Tüm fotoğraflar temizlendi');
+    this.selectedParkingLotImages = []; // Ana component state'ini de temizle
+  }
+
+  // Helper metod
+  private formatFileSize(bytes: number): string {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  }
+
   setupFormValidation(): void {
     this.addDefaultPricing(false);
     
@@ -140,6 +175,8 @@ export class AutoParkFormComponent implements OnInit {
         this.validateSpotDistribution();
       });
     });
+
+    
 
     this.autoParkForm.get('info.isFree')?.valueChanges.subscribe(isFree => {
       const pricingArray = this.pricing;
@@ -1419,11 +1456,15 @@ export class AutoParkFormComponent implements OnInit {
     }
   }
 
-  prepareCompleteFormData(): CompleteAutoParkRequest {
+  prepareFormData(): any {
+    console.log('🚀 prepareFormData: Worker pattern gibi basit gönderim');
+    console.log('🚀 selectedParkingLotImages:', this.selectedParkingLotImages.length, 'dosya');
+    
     const formValue = this.autoParkForm.value;
     const calculatedSpotCounts = this.calculateAvailableSpotsByType();
-    
-    const autoPark: AutoPark = {
+
+    // AutoPark sadece info
+    const autopark = {
       info: {
         name: formValue.info.name,
         address: formValue.info.address,
@@ -1460,78 +1501,100 @@ export class AutoParkFormComponent implements OnInit {
       }
     };
 
-    const pricing: Pricing[] = (formValue.pricing || []).map((p: any) => ({
-      spotType: p.spotType,
-      pricePerMinute: parseFloat(p.pricePerMinute) || 0
-    }));
-
-    const workers: CreateWorkerRequest[] = (formValue.workers || []).map((w: any) => ({
-      name: w.name,
-      surname: w.surname,
-      phoneNumber: w.phoneNumber,
-      identityDocument: w.documentFile
-    }));
-
-    const parkingSpots: ParkingSpot[] = (formValue.parkingSpots || []).map((s: any) => ({
-      spotNumber: s.spotNumber,
-      floor: parseInt(s.floor),
-      spotType: s.spotType,
-      isActive: s.isActive !== false
-    }));
-
-    return {
-      autoPark,
-      pricing,
-      workers,
-      parkingSpots
-    };
-  }
-
-  prepareFormData(): any {
-    const formValue = this.autoParkForm.value;
-    const calculatedSpotCounts = this.calculateAvailableSpotsByType();
-
-    return {
-      info: {
-        name: formValue.info.name,
-        address: formValue.info.address,
-        parkingFloors: parseInt(formValue.info.parkingFloors),
-        latitude: formValue.info.latitude ? formValue.info.latitude.toString() : '',
-        longitude: formValue.info.longitude ? formValue.info.longitude.toString() : '',
-        totalSpots: parseInt(formValue.info.totalSpots),
-        availableSpots: calculatedSpotCounts.totalAvailable,
-        
-        totalBicycleSpots: parseInt(formValue.info.totalBicycleSpots) || 0,
-        availableBicycleSpots: calculatedSpotCounts.bicycle,
-        totalMotorcycleSpots: parseInt(formValue.info.totalMotorcycleSpots) || 0,
-        availableMotorcycleSpots: calculatedSpotCounts.motorcycle,
-        totalTruckSpots: parseInt(formValue.info.totalTruckSpots) || 0,
-        availableTruckSpots: calculatedSpotCounts.truck,
-        totalCarSpots: parseInt(formValue.info.totalCarSpots) || 0,
-        availableCarSpots: calculatedSpotCounts.standard,
-        totalElectricCarSpots: parseInt(formValue.info.totalElectricCarSpots) || 0,
-        availableElectricCarSpots: calculatedSpotCounts.electric,
-        totalDisabledCarSpots: parseInt(formValue.info.totalDisabledCarSpots) || 0,
-        availableDisabledCarSpots: calculatedSpotCounts.disabled,
-        
-        isActive: formValue.info.isActive,
-        hasChargingStation: formValue.info.hasChargingStation,
-        hasCarWash: formValue.info.hasCarWash,
-        hasToilet: formValue.info.hasToilet,
-        hasDisabledSlot: formValue.info.hasDisabledSlot,
-        hasSecurity: formValue.info.hasSecurity,
-        hasMotorcycleSlot: formValue.info.hasMotorcycleSlot,
-        hasBicycleSlot: formValue.info.hasBicycleSlot,
-        hasMosque: formValue.info.hasMosque,
-        hasTruckSlot: formValue.info.hasTruckSlot,
-        isFree: formValue.info.isFree
-      },
+    // Worker pattern gibi - her şey ayrı
+    const completeFormData = {
+      autopark: autopark,                              // Sadece info
+      parkingLotImages: this.selectedParkingLotImages, // Worker gibi sadece dosyalar
       pricing: formValue.pricing || [],
       workers: formValue.workers || [],
       parkingSpots: formValue.parkingSpots || []
     };
+
+    console.log('🚀 Gönderilecek data:');
+    console.log('   📄 autopark:', !!completeFormData.autopark.info);
+    console.log('   📁 parkingLotImages:', completeFormData.parkingLotImages.length, 'dosya');
+    console.log('   📄 pricing:', completeFormData.pricing.length);
+    console.log('   📄 workers:', completeFormData.workers.length);
+    console.log('   📄 parkingSpots:', completeFormData.parkingSpots.length);
+    
+    return completeFormData;
   }
 
+
+ 
+ // auto-park-form.component.ts - prepareCompleteFormData güncellenmiş hali
+
+prepareCompleteFormData(): CompleteAutoParkRequest {
+  const formValue = this.autoParkForm.value;
+  const calculatedSpotCounts = this.calculateAvailableSpotsByType();
+  
+  // ✅ AutoPark sadece info içeriyor (worker pattern gibi basit)
+  const autoPark: AutoPark = {
+    info: {
+      name: formValue.info.name,
+      address: formValue.info.address,
+      parkingFloors: parseInt(formValue.info.parkingFloors),
+      latitude: formValue.info.latitude ? formValue.info.latitude.toString() : '',
+      longitude: formValue.info.longitude ? formValue.info.longitude.toString() : '',
+      totalSpots: parseInt(formValue.info.totalSpots),
+      availableSpots: calculatedSpotCounts.totalAvailable,
+      
+      totalBicycleSpots: parseInt(formValue.info.totalBicycleSpots) || 0,
+      availableBicycleSpots: calculatedSpotCounts.bicycle,
+      totalMotorcycleSpots: parseInt(formValue.info.totalMotorcycleSpots) || 0,
+      availableMotorcycleSpots: calculatedSpotCounts.motorcycle,
+      totalTruckSpots: parseInt(formValue.info.totalTruckSpots) || 0,
+      availableTruckSpots: calculatedSpotCounts.truck,
+      totalCarSpots: parseInt(formValue.info.totalCarSpots) || 0,
+      availableCarSpots: calculatedSpotCounts.standard,
+      totalElectricCarSpots: parseInt(formValue.info.totalElectricCarSpots) || 0,
+      availableElectricCarSpots: calculatedSpotCounts.electric,
+      totalDisabledCarSpots: parseInt(formValue.info.totalDisabledCarSpots) || 0,
+      availableDisabledCarSpots: calculatedSpotCounts.disabled,
+      
+      isActive: formValue.info.isActive,
+      hasChargingStation: formValue.info.hasChargingStation,
+      hasCarWash: formValue.info.hasCarWash,
+      hasToilet: formValue.info.hasToilet,
+      hasDisabledSlot: formValue.info.hasDisabledSlot,
+      hasSecurity: formValue.info.hasSecurity,
+      hasMotorcycleSlot: formValue.info.hasMotorcycleSlot,
+      hasBicycleSlot: formValue.info.hasBicycleSlot,
+      hasMosque: formValue.info.hasMosque,
+      hasTruckSlot: formValue.info.hasTruckSlot,
+      isFree: formValue.info.isFree
+    }
+    // ✅ images artık burada yok!
+  };
+
+  const pricing: Pricing[] = (formValue.pricing || []).map((p: any) => ({
+    spotType: p.spotType,
+    pricePerMinute: parseFloat(p.pricePerMinute) || 0
+  }));
+
+  const workers: CreateWorkerRequest[] = (formValue.workers || []).map((w: any) => ({
+    name: w.name,
+    surname: w.surname,
+    phoneNumber: w.phoneNumber,
+    identityDocument: w.documentFile
+  }));
+
+  const parkingSpots: ParkingSpot[] = (formValue.parkingSpots || []).map((s: any) => ({
+    spotNumber: s.spotNumber,
+    floor: parseInt(s.floor),
+    spotType: s.spotType,
+    isActive: s.isActive !== false
+  }));
+
+ 
+  return {
+    autoPark,                                   
+    parkingLotImages: this.selectedParkingLotImages, 
+    pricing,
+    workers,
+    parkingSpots
+  };
+}
   calculateAvailableSpotsByType(): {
     totalAvailable: number,
     standard: number,
@@ -1593,12 +1656,13 @@ export class AutoParkFormComponent implements OnInit {
     this.toastrService.error(errorMessage, "Hata!");
   }
 
-  resetForm(): void {
+   resetForm(): void {
     this.autoParkForm.reset();
     this.currentStep = 0;
     this.workers.clear();
     this.parkingSpots.clear();
     this.pricing.clear();
     this.addDefaultPricing(false);
+    
   }
 }

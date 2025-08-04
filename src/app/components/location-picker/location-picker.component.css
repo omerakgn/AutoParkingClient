@@ -1,24 +1,37 @@
-/* location-picker.component.css */
+/* location-picker.component.css - styles.css Variables kullanarak */
+
+/* ============================================
+   COMPONENT BASE STYLES
+   ============================================ */
 .location-picker-container {
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border-radius: 12px;
+  padding: 20px;
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
 }
 
 .map-header {
   margin-bottom: 15px;
   text-align: center;
-  background: #f8f9fa;
+  background: var(--bg-secondary);
   padding: 15px;
   border-radius: 8px;
-  border: 1px solid #e9ecef;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
 }
 
 .map-header h3 {
   margin: 0 0 10px 0;
-  color: #343a40;
+  color: var(--text-primary);
   font-weight: 600;
+  transition: color 0.3s ease;
 }
 
 .loading-container {
@@ -26,14 +39,15 @@
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  color: #6c757d;
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
 }
 
 .spinner {
   width: 24px;
   height: 24px;
-  border: 3px solid #f3f3f3;
-  border-top: 3px solid #007bff;
+  border: 3px solid var(--bg-tertiary);
+  border-top: 3px solid var(--accent-color);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -46,28 +60,32 @@
 .selected-location {
   margin: 5px 0;
   padding: 8px 12px;
-  background: #d4edda;
-  color: #155724;
-  border: 1px solid #c3e6cb;
+  background: var(--success-bg);
+  color: var(--success-color);
+  border: 1px solid var(--success-color);
   border-radius: 5px;
   font-size: 14px;
+  transition: all 0.3s ease;
 }
 
 .user-location {
   margin: 5px 0 0 0;
-  color: #6c757d;
+  color: var(--text-muted);
   font-size: 12px;
+  transition: color 0.3s ease;
 }
 
 .map-container {
   height: 450px;
   width: 100%;
-  border: 2px solid #dee2e6;
+  border: 2px solid var(--border-color);
   border-radius: 10px;
   margin-bottom: 20px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
   overflow: hidden;
   position: relative;
+  background: var(--bg-primary);
+  transition: all 0.3s ease;
 }
 
 .map-controls {
@@ -78,24 +96,28 @@
   margin-bottom: 15px;
 }
 
+/* ============================================
+   BUTTON STYLES - styles.css ile uyumlu
+   ============================================ */
 .btn {
   padding: 12px 20px;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   align-items: center;
   gap: 5px;
   min-width: 130px;
   justify-content: center;
+  text-decoration: none;
 }
 
 .btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .btn:disabled {
@@ -106,46 +128,158 @@
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #007bff, #0056b3);
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
   color: white;
-  border: 1px solid #0056b3;
+  border: 1px solid var(--accent-color);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #0056b3, #004085);
+  background: linear-gradient(135deg, var(--accent-hover), var(--accent-color));
+  box-shadow: var(--shadow-lg);
 }
 
 .btn-secondary {
-  background: linear-gradient(135deg, #6c757d, #545b62);
+  background: linear-gradient(135deg, var(--text-secondary), #545b62);
   color: white;
-  border: 1px solid #545b62;
+  border: 1px solid var(--text-secondary);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-secondary:hover:not(:disabled) {
   background: linear-gradient(135deg, #545b62, #3d4142);
+  box-shadow: var(--shadow-lg);
 }
 
 .btn-info {
   background: linear-gradient(135deg, #17a2b8, #138496);
   color: white;
   border: 1px solid #138496;
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-info:hover:not(:disabled) {
   background: linear-gradient(135deg, #138496, #0f6674);
+  box-shadow: var(--shadow-lg);
 }
 
 .instructions {
-  background: #e9ecef;
+  background: var(--bg-secondary);
   padding: 12px 15px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   text-align: center;
-  color: #495057;
-  border-left: 4px solid #007bff;
+  color: var(--text-secondary);
+  border-left: 4px solid var(--accent-color);
+  transition: all 0.3s ease;
 }
 
 .instructions small {
   line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+/* ============================================
+   LEAFLET MAP DARK THEME COMPATIBILITY
+   ============================================ */
+
+/* Map container arka plan */
+::ng-deep #map {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  z-index: 1 !important;
+  background: var(--bg-primary) !important;
+}
+
+::ng-deep .leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  z-index: 1 !important;
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Leaflet kontrolleri dark theme uyumu */
+::ng-deep .leaflet-control-zoom {
+  box-shadow: var(--shadow-sm) !important;
+  border: none !important;
+}
+
+::ng-deep .leaflet-control-zoom a {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 2px !important;
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  font-size: 18px !important;
+  font-weight: bold !important;
+  transition: all 0.3s ease !important;
+}
+
+::ng-deep .leaflet-control-zoom a:hover {
+  background: var(--bg-tertiary) !important;
+  border-color: var(--accent-color) !important;
+  color: var(--accent-color) !important;
+}
+
+/* Attribution dark theme */
+::ng-deep .leaflet-control-attribution {
+  background: var(--bg-primary-alpha) !important;
+  color: var(--text-muted) !important;
+  font-size: 10px !important;
+  padding: 2px 5px !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--border-color) !important;
+  transition: all 0.3s ease !important;
+}
+
+::ng-deep .leaflet-control-attribution a {
+  color: var(--accent-color) !important;
+  text-decoration: none !important;
+}
+
+/* Popup dark theme compatibility */
+::ng-deep .leaflet-popup-content-wrapper {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--shadow-lg) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+::ng-deep .leaflet-popup-content {
+  margin: 12px 16px !important;
+  line-height: 1.4 !important;
+  font-size: 13px !important;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+  color: var(--text-primary) !important;
+}
+
+::ng-deep .leaflet-popup-tip {
+  background: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+::ng-deep .leaflet-popup-close-button {
+  color: var(--text-muted) !important;
+  font-size: 16px !important;
+  padding: 4px 8px !important;
+  top: 6px !important;
+  right: 6px !important;
+  transition: all 0.3s ease !important;
+}
+
+::ng-deep .leaflet-popup-close-button:hover {
+  color: var(--text-primary) !important;
+  background: var(--bg-secondary) !important;
+  border-radius: 50% !important;
 }
 
 /* ============================================
@@ -156,10 +290,10 @@
 ::ng-deep .user-location-icon {
   width: 20px;
   height: 20px;
-  background: #007bff;
-  border: 4px solid white;
+  background: var(--accent-color);
+  border: 4px solid var(--bg-primary);
   border-radius: 50%;
-  box-shadow: 0 0 15px rgba(0, 123, 255, 0.6);
+  box-shadow: 0 0 15px var(--accent-light);
   position: relative;
   animation: pulse 2s infinite;
 }
@@ -171,22 +305,22 @@
   transform: translate(-50%, -50%);
   width: 8px;
   height: 8px;
-  background: white;
+  background: var(--bg-primary);
   border-radius: 50%;
 }
 
 @keyframes pulse {
-  0% { box-shadow: 0 0 15px rgba(0, 123, 255, 0.6); }
-  50% { box-shadow: 0 0 25px rgba(0, 123, 255, 0.9); }
-  100% { box-shadow: 0 0 15px rgba(0, 123, 255, 0.6); }
+  0% { box-shadow: 0 0 15px var(--accent-light); }
+  50% { box-shadow: 0 0 25px var(--accent-color); }
+  100% { box-shadow: 0 0 15px var(--accent-light); }
 }
 
 /* Seçilen konum marker - Yeşil pin şekli */
 ::ng-deep .selected-location-icon {
   width: 30px;
   height: 30px;
-  background: #28a745;
-  border: 3px solid white;
+  background: var(--success-color);
+  border: 3px solid var(--bg-primary);
   border-radius: 50% 50% 50% 0;
   transform: rotate(-45deg);
   box-shadow: 0 3px 12px rgba(40, 167, 69, 0.5);
@@ -200,7 +334,7 @@
   transform: translate(-50%, -50%) rotate(45deg);
   width: 10px;
   height: 10px;
-  background: white;
+  background: var(--bg-primary);
   border-radius: 50%;
 }
 
@@ -209,139 +343,12 @@
   text-align: center;
   min-width: 200px;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-primary);
 }
 
 /* ============================================
-   LEAFLET MARKER VE POPUP DÜZELTMELERİ
+   LEAFLET Z-INDEX VE GÖRÜNÜRLÜKLERİ
    ============================================ */
-
-/* Marker z-index düzeltmeleri */
-::ng-deep .leaflet-marker-pane {
-  z-index: 600 !important;
-}
-
-::ng-deep .leaflet-popup-pane {
-  z-index: 700 !important;
-}
-
-/* SADECE DEFAULT LEAFLET MARKER İCONLARI İÇİN */
-::ng-deep .leaflet-marker-icon:not(.user-location-marker):not(.selected-location-marker) {
-  z-index: 600 !important;
-  display: block !important;
-  position: absolute !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-
-::ng-deep .leaflet-marker-shadow {
-  z-index: 500 !important;
-  display: block !important;
-  position: absolute !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-
-/* Leaflet attribution'ı gizle veya küçült */
-::ng-deep .leaflet-control-attribution {
-  background: rgba(255, 255, 255, 0.8) !important;
-  font-size: 10px !important;
-  padding: 2px 5px !important;
-  border-radius: 3px !important;
-  box-shadow: none !important;
-  border: none !important;
-}
-
-::ng-deep .leaflet-control-attribution a {
-  color: #666 !important;
-  text-decoration: none !important;
-}
-
-/* Leaflet zoom kontrolleri */
-::ng-deep .leaflet-control-zoom {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
-  border: none !important;
-}
-
-::ng-deep .leaflet-control-zoom a {
-  background: white !important;
-  color: #333 !important;
-  border: 1px solid #ccc !important;
-  border-radius: 2px !important;
-  width: 30px !important;
-  height: 30px !important;
-  line-height: 30px !important;
-  text-align: center !important;
-  text-decoration: none !important;
-  font-size: 18px !important;
-  font-weight: bold !important;
-}
-
-::ng-deep .leaflet-control-zoom a:hover {
-  background: #f8f9fa !important;
-  border-color: #007bff !important;
-  color: #007bff !important;
-}
-
-/* User location marker özel stili */
-::ng-deep .user-location-marker {
-  z-index: 650 !important;
-}
-
-/* Popup içeriği düzeltmeleri */
-::ng-deep .leaflet-popup-content-wrapper {
-  background: white !important;
-  border-radius: 8px !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
-  border: 1px solid #dee2e6 !important;
-}
-
-::ng-deep .leaflet-popup-content {
-  margin: 12px 16px !important;
-  line-height: 1.4 !important;
-  font-size: 13px !important;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
-}
-
-::ng-deep .leaflet-popup-tip {
-  background: white !important;
-  border: 1px solid #dee2e6 !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
-}
-
-::ng-deep .leaflet-popup-close-button {
-  color: #999 !important;
-  font-size: 16px !important;
-  padding: 4px 8px !important;
-  top: 6px !important;
-  right: 6px !important;
-}
-
-::ng-deep .leaflet-popup-close-button:hover {
-  color: #333 !important;
-  background: #f8f9fa !important;
-  border-radius: 50% !important;
-}
-
-/* Harita container düzeltmeleri */
-.map-container {
-  position: relative;
-  z-index: 1;
-}
-
-::ng-deep #map {
-  width: 100% !important;
-  height: 100% !important;
-  position: relative !important;
-  z-index: 1 !important;
-}
-
-::ng-deep .leaflet-container {
-  width: 100% !important;
-  height: 100% !important;
-  position: relative !important;
-  z-index: 1 !important;
-  background: #ffffff !important;
-}
 
 /* Leaflet pane'lerin z-index hiyerarşisi */
 ::ng-deep .leaflet-tile-pane {
@@ -372,7 +379,29 @@
   z-index: 800 !important;
 }
 
-/* Marker hover efektleri - SADECE DEFAULT MARKER'LAR */
+/* Default Leaflet marker düzeltmeleri */
+::ng-deep .leaflet-marker-icon:not(.user-location-marker):not(.selected-location-marker) {
+  z-index: 600 !important;
+  display: block !important;
+  position: absolute !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+::ng-deep .leaflet-marker-shadow {
+  z-index: 500 !important;
+  display: block !important;
+  position: absolute !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* User location marker özel stili */
+::ng-deep .user-location-marker {
+  z-index: 650 !important;
+}
+
+/* Marker hover efektleri */
 ::ng-deep .leaflet-marker-icon:not(.user-location-marker):not(.selected-location-marker):hover {
   z-index: 601 !important;
   transform: scale(1.05) !important;
@@ -385,7 +414,8 @@
 
 @media (max-width: 768px) {
   .location-picker-container {
-    padding: 0 15px;
+    padding: 15px;
+    margin: 0 10px;
   }
   
   .map-container {
@@ -395,11 +425,13 @@
   .map-controls {
     flex-direction: column;
     align-items: center;
+    gap: 8px;
   }
   
   .btn {
     width: 100%;
     max-width: 250px;
+    min-width: auto;
   }
   
   .map-header {
@@ -408,13 +440,14 @@
   
   .instructions {
     font-size: 13px;
+    padding: 10px 12px;
   }
 
-  /* CUSTOM MARKER'LAR İÇİN RESPONSİVE BOYUTLAR */
+  /* Custom marker'lar için responsive boyutlar */
   ::ng-deep .user-location-icon {
     width: 16px !important;
     height: 16px !important;
-    border: 3px solid white !important;
+    border: 3px solid var(--bg-primary) !important;
   }
   
   ::ng-deep .user-location-dot {
@@ -425,16 +458,29 @@
   ::ng-deep .selected-location-icon {
     width: 25px !important;
     height: 25px !important;
-    border: 2px solid white !important;
+    border: 2px solid var(--bg-primary) !important;
   }
   
   ::ng-deep .selected-location-dot {
     width: 8px !important;
     height: 8px !important;
   }
+
+  /* Mobile zoom kontrolleri */
+  ::ng-deep .leaflet-control-zoom a {
+    width: 28px !important;
+    height: 28px !important;
+    line-height: 28px !important;
+    font-size: 16px !important;
+  }
 }
 
 @media (max-width: 480px) {
+  .location-picker-container {
+    padding: 12px;
+    margin: 0 5px;
+  }
+  
   .map-container {
     height: 300px;
   }
@@ -444,11 +490,20 @@
     word-break: break-all;
   }
 
-  /* CUSTOM MARKER'LAR İÇİN DAHA KÜÇÜK BOYUTLAR */
+  .map-header {
+    padding: 10px;
+  }
+
+  .map-header h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  /* Custom marker'lar için daha küçük boyutlar */
   ::ng-deep .user-location-icon {
     width: 14px !important;
     height: 14px !important;
-    border: 2px solid white !important;
+    border: 2px solid var(--bg-primary) !important;
   }
   
   ::ng-deep .user-location-dot {
@@ -459,7 +514,7 @@
   ::ng-deep .selected-location-icon {
     width: 22px !important;
     height: 22px !important;
-    border: 2px solid white !important;
+    border: 2px solid var(--bg-primary) !important;
   }
   
   ::ng-deep .selected-location-dot {
@@ -467,17 +522,60 @@
     height: 7px !important;
   }
 
-  /* Mobile'da attribution'ı daha da küçült */
+  /* Mobile attribution */
   ::ng-deep .leaflet-control-attribution {
     font-size: 8px !important;
     padding: 1px 3px !important;
   }
 
-  /* Mobile'da zoom kontrolleri */
-  ::ng-deep .leaflet-control-zoom a {
-    width: 28px !important;
-    height: 28px !important;
-    line-height: 28px !important;
-    font-size: 16px !important;
+  .btn {
+    padding: 10px 16px;
+    font-size: 13px;
   }
+}
+
+/* ============================================
+   TEMA GEÇİŞ ANİMASYONLARI
+   ============================================ */
+
+/* Tüm elementler için smooth transition */
+.location-picker-container,
+.location-picker-container *,
+::ng-deep .leaflet-control-zoom a,
+::ng-deep .leaflet-popup-content-wrapper,
+::ng-deep .leaflet-control-attribution {
+  transition: background-color 0.3s ease, 
+              color 0.3s ease, 
+              border-color 0.3s ease,
+              box-shadow 0.3s ease !important;
+}
+
+/* Loading state düzeltmeleri */
+.btn:disabled .spinner {
+  border-top-color: currentColor;
+  opacity: 0.7;
+}
+
+/* Error state styling */
+.map-container.error {
+  border-color: var(--error-color);
+  box-shadow: 0 0 0 3px var(--error-bg);
+}
+
+/* Success state styling */
+.map-container.success {
+  border-color: var(--success-color);
+  box-shadow: 0 0 0 3px var(--success-bg);
+}
+
+/* Focus states */
+.btn:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 2px;
+}
+
+/* Leaflet container focus */
+::ng-deep .leaflet-container:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
 }

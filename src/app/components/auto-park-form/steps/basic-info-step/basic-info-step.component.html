@@ -1,4 +1,4 @@
-<!-- steps/basic-info-step/basic-info-step.component.html -->
+<!-- steps/basic-info-step/basic-info-step.component.html - Worker pattern gibi basit -->
 <div class="form-step active" [formGroup]="formGroup">
   <h2>Temel Bilgiler</h2>
 
@@ -7,17 +7,63 @@
     <h4>📋 Otopark Temel Bilgileri</h4>
     <p>
       Otoparkınızın temel bilgilerini doğru bir şekilde doldurunuz. 
-      Özellikle konum bilgisi müşterilerin sizi bulabilmesi için kritik öneme sahiptir.
+      Özellikle konum bilgisi ve fotoğraflar müşterilerin sizi bulabilmesi için kritik öneme sahiptir.
     </p>
+  </div>
+
+  <!-- Basit Otopark Fotoğrafları Yükleme -->
+  <div class="form-group photo-upload-section">
+    <label class="form-label">Otopark Fotoğrafları</label>
+    
+    <app-photo-upload
+      label="Otopark Fotoğrafları"
+      placeholder="Otopark fotoğraflarını seçmek için tıklayın"
+      [maxSize]="5242880"
+      [acceptedTypes]="['image/jpeg', 'image/png', 'image/jpg', 'image/webp']"
+      containerWidth="100%"
+      containerHeight="180px"
+      [required]="false"
+      [disabled]="false"
+      [showFileInfo]="true"
+      [allowClear]="true"
+      [multiple]="true"
+      [minFiles]="1"
+      [maxFiles]="10"
+      [showPreview]="true"
+      [previewColumns]="4"
+      (filesSelected)="onImagesSelected($event)"
+      (fileCleared)="onImageCleared($event)"
+      (allFilesCleared)="onAllImagesCleared()"
+      (validationError)="onImageValidationError($event)">
+    </app-photo-upload>
+    
+    <small class="help-text">
+      <span class="help-icon">💡</span>
+      Otoparkınızın farklı açılardan net fotoğraflarını yükleyebilirsiniz. 
+      <strong>En az 1, en fazla 10 fotoğraf</strong> yükleyebilirsiniz. (İsteğe bağlı)
+    </small>
+    
+    <!-- Fotoğraf İpuçları -->
+    <div class="photo-tips">
+      <h5>📸 İyi Fotoğraf İpuçları:</h5>
+      <ul>
+        <li>🌅 Gündüz çekilen, aydınlık fotoğraflar tercih edin</li>
+        <li>🚗 Giriş-çıkış noktalarını gösterin</li>
+        <li>🏢 Otopark tabelasını içeren bir fotoğraf ekleyin</li>
+        <li>📏 Genel alan görünümünü gösteren geniş açılı çekimler yapın</li>
+        <li>🚫 Kişisel bilgiler içeren plaka vs. çekmeyin</li>
+      </ul>
+    </div>
   </div>
 
   <!-- Otopark Adı -->
   <div class="form-group" [class.error]="isFieldInvalid('name')">
-    <label for="name">Otopark Adı *</label>
+    <label for="name" class="form-label required">Otopark Adı</label>
     <input 
       type="text" 
       id="name" 
       formControlName="name"
+      class="form-control"
       [class.error]="isFieldInvalid('name')"
       placeholder="Örn: Merkez Otopark, Alışveriş Merkezi Parkı">
     <div class="error-message" *ngIf="isFieldInvalid('name')">
@@ -27,60 +73,64 @@
 
   <!-- Adres -->
   <div class="form-group" [class.error]="isFieldInvalid('address')">
-    <label for="address">Tam Adres *</label>
+    <label for="address" class="form-label required">Tam Adres</label>
     <input 
       type="text" 
       id="address" 
       formControlName="address"
+      class="form-control"
       [class.error]="isFieldInvalid('address')"
       placeholder="Mahalle, sokak, no, ilçe, il bilgilerini giriniz">
     <div class="error-message" *ngIf="isFieldInvalid('address')">
       {{ getFieldError('address') }}
     </div>
     <small class="help-text">
+      <span class="help-icon">📍</span>
       Bu adres müşterilere gösterilecektir. Mümkün olduğunca detaylı yazınız.
     </small>
   </div>
 
-  <!-- Kat Sayısı -->
-  <div class="form-group" [class.error]="isFieldInvalid('parkingFloors')">
-    <label for="parkingFloors">Kat Sayısı *</label>
-    <input 
-      type="number" 
-      id="parkingFloors" 
-      formControlName="parkingFloors"
-      [class.error]="isFieldInvalid('parkingFloors')"
-      placeholder="Örn: 3"
-      min="1" 
-      max="10">
-    <div class="error-message" *ngIf="isFieldInvalid('parkingFloors')">
-      {{ getFieldError('parkingFloors') }}
+  <!-- Kat ve Alan Sayısı -->
+  <div class="form-row">
+    <div class="form-group half-width" [class.error]="isFieldInvalid('parkingFloors')">
+      <label for="parkingFloors" class="form-label required">Kat Sayısı</label>
+      <input 
+        type="number" 
+        id="parkingFloors" 
+        formControlName="parkingFloors"
+        class="form-control"
+        [class.error]="isFieldInvalid('parkingFloors')"
+        placeholder="Örn: 3"
+        min="1" 
+        max="10">
+      <div class="error-message" *ngIf="isFieldInvalid('parkingFloors')">
+        {{ getFieldError('parkingFloors') }}
+      </div>
     </div>
-  </div>
 
-  <!-- Toplam Alan Sayısı -->
-  <div class="form-group" [class.error]="isFieldInvalid('totalSpots')">
-    <label for="totalSpots">Toplam Alan Sayısı *</label>
-    <input 
-      type="number" 
-      id="totalSpots" 
-      formControlName="totalSpots"
-      [class.error]="isFieldInvalid('totalSpots')"
-      placeholder="Örn: 50"
-      min="1" 
-      max="1000">
-    <div class="error-message" *ngIf="isFieldInvalid('totalSpots')">
-      {{ getFieldError('totalSpots') }}
+    <div class="form-group half-width" [class.error]="isFieldInvalid('totalSpots')">
+      <label for="totalSpots" class="form-label required">Toplam Alan Sayısı</label>
+      <input 
+        type="number" 
+        id="totalSpots" 
+        formControlName="totalSpots"
+        class="form-control"
+        [class.error]="isFieldInvalid('totalSpots')"
+        placeholder="Örn: 50"
+        min="1" 
+        max="1000">
+      <div class="error-message" *ngIf="isFieldInvalid('totalSpots')">
+        {{ getFieldError('totalSpots') }}
+      </div>
     </div>
-    <small class="help-text">
-      Bu sayı bir sonraki adımda özellik türlerine göre dağıtılacaktır.
-    </small>
   </div>
+  
+
 
   <!-- LOCATION PICKER COMPONENT -->
   <div class="location-picker-wrapper">
     <div class="form-group">
-      <label>Konum Seçimi *</label>
+      <label class="form-label required">Konum Seçimi</label>
       
       <app-location-picker
         #locationPicker
@@ -104,7 +154,7 @@
 
   <!-- Konum Bilgisi Özeti -->
   <div class="location-summary" *ngIf="formGroup.get('latitude')?.value && formGroup.get('longitude')?.value">
-    <h4>📍 Seçilen Konum Özeti</h4>
+    <h4 class="summary-title">📍 Seçilen Konum Özeti</h4>
     <div class="summary-content">
       <div class="coordinate-info">
         <div class="coordinate-row">
@@ -137,7 +187,7 @@
   <!-- Son Kontrol Uyarısı -->
   <div class="final-check-alert">
     <div class="alert alert-warning">
-      <h4>⚠️ İlerlemeden Önce Kontrol Ediniz</h4>
+      <h4 class="check-title">⚠️ İlerlemeden Önce Kontrol Ediniz</h4>
       <div class="checklist">
         <div class="checklist-item">
           <input type="checkbox" id="check-name" disabled [checked]="formGroup.get('name')?.valid">
@@ -154,6 +204,10 @@
         <div class="checklist-item">
           <input type="checkbox" id="check-capacity" disabled [checked]="formGroup.get('totalSpots')?.valid">
           <label for="check-capacity">Toplam alan sayısı doğru mu?</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="check-photos" disabled [checked]="selectedImageFiles.length > 0">
+          <label for="check-photos">Fotoğraflar uygun mu? ({{ selectedImageFiles.length }}/10)</label>
         </div>
       </div>
       <p class="warning-text">

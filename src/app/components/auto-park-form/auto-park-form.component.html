@@ -1,4 +1,5 @@
-<!-- auto-park-form.component.html - Düzeltilmiş -->
+<!-- auto-park-form.component.html - Worker pattern gibi basit -->
+
 <div class="form-container" [formGroup]="autoParkForm">
 
   <!-- Progress bar -->
@@ -29,7 +30,7 @@
     </div>
   </div>
 
-  <!-- Step 1: Basic Info Step Component -->
+  <!-- Step 1: Basic Info Step Component - Tüm Event Binding'ler -->
   <app-basic-info-step 
     *ngIf="currentStep === 0"
     [formGroup]="infoForm"
@@ -37,7 +38,10 @@
     [getFieldError]="getFieldError.bind(this)"
     (locationSelected)="onLocationSelected($event)"
     (locationConfirmed)="onLocationConfirmed($event)"
-    (locationError)="onLocationError($event)">
+    (locationError)="onLocationError($event)"
+    (parkingLotImagesSelected)="onParkingLotImagesSelected($event)"
+    (parkingLotImageCleared)="onParkingLotImageCleared($event)"
+    (allParkingLotImagesCleared)="onAllParkingLotImagesCleared()">
   </app-basic-info-step>
 
   <!-- Step 2: Features Distribution Step Component -->

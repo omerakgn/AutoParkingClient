@@ -1,4 +1,5 @@
-// steps/basic-info-step/basic-info-step.component.ts
+// steps/basic-info-step/basic-info-step.component.ts - Worker pattern gibi basit
+
 import { Component, Input, Output, EventEmitter, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { LocationPickerComponent } from '../../../location-picker/location-picker.component';
@@ -15,11 +16,20 @@ export class BasicInfoStepComponent {
   @Output() locationSelected = new EventEmitter<any>();
   @Output() locationConfirmed = new EventEmitter<any>();
   @Output() locationError = new EventEmitter<any>();
+  
+  // Worker pattern gibi basit - sadece dosyalar
+  @Output() parkingLotImagesSelected = new EventEmitter<File[]>();
+  @Output() parkingLotImageCleared = new EventEmitter<number>(); // ✅ YENİ EKLEME
+  @Output() allParkingLotImagesCleared = new EventEmitter<void>(); // ✅ YENİ EKLEME // ✅ Çoğul form
 
   @ViewChild('locationPicker') locationPickerComponent!: LocationPickerComponent;
-
+  
   parseFloat = parseFloat;
+  
+  // Basit değişken
+  selectedImageFiles: File[] = [];
 
+  // Konum metodları - aynı
   onLocationSelected(event: any): void {
     this.locationSelected.emit(event);
   }
@@ -32,6 +42,36 @@ export class BasicInfoStepComponent {
     this.locationError.emit(event);
   }
 
+  // Worker pattern gibi basit fotoğraf metodları
+  onImagesSelected(files: File[]): void {
+    console.log('📸 BasicInfoStep: Fotoğraflar seçildi:', files.length, 'dosya');
+    
+    this.selectedImageFiles = files; // Local state'i güncelle
+    this.parkingLotImagesSelected.emit(files); // Parent'a bildir
+    
+    files.forEach((file, index) => {
+      console.log(`📸 BasicInfoStep: Dosya ${index + 1}:`, file.name);
+    });
+  }
+
+  // ✅ YENİ EKLEME: Dosya silme event handler'ı
+  onImageCleared(index: number): void {
+    console.log('📸 BasicInfoStep: Fotoğraf silindi, index:', index);
+    this.parkingLotImageCleared.emit(index); // Parent'a bildir
+  }
+
+  // ✅ YENİ EKLEME: Tüm dosyaları temizleme event handler'ı
+  onAllImagesCleared(): void {
+    console.log('📸 BasicInfoStep: Tüm fotoğraflar temizlendi');
+    this.selectedImageFiles = []; // Local state'i temizle
+    this.allParkingLotImagesCleared.emit(); // Parent'a bildir
+  }
+
+  onImageValidationError(errorMessage: string): void {
+    console.error('Validation hatası:', errorMessage);
+  }
+
+  // Harita metodları - aynı
   openInGoogleMaps(): void {
     const latitude = this.formGroup.get('latitude')?.value;
     const longitude = this.formGroup.get('longitude')?.value;
@@ -59,7 +99,7 @@ export class BasicInfoStepComponent {
     }
   }
 
-  // Step component kendi validation metodları
+  // Validasyon metodları - aynı
   isFieldInvalid(fieldName: string): boolean {
     const control = this.formGroup.get(fieldName);
     return !!(control && control.invalid && (control.dirty || control.touched));

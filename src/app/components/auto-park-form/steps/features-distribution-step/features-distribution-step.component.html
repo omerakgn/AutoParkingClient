@@ -268,10 +268,7 @@
         <span><strong>🎯 Hedef Toplam:</strong></span>
         <span><strong>{{ formGroup.get('totalSpots')?.value || 0 }}</strong></span>
       </div>
-      <div class="calc-row difference" *ngIf="!getSpotDistributionStatus().isValid">
-        <span><strong>⚖️ Fark:</strong></span>
-        <span><strong>{{ getSpotDistributionStatus().difference }}</strong></span>
-      </div>
+      
     </div>
   </div>
 </div>

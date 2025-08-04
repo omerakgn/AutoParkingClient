@@ -6,6 +6,7 @@ import { Pricing } from "./pricing";
 export interface AutoPark {
   id?: string;
   info:AutoParkInfo;
+  parkingLotImage?: File | null;
  
 }
 

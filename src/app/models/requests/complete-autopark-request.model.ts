@@ -8,4 +8,5 @@ export interface CompleteAutoParkRequest {
   pricing: Pricing[];
   workers: CreateWorkerRequest[];
   parkingSpots: ParkingSpot[];
+  parkingLotImages: File[]; 
 }

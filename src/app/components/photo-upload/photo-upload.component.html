@@ -1,0 +1,196 @@
+<!-- IMAGE MODAL - Basitleştirilmiş -->
+<div class="image-modal-overlay" *ngIf="showModal" (click)="closeModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    
+    <!-- Close Button -->
+    <button 
+      type="button" 
+      class="modal-close"
+      (click)="closeModal()">
+      ✖️
+    </button>
+    
+    <!-- Navigation Buttons -->
+    <button 
+      type="button" 
+      class="nav-prev"
+      *ngIf="modalImageIndex > 0"
+      (click)="previousImage()">
+      ⬅️
+    </button>
+    
+    <button 
+      type="button" 
+      class="nav-next"
+      *ngIf="modalImageIndex < previewUrls.length - 1"
+      (click)="nextImage()">
+      ➡️
+    </button>
+    
+    <!-- Main Image -->
+    <img 
+      [src]="modalImageSrc" 
+      [alt]="modalImageName"
+      class="modal-image">
+    
+    <!-- Image Info -->
+    <div class="modal-info">
+      <span>{{ modalImageName }} ({{ modalImageIndex + 1 }}/{{ previewUrls.length }})</span>
+    </div>
+    
+  </div>
+</div>
+<div class="photo-upload-wrapper">
+  
+  <!-- Fotoğraf Upload Area (sadece yer varsa göster) -->
+  <div 
+    class="photo-container"
+    [ngStyle]="containerStyles"
+    [class.disabled]="disabled"
+    [class.drag-over]="isDragOver"
+    [class.has-files]="hasFiles"
+    [class.upload-disabled]="!canAddMore"
+    *ngIf="canAddMore"
+    (click)="openFileInput()"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)">
+    
+    <!-- Loading durumu -->
+    <div class="loading-overlay" *ngIf="isImageLoading">
+      <div class="loading-spinner">⏳</div>
+      <span class="loading-text">Yükleniyor...</span>
+    </div>
+    
+    <!-- Upload placeholder -->
+    <div class="empty-photo" *ngIf="!isImageLoading">
+      <div class="photo-placeholder">
+        <div class="placeholder-icon">
+          <span *ngIf="!isDragOver">📷</span>
+          <span *ngIf="isDragOver">📁</span>
+        </div>
+        
+        <div class="placeholder-message">
+          <p class="main-text" *ngIf="!isDragOver">{{ placeholder }}</p>
+          <p class="main-text drag-text" *ngIf="isDragOver">Dosyaları buraya bırakın</p>
+        </div>
+        
+        <div class="placeholder-info" *ngIf="!isDragOver">
+          <small class="format-info">{{ getFormattedAcceptedTypes() }}</small>
+          <small class="size-info">En fazla {{ formatFileSize(maxSize) }} / dosya</small>
+          <small class="count-info">
+            {{ selectedFiles.length }}/{{ maxFiles }} fotoğraf
+            <span *ngIf="remainingSlots > 0">({{ remainingSlots }} slot kaldı)</span>
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Dosya Limiti Uyarısı -->
+  <div class="limit-warning" *ngIf="!canAddMore">
+    <div class="warning-content">
+      <span class="warning-icon">📸</span>
+      <span class="warning-text">En fazla {{ maxFiles }} fotoğraf yüklenebilir</span>
+      <button 
+        type="button" 
+        class="btn btn-sm btn-outline-primary"
+        (click)="clearAllFiles()"
+        *ngIf="allowClear">
+        🗑️ Tümünü Temizle
+      </button>
+    </div>
+  </div>
+  
+  <!-- Gizli file input -->
+  <input 
+    type="file"
+    id="photo-file-input"
+    [accept]="acceptAttribute"
+    [disabled]="disabled"
+    [multiple]="multiple && canAddMore"
+    (change)="onFileSelected($event)"
+    style="display: none;">
+  
+  <!-- Fotoğraf Önizlemeleri Grid -->
+  <div class="photo-previews" *ngIf="hasFiles && showPreview">
+    <div class="preview-header">
+      <h4 class="preview-title">
+        📷 Yüklenen Fotoğraflar ({{ selectedFiles.length }}/{{ maxFiles }})
+      </h4>
+      <button 
+        type="button" 
+        class="btn btn-sm btn-outline-danger"
+        *ngIf="allowClear && selectedFiles.length > 1"
+        (click)="clearAllFiles()">
+        🗑️ Tümünü Sil
+      </button>
+    </div>
+    
+    <div class="preview-grid" [style.grid-template-columns]="gridColumns">
+      <div 
+        class="preview-item" 
+        *ngFor="let previewUrl of previewUrls; let i = index"
+        [class.loading]="!previewUrl">
+        
+        <!-- Fotoğraf önizlemesi -->
+        <div class="preview-image-container" *ngIf="previewUrl">
+          <img 
+            [src]="previewUrl" 
+            [alt]="selectedFiles[i] || 'Önizleme'"
+            class="preview-image">
+          
+          <!-- Hover overlay -->
+          <div class="preview-overlay">
+            <div class="overlay-actions">
+              <button 
+                type="button" 
+                class="overlay-btn view-btn"
+                (click)="openImageModal(previewUrl, i); $event.stopPropagation()"
+                title="Büyüt"
+                aria-label="Resmi büyüt">
+                👁️
+              </button>
+              <button 
+                type="button" 
+                class="overlay-btn remove-btn"
+                (click)="removeFile(i); $event.stopPropagation()"
+                title="Sil"
+                aria-label="Resmi sil">
+                🗑️
+              </button>
+            </div>
+          </div>
+          
+          <!-- Index numarası -->
+          <div class="image-index">{{ i + 1 }}</div>
+        </div>
+        
+        <!-- Loading durumu -->
+        <div class="preview-loading" *ngIf="!previewUrl">
+          <div class="loading-spinner">⏳</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Validasyon Durumu -->
+  <div class="validation-status" *ngIf="required">
+    <div class="status-item" [class.valid]="isMinimumMet" [class.invalid]="!isMinimumMet">
+      <span class="status-icon">{{ isMinimumMet ? '✅' : '❌' }}</span>
+      <span class="status-text">
+        Minimum {{ minFiles }} fotoğraf gerekli
+        <span *ngIf="selectedFiles.length > 0">({{ selectedFiles.length }} yüklendi)</span>
+      </span>
+    </div>
+  </div>
+  
+  <!-- Drag & Drop ipucu -->
+  <div class="drag-hint" *ngIf="canAddMore">
+    <small class="hint-text">
+      💡 Çoklu seçim için Ctrl+Click kullanın veya dosyaları sürükleyip bırakın
+    </small>
+  </div>
+
+</div>
+

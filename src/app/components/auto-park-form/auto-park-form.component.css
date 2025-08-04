@@ -1869,3 +1869,202 @@ input:focus-visible {
     outline: 2px solid var(--border-focus);
     outline-offset: 2px;
 }
+/* ============================================
+   FOTOĞRAF YÜKLEME STİLLERİ - BASICINFO STEP
+   ============================================ */
+
+/* Fotoğraf Container - Sabit Boyutlu */
+.photo-container {
+    width: 100%;
+    max-width: 350px;
+    height: 220px;
+    border: 2px dashed var(--border-color);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin: 15px 0;
+    background: var(--bg-secondary);
+    overflow: hidden;
+    position: relative;
+}
+
+.photo-container:hover {
+    border-color: var(--accent-color);
+    background: var(--bg-tertiary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Boş Fotoğraf Placeholder */
+.empty-photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.photo-placeholder img {
+    width: 64px;
+    height: 64px;
+    opacity: 0.4;
+    filter: grayscale(1);
+    transition: all 0.3s ease;
+}
+
+.photo-container:hover .photo-placeholder img {
+    opacity: 0.6;
+    transform: scale(1.05);
+}
+
+/* Fotoğraf Önizleme - SABİT BOYUTLU */
+.photo-preview {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+.photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.photo-container:hover .photo-preview img {
+    transform: scale(1.02);
+}
+
+/* Tıklama Metni */
+.photo-instruction {
+    text-align: center;
+    margin: 12px 0;
+    cursor: pointer;
+    color: var(--accent-color);
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.photo-instruction:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
+.photo-instruction span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Fotoğraf Bilgisi */
+.photo-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: var(--bg-primary);
+    border-radius: 8px;
+    font-size: 13px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.file-info {
+    color: var(--text-secondary);
+    flex: 1;
+    margin-right: 12px;
+    word-break: break-all;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Buton stilleri ana component'ten geliyor, sadece küçük düzeltmeler */
+.photo-info .btn-sm {
+    padding: 6px 12px;
+    font-size: 11px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.photo-info .btn-outline-danger {
+    border-color: var(--error-color);
+    color: var(--error-color);
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.photo-info .btn-outline-danger:hover {
+    background: var(--error-color);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Responsive Fotoğraf Stilleri */
+@media (max-width: 768px) {
+    .photo-container {
+        max-width: 100%;
+        height: 180px;
+        margin: 12px 0;
+    }
+    
+    .photo-placeholder img {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .photo-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 12px;
+    }
+    
+    .photo-info .btn-sm {
+        align-self: flex-end;
+        width: auto;
+    }
+    
+    .photo-instruction {
+        font-size: 13px;
+        margin: 10px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .photo-container {
+        height: 160px;
+        margin: 10px 0;
+    }
+    
+    .photo-placeholder img {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .photo-instruction {
+        font-size: 12px;
+    }
+    
+    .photo-info {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+}
+
+/* Dark mode desteği için */
+@media (prefers-color-scheme: dark) {
+    .photo-placeholder img {
+        filter: grayscale(1) invert(0.8);
+    }
+}

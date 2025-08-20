@@ -22,7 +22,6 @@ export class PricingStepComponent implements OnInit, OnDestroy {
   @Output() addPricing = new EventEmitter<void>();
   @Output() removePricing = new EventEmitter<number>();
   @Output() suggestPricing = new EventEmitter<void>();
-
   private subscriptions: Subscription[] = [];
 
   ngOnInit(): void {
@@ -66,12 +65,7 @@ export class PricingStepComponent implements OnInit, OnDestroy {
     }
   }
 
-  onSuggestPricing(): void {
-    if (this.getAvailableSpotTypes().length > 0) {
-      this.suggestPricing.emit();
-    }
-  }
-
+ 
   calculateHourlyPrice(pricePerMinute: number): string {
     if (!pricePerMinute || pricePerMinute <= 0) {
       return '0.00';
@@ -184,33 +178,32 @@ export class PricingStepComponent implements OnInit, OnDestroy {
 
   // Otomatik fiyat önerisi - features-distribution'daki suggestSpotDistribution'dan esinlenerek
   suggestAllPricing(): void {
-    const availableTypes = this.getAvailableSpotTypes();
-    
-    if (availableTypes.length === 0) {
-      alert('Lütfen önce otopark özelliklerini seçiniz.');
-      return;
-    }
-
-    // Mevcut fiyatlandırmaları temizle
-    this.clearAllPricing();
-
-    // Her mevcut alan tipi için önerilen fiyatı ekle
-    availableTypes.forEach(() => {
-      this.onAddPricing();
-    });
-
-    // Form kontrollerini güncelle
-    setTimeout(() => {
-      availableTypes.forEach((spotType, index) => {
-        const control = this.formArray.at(index);
-        if (control) {
-          const suggestedPrice = this.getSuggestedPriceForSpotType(spotType);
-          control.patchValue({
-            spotType: spotType,
-            pricePerMinute: suggestedPrice
-          });
-        }
-      });
-    }, 100);
+  const availableTypes = this.getAvailableSpotTypes();
+  
+  if (availableTypes.length === 0) {
+    alert('Lütfen önce otopark özelliklerini seçiniz.');
+    return;
   }
+
+  // Mevcut fiyatlandırmaları temizle
+  this.clearAllPricing();
+
+  // Her mevcut alan tipi için boş fiyatlandırma ekle
+  availableTypes.forEach(() => {
+    this.onAddPricing();
+  });
+
+  // Form kontrollerini güncelle - Sadece spot türünü set et, fiyat boş kalsın
+  setTimeout(() => {
+    availableTypes.forEach((spotType, index) => {
+      const control = this.formArray.at(index);
+      if (control) {
+        control.patchValue({
+          spotType: spotType,
+          pricePerMinute: null // Fiyat boş bırakılıyor
+        });
+      }
+    });
+  }, 100);
+}
 }

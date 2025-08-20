@@ -1042,7 +1042,7 @@ app-toastr .toastr-container {
 /* 8. LOCATION SUMMARY DARK THEME DÜZELTMELERİ */
 .dark-theme .location-summary {
     background: var(--success-bg) !important;
-    border: 2px solid var(--success-color) !important;
+    border: 2px solid var(--border-color) !important;
 }
 
 .dark-theme .location-summary h4 {
@@ -1112,33 +1112,7 @@ app-toastr .toastr-container {
     color: var(--accent-color) !important;
 }
 
-/* 11. PHOTO UPLOAD DARK THEME DÜZELTMELERİ */
-.dark-theme .photo-container {
-    background: var(--bg-secondary) !important;
-    border: 2px dashed var(--border-color) !important;
-}
 
-.dark-theme .photo-container:hover {
-    border-color: var(--accent-color) !important;
-    background: var(--bg-tertiary) !important;
-}
-
-.dark-theme .photo-instruction {
-    color: var(--accent-color) !important;
-}
-
-.dark-theme .photo-instruction:hover {
-    color: var(--accent-hover) !important;
-}
-
-.dark-theme .photo-info {
-    background: var(--bg-primary) !important;
-    border: 1px solid var(--border-color) !important;
-}
-
-.dark-theme .file-info {
-    color: var(--text-secondary) !important;
-}
 
 /* 12. FINAL CHECK ALERT DARK THEME */
 .dark-theme .final-check-alert .alert-warning {
@@ -1299,10 +1273,7 @@ app-toastr .toastr-container {
     .dark-theme .location-picker-wrapper ::ng-deep .location-picker-container {
         padding: 12px !important;
     }
-    
-    .dark-theme .photo-container {
-        margin: 10px 0;
-    }
+  
     
     .dark-theme .form-container {
         padding: 1rem !important;
@@ -1370,185 +1341,1019 @@ app-toastr .toastr-container {
 .dark-theme .location-picker-wrapper ::ng-deep .element {
     property: value !important;
 }
-/* Global Modal Styles - src/styles.css dosyasına eklenecek */
 
-/* === IMAGE MODAL GLOBAL === */
-.image-modal-overlay {
-  position: fixed;
-  top: 8%;
-  left: 50;
-  right: 0;
-  width: 100%;
-  height: 80%;
-  z-index: 999999;
-  display:flex;
-  align-items: fixed;
-  justify-content: center;
 
+
+/* ============================================
+   NUMBER INPUT SPINNER KALDIRMA STİLLERİ
+   Bu bölümü styles.css dosyanızın sonuna ekleyin
+   ============================================ */
+
+/* Chrome, Safari, Edge için number input spinner kaldırma */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    margin: 0 !important;
+    display: none !important;
 }
+
+/* Firefox için number input spinner kaldırma */
+input[type='number'] {
+    -moz-appearance: textfield !important;
+    appearance: textfield !important;
+}
+
+/* Form-control class'ı ile birlikte kullanım için */
+.form-control[type='number']::-webkit-outer-spin-button,
+.form-control[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+    display: none !important;
+}
+
+.form-control[type='number'] {
+    -moz-appearance: textfield !important;
+}
+
+/* Dark theme için number input düzeltmeleri */
+.dark-theme input[type='number']::-webkit-outer-spin-button,
+.dark-theme input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+    display: none !important;
+}
+
+.dark-theme input[type='number'] {
+    -moz-appearance: textfield !important;
+}
+
+/* Angular Material veya diğer UI framework'leri için */
+mat-form-field input[type='number']::-webkit-outer-spin-button,
+mat-form-field input[type='number']::-webkit-inner-spin-button,
+.mat-form-field input[type='number']::-webkit-outer-spin-button,
+.mat-form-field input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+    display: none !important;
+}
+
+mat-form-field input[type='number'],
+.mat-form-field input[type='number'] {
+    -moz-appearance: textfield !important;
+}
+
+/* Bootstrap form-control için ek düzeltme */
+.form-group input[type='number']::-webkit-outer-spin-button,
+.form-group input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+    display: none !important;
+}
+
+.form-group input[type='number'] {
+    -moz-appearance: textfield !important;
+}
+
+/* Spesifik class ile kullanım için (opsiyonel) */
+.no-spinner[type='number']::-webkit-outer-spin-button,
+.no-spinner[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+    display: none !important;
+}
+
+.no-spinner[type='number'] {
+    -moz-appearance: textfield !important;
+}
+
+/* Angular component selector'ları için */
+app-auto-park-form input[type='number']::-webkit-outer-spin-button,
+app-auto-park-form input[type='number']::-webkit-inner-spin-button,
+app-basic-info input[type='number']::-webkit-outer-spin-button,
+app-basic-info input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+    display: none !important;
+}
+
+app-auto-park-form input[type='number'],
+app-basic-info input[type='number'] {
+    -moz-appearance: textfield !important;
+}
+
+/* Global override - tüm number input'lar için */
+*[type='number']::-webkit-outer-spin-button,
+*[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+    display: none !important;
+}
+
+*[type='number'] {
+    -moz-appearance: textfield !important;
+}
+
+/* Input focus durumunda da spinner görünmesin */
+input[type='number']:focus::-webkit-outer-spin-button,
+input[type='number']:focus::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+    display: none !important;
+}
+
+input[type='number']:focus {
+    -moz-appearance: textfield !important;
+}
+
+/* Disabled durumda da spinner görünmesin */
+input[type='number']:disabled::-webkit-outer-spin-button,
+input[type='number']:disabled::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+    display: none !important;
+}
+
+input[type='number']:disabled {
+    -moz-appearance: textfield !important;
+}
+
+/* Readonly durumda da spinner görünmesin */
+input[type='number']:read-only::-webkit-outer-spin-button,
+input[type='number']:read-only::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+    display: none !important;
+}
+
+input[type='number']:read-only {
+    -moz-appearance: textfield !important;
+}
+
+/* ============================================
+   MEVCUT FORM INPUT STİLLERİNE EK DÜZELTMe
+   ============================================ */
+
+/* Mevcut form group stillerinizle uyumlu olacak şekilde */
+.form-group input[type='number'] {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    /* Spinner kaldırma */
+    -moz-appearance: textfield !important;
+    appearance: textfield !important;
+}
+
+.form-group input[type='number']:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px var(--accent-light);
+    transform: translateY(-1px);
+}
+
+/* Dark theme için de aynı düzeltme */
+.dark-theme .form-group input[type='number'] {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    border: 2px solid var(--border-color) !important;
+    -moz-appearance: textfield !important;
+    appearance: textfield !important;
+}
+
+.dark-theme .form-group input[type='number']:focus {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-focus) !important;
+    box-shadow: 0 0 0 3px var(--accent-light) !important;
+}
+/* ============================================
+   GLOBAL MODAL STYLES - styles.css'e eklenecek
+   ============================================ */
+
+/* Body Modal Open State - Global */
+body.modal-open {
+  overflow: hidden !important;
+  position: fixed !important;
+  width: 100% !important;
+  height: 100% !important;
+  top: 0 !important;
+  left: 0 !important;
+}
+
+
 
 .modal-container {
-  position: fixed;
-  width: 100%;
-  height: 80%;
-  max-width: 1200px;
-  max-height: 800px;
-  min-width: 600px;
-  min-height: 400px;
-  background: rgba(30, 30, 30, 0.95);
-  border-radius: 15px;
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+  z-index: 1000000 !important;
 }
 
-.modal-image {
-  max-width: calc(100% - 140px);
-  max-height: calc(100% - 140px);
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 8px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+/* Toastr üzerinde modal */
+.toastr-global-wrapper {
+  z-index: 999998 !important;
 }
 
-.modal-close {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  background: rgba(255, 255, 255, 0.9);
-  border: none;
-  border-radius: 50%;
-  width: 45px;
-  height: 45px;
-  font-size: 18px;
-  cursor: pointer;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
+/* Navbar, header gibi elementlerin altında modal */
+.navbar,
+.header,
+.app-header {
+  z-index: 1000 !important;
 }
 
-.modal-close:hover {
-  background: white;
-  transform: scale(1.1);
+/* ============================================
+   MODAL BACKDROP FIX - TÜMLAYICI
+   ============================================ */
+
+/* Backdrop blur için browser compatibility */
+.modal-overlay {
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  -moz-backdrop-filter: blur(8px) !important;
+  -ms-backdrop-filter: blur(8px) !important;
 }
 
-.nav-prev,
-.nav-next {
+/* Fallback for browsers that don't support backdrop-filter */
+@supports not (backdrop-filter: blur(8px)) {
+  .modal-overlay {
+    background: rgba(0, 0, 0, 0.8) !important;
+  }
+}
+
+/* ============================================
+   GLOBAL FOCUS MANAGEMENT
+   ============================================ */
+
+/* Focus outline consistency */
+.modal-container *:focus,
+.modal-overlay *:focus {
+  outline: 2px solid var(--accent-color) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px var(--accent-light) !important;
+}
+
+/* Remove default focus outline */
+.modal-container *:focus {
+  outline-style: solid !important;
+}
+
+/* ============================================
+   SCROLL PREVENTION ENHANCEMENT
+   ============================================ */
+
+/* Prevent scroll on html element too */
+html.modal-open,
+body.modal-open {
+  overflow: hidden !important;
+  height: 100% !important;
+  position: fixed !important;
+  width: 100% !important;
+}
+
+/* Mobile scroll prevention - iOS Safari fix */
+@supports (-webkit-overflow-scrolling: touch) {
+  body.modal-open {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    overflow: hidden !important;
+    -webkit-overflow-scrolling: auto !important;
+  }
+}
+
+/* Prevent bounce scrolling on iOS */
+body.modal-open {
+  -webkit-overflow-scrolling: auto !important;
+  overscroll-behavior: none !important;
+}
+
+/* ============================================
+   MODAL PERFORMANCE OPTIMIZATIONS
+   ============================================ */
+
+/* GPU acceleration for modal elements */
+.modal-overlay,
+.modal-container {
+  will-change: transform, opacity !important;
+  transform: translateZ(0) !important;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+}
+
+/* Optimize modal animations */
+.modal-overlay * {
+  pointer-events: auto !important;
+}
+
+.modal-overlay.closing * {
+  pointer-events: none !important;
+}
+
+/* ============================================
+   MODAL DARK THEME GLOBAL FIXES
+   ============================================ */
+
+/* Dark theme modal overlay */
+.dark-theme .modal-overlay {
+  background: rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Dark theme focus styles */
+.dark-theme .modal-container *:focus {
+  outline-color: var(--accent-color) !important;
+  box-shadow: 0 0 0 4px var(--accent-light) !important;
+}
+
+/* ============================================
+   RESPONSIVE MODAL GLOBAL ADJUSTMENTS
+   ============================================ */
+
+/* Small screens modal adjustments */
+@media (max-width: 768px) {
+  .modal-overlay {
+    padding: 10px !important;
+  }
+  
+  body.modal-open {
+    /* Ensure mobile browsers don't show address bar */
+    min-height: 100vh !important;
+    min-height: -webkit-fill-available !important;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+  .modal-overlay {
+    padding: 5px !important;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY GLOBAL ENHANCEMENTS
+   ============================================ */
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .modal-overlay {
+    background: rgba(0, 0, 0, 0.95) !important;
+    backdrop-filter: none !important;
+  }
+  
+  .modal-container {
+    border: 3px solid var(--text-primary) !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay,
+  .modal-container,
+  .modal-overlay *,
+  .modal-container * {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .modal-overlay {
+    opacity: 1 !important;
+    backdrop-filter: blur(8px) !important;
+  }
+  
+  .modal-container {
+    transform: none !important;
+  }
+}
+
+/* ============================================
+   MODAL PRINT STYLES
+   ============================================ */
+
+@media print {
+  .modal-overlay,
+  .modal-container {
+    display: none !important;
+  }
+  
+  body.modal-open {
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+    width: auto !important;
+  }
+}
+
+/* ============================================
+   BROWSER SPECIFIC FIXES
+   ============================================ */
+
+/* Firefox specific fixes */
+@-moz-document url-prefix() {
+  .modal-overlay {
+    -moz-backdrop-filter: blur(8px) !important;
+  }
+}
+
+/* Edge specific fixes */
+@supports (-ms-ime-align: auto) {
+  .modal-overlay {
+    -ms-backdrop-filter: blur(8px) !important;
+  }
+}
+
+/* Safari specific fixes */
+@media not all and (min-resolution:.001dpcm) {
+  @supports (-webkit-appearance:none) {
+    .modal-overlay {
+      -webkit-backdrop-filter: blur(8px) !important;
+    }
+  }
+}
+
+/* ============================================
+   MODAL SCROLLBAR STYLING
+   ============================================ */
+
+/* Custom scrollbar for modal body (Webkit) */
+.modal-body::-webkit-scrollbar {
+  width: 8px !important;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: transparent !important;
+  border-radius: 4px !important;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: var(--border-color) !important;
+  border-radius: 4px !important;
+  border: 1px solid var(--bg-primary) !important;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover) !important;
+}
+
+/* Firefox scrollbar */
+.modal-body {
+  scrollbar-width: thin !important;
+  scrollbar-color: var(--border-color) transparent !important;
+}
+
+/* Dark theme scrollbar */
+.dark-theme .modal-body::-webkit-scrollbar-thumb {
+  background: var(--border-color) !important;
+  border: 1px solid var(--bg-primary) !important;
+}
+
+.dark-theme .modal-body::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover) !important;
+}
+
+.dark-theme .modal-body {
+  scrollbar-color: var(--border-color) transparent !important;
+}
+
+/* ============================================
+   MODAL ANIMATION PERFORMANCE
+   ============================================ */
+
+/* Optimize animation performance */
+@keyframes modalOverlayFadeIn {
+  0% {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+@keyframes modalOverlayFadeOut {
+  0% {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  100% {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+  }
+}
+
+@keyframes modalSlideIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) translateZ(0);
+  }
+}
+
+@keyframes modalSlideOut {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0) translateZ(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px) translateZ(0);
+  }
+}
+
+/* ============================================
+   MODAL COMPONENT OVERRIDE SAFETY
+   ============================================ */
+
+/* Ensure modal always appears on top of Angular Material */
+.modal-overlay {
+  z-index: 99999 !important;
+}
+
+/* Above Bootstrap modals */
+.modal-overlay {
+  z-index: 1060 !important;
+}
+
+
+/* ============================================
+   MODAL TOUCH DEVICE OPTIMIZATIONS
+   ============================================ */
+
+/* Touch device improvements */
+@media (pointer: coarse) {
+  .modal-container {
+    /* Larger touch targets on mobile */
+  }
+  
+  .modal-close-btn {
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+  
+  .modal-footer .btn {
+    min-height: 44px !important;
+    padding: 12px 20px !important;
+  }
+}
+
+/* ============================================
+   MODAL KEYBOARD NAVIGATION GLOBAL
+   ============================================ */
+
+/* Ensure tab order works correctly */
+.modal-container {
+  contain: layout style !important;
+}
+
+/* Focus trap styling */
+.modal-container [tabindex="-1"]:focus {
+  outline: none !important;
+}
+
+/* ============================================
+   MODAL ERROR HANDLING STYLES
+   ============================================ */
+
+/* Modal error state */
+.modal-container.error {
+  border-color: var(--error-color) !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2) !important;
+}
+
+/* Modal loading state */
+.modal-container.loading {
+  pointer-events: none !important;
+  opacity: 0.7 !important;
+}
+
+.modal-container.loading::after {
+  content: '';
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.9);
-  border: none;
-  border-radius: 50%;
-  width: 55px;
-  height: 55px;
-  font-size: 20px;
-  cursor: pointer;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
-}
-
-.nav-prev {
-  left: 15px;
-}
-
-.nav-next {
-  right: 15px;
-}
-
-.nav-prev:hover,
-.nav-next:hover {
-  background: white;
-  transform: translateY(-50%) scale(1.1);
-}
-
-.modal-info {
-  position: absolute;
-  bottom: 15px;
   left: 50%;
-  transform: translateX(-50%);
-  background: rgba(0, 0, 0, 0.8);
-  color: white;
-  padding: 10px 20px;
-  border-radius: 20px;
-  font-size: 14px;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border-color);
+  border-top: 4px solid var(--accent-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
   z-index: 10;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .modal-container {
-    width: 95vw;
-    height: 95vh;
-    min-width: auto;
-    min-height: auto;
-  }
-  
-  .modal-image {
-    max-width: calc(100% - 80px);
-    max-height: calc(100% - 100px);
-  }
-  
-  .modal-close {
-    width: 40px;
-    height: 40px;
-    font-size: 16px;
-  }
-  
-  .nav-prev,
-  .nav-next {
-    width: 45px;
-    height: 45px;
-    font-size: 18px;
-  }
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
-@media (max-width: 480px) {
-  .modal-container {
-    width: 98vw;
-    height: 98vh;
-    padding: 10px;
-  }
+/* ============================================
+   MODAL RTL SUPPORT (İsteğe bağlı)
+   ============================================ */
+
+[dir="rtl"] .modal-container {
+  /* RTL layout adjustments if needed */
+}
+
+/* ============================================
+   MODAL COMPONENT LIBRARY COMPATIBILITY
+   ============================================ */
+
+/* Ensure compatibility with popular UI libraries */
+.modal-overlay {
+  /* Above PrimeNG */
+  z-index: 1100 !important;
   
-  .modal-image {
-    max-width: calc(100% - 60px);
-    max-height: calc(100% - 80px);
-  }
+  /* Above Ant Design */
+  z-index: 1050 !important;
   
-  .modal-close {
-    top: 10px;
-    right: 10px;
-    width: 35px;
-    height: 35px;
-    font-size: 14px;
-  }
+  /* Above Semantic UI */
+  z-index: 1001 !important;
   
-  .nav-prev,
-  .nav-next {
-    width: 40px;
-    height: 40px;
-    font-size: 16px;
-  }
-  
-  .nav-prev {
-    left: 10px;
-  }
-  
-  .nav-next {
-    right: 10px;
-  }
-  
-  .modal-info {
-    bottom: 10px;
-    font-size: 12px;
-    padding: 8px 15px;
-  }
+  /* Final override */
+  z-index: 999999 !important;
+}
+
+/* ============================================
+   DEBUGGING STYLES (Development only)
+   ============================================ */
+
+/* Only include in development */
+/* 
+.modal-overlay[data-debug="true"] {
+  border: 2px solid red !important;
+}
+
+.modal-container[data-debug="true"] {
+  border: 2px solid blue !important;
+}
+
+.modal-body[data-debug="true"] {
+  border: 2px solid green !important;
+}
+*/
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+.dark-theme .modal-content,
+body.dark-theme .modal-content,
+html.dark-theme .modal-content {
+  background-color: #1f2937 !important;
+  border: 2px solid #4b5563 !important;
+  color: #f9fafb !important;
+}
+
+.dark-theme .modal-header,
+body.dark-theme .modal-header,
+html.dark-theme .modal-header {
+  background: linear-gradient(135deg, #111827, #1f2937) !important;
+  border-bottom: 2px solid #4b5563 !important;
+  color: #f9fafb !important;
+}
+
+.dark-theme .modal-body,
+body.dark-theme .modal-body,
+html.dark-theme .modal-body {
+  background-color: #1f2937 !important;
+  color: #f9fafb !important;
+}
+
+.dark-theme .modal-footer,
+body.dark-theme .modal-footer,
+html.dark-theme .modal-footer {
+  background: linear-gradient(135deg, #1f2937, #111827) !important;
+  border-top: 2px solid #4b5563 !important;
+  color: #f9fafb !important;
+}
+
+.dark-theme .modal-title,
+body.dark-theme .modal-title,
+html.dark-theme .modal-title {
+  color: #f9fafb !important;
+}
+
+/* Form elements in modal */
+.dark-theme .modal-body .form-control,
+.dark-theme .modal-body .form-select,
+body.dark-theme .modal-body .form-control,
+body.dark-theme .modal-body .form-select,
+html.dark-theme .modal-body .form-control,
+html.dark-theme .modal-body .form-select {
+  background-color: #111827 !important;
+  border: 2px solid #4b5563 !important;
+  color: #f9fafb !important;
+}
+
+.dark-theme .modal-body .form-control:focus,
+.dark-theme .modal-body .form-select:focus,
+body.dark-theme .modal-body .form-control:focus,
+body.dark-theme .modal-body .form-select:focus,
+html.dark-theme .modal-body .form-control:focus,
+html.dark-theme .modal-body .form-select:focus {
+  background-color: #111827 !important;
+  border-color: #3b82f6 !important;
+  color: #f9fafb !important;
+  box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25) !important;
+}
+
+.dark-theme .modal-body .form-label,
+body.dark-theme .modal-body .form-label,
+html.dark-theme .modal-body .form-label {
+  color: #f9fafb !important;
+}
+
+.dark-theme .modal-body .input-group-text,
+body.dark-theme .modal-body .input-group-text,
+html.dark-theme .modal-body .input-group-text {
+  background-color: #374151 !important;
+  border: 2px solid #4b5563 !important;
+  color: #f9fafb !important;
+}
+
+/* Buttons in modal */
+.dark-theme .modal-footer .btn-success,
+body.dark-theme .modal-footer .btn-success,
+html.dark-theme .modal-footer .btn-success {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  border: none !important;
+  color: #ffffff !important;
+}
+
+.dark-theme .modal-footer .btn-secondary,
+body.dark-theme .modal-footer .btn-secondary,
+html.dark-theme .modal-footer .btn-secondary {
+  background: linear-gradient(135deg, #6b7280, #4b5563) !important;
+  border: none !important;
+  color: #ffffff !important;
+}
+
+.dark-theme .modal-footer .btn-outline-danger,
+body.dark-theme .modal-footer .btn-outline-danger,
+html.dark-theme .modal-footer .btn-outline-danger {
+  border: 2px solid #ef4444 !important;
+  color: #ef4444 !important;
+  background: transparent !important;
+}
+
+.dark-theme .modal-footer .btn-outline-danger:hover,
+body.dark-theme .modal-footer .btn-outline-danger:hover,
+html.dark-theme .modal-footer .btn-outline-danger:hover {
+  background: #ef4444 !important;
+  color: #ffffff !important;
+}
+
+/* Close button */
+.dark-theme .btn-close,
+.dark-theme .btn-close-white,
+body.dark-theme .btn-close,
+body.dark-theme .btn-close-white,
+html.dark-theme .btn-close,
+html.dark-theme .btn-close-white {
+  filter: invert(1) grayscale(100%) brightness(200%) !important;
+}
+
+/* Cards in modal */
+.dark-theme .modal-body .card,
+body.dark-theme .modal-body .card,
+html.dark-theme .modal-body .card {
+  background-color: #111827 !important;
+  border: 2px solid #4b5563 !important;
+}
+
+.dark-theme .modal-body .card-header,
+body.dark-theme .modal-body .card-header,
+html.dark-theme .modal-body .card-header {
+  background: linear-gradient(135deg, #374151, #111827) !important;
+  border-bottom: 1px solid #4b5563 !important;
+  color: #f9fafb !important;
+}
+
+.dark-theme .modal-body .card-title,
+body.dark-theme .modal-body .card-title,
+html.dark-theme .modal-body .card-title {
+  color: #f9fafb !important;
+}
+
+/* Badges in modal */
+.dark-theme .modal-body .badge.bg-success,
+body.dark-theme .modal-body .badge.bg-success,
+html.dark-theme .modal-body .badge.bg-success {
+  background-color: #10b981 !important;
+}
+
+.dark-theme .modal-body .badge.bg-danger,
+body.dark-theme .modal-body .badge.bg-danger,
+html.dark-theme .modal-body .badge.bg-danger {
+  background-color: #ef4444 !important;
+}
+
+.dark-theme .modal-body .badge.bg-warning,
+body.dark-theme .modal-body .badge.bg-warning,
+html.dark-theme .modal-body .badge.bg-warning {
+  background-color: #f59e0b !important;
+  color: #000000 !important;
+}
+
+/* Alerts in modal */
+.dark-theme .modal-body .alert-warning,
+body.dark-theme .modal-body .alert-warning,
+html.dark-theme .modal-body .alert-warning {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+  border-color: #f59e0b !important;
+  color: #f59e0b !important;
+}
+
+.dark-theme .modal-body .alert-danger,
+body.dark-theme .modal-body .alert-danger,
+html.dark-theme .modal-body .alert-danger {
+  background-color: rgba(239, 68, 68, 0.1) !important;
+  border-color: #ef4444 !important;
+  color: #ef4444 !important;
+}
+
+.dark-theme .modal-body .alert-success,
+body.dark-theme .modal-body .alert-success,
+html.dark-theme .modal-body .alert-success {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+  border-color: #10b981 !important;
+  color: #10b981 !important;
+}
+
+/* Form validation states */
+.dark-theme .modal-body .form-control.is-invalid,
+body.dark-theme .modal-body .form-control.is-invalid,
+html.dark-theme .modal-body .form-control.is-invalid {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 0.25rem rgba(239, 68, 68, 0.25) !important;
+}
+
+.dark-theme .modal-body .invalid-feedback,
+body.dark-theme .modal-body .invalid-feedback,
+html.dark-theme .modal-body .invalid-feedback {
+  color: #ef4444 !important;
+}
+
+/* Form text and help text */
+.dark-theme .modal-body .form-text,
+.dark-theme .modal-body .text-muted,
+body.dark-theme .modal-body .form-text,
+body.dark-theme .modal-body .text-muted,
+html.dark-theme .modal-body .form-text,
+html.dark-theme .modal-body .text-muted {
+  color: #9ca3af !important;
+}
+
+.dark-theme .modal-body .form-text.text-success,
+body.dark-theme .modal-body .form-text.text-success,
+html.dark-theme .modal-body .form-text.text-success {
+  color: #10b981 !important;
+}
+
+/* Switch/checkbox styling */
+.dark-theme .modal-body .form-check-input,
+body.dark-theme .modal-body .form-check-input,
+html.dark-theme .modal-body .form-check-input {
+  background-color: #374151 !important;
+  border: 2px solid #4b5563 !important;
+}
+
+.dark-theme .modal-body .form-check-input:checked,
+body.dark-theme .modal-body .form-check-input:checked,
+html.dark-theme .modal-body .form-check-input:checked {
+  background-color: #10b981 !important;
+  border-color: #10b981 !important;
+}
+
+.dark-theme .modal-body .form-check-label,
+body.dark-theme .modal-body .form-check-label,
+html.dark-theme .modal-body .form-check-label {
+  color: #f9fafb !important;
+}
+
+/* Select dropdown styling */
+.dark-theme .modal-body .form-select option,
+body.dark-theme .modal-body .form-select option,
+html.dark-theme .modal-body .form-select option {
+  background-color: #111827 !important;
+  color: #f9fafb !important;
+}
+
+/* Scrollbar styling */
+.dark-theme .modal-body::-webkit-scrollbar-thumb,
+body.dark-theme .modal-body::-webkit-scrollbar-thumb,
+html.dark-theme .modal-body::-webkit-scrollbar-thumb {
+  background: #4b5563 !important;
+}
+
+.dark-theme .modal-body::-webkit-scrollbar-track,
+body.dark-theme .modal-body::-webkit-scrollbar-track,
+html.dark-theme .modal-body::-webkit-scrollbar-track {
+  background: #1f2937 !important;
+}
+
+/* ============================================
+   CSS VARIABLE FALLBACKS FOR DARK THEME
+   ============================================ */
+
+/* If CSS variables are not defined, use hardcoded dark colors */
+.dark-theme .modal-content:not([style*="--bg-primary"]),
+body.dark-theme .modal-content:not([style*="--bg-primary"]),
+html.dark-theme .modal-content:not([style*="--bg-primary"]) {
+  --bg-primary: #1f2937;
+  --bg-secondary: #111827;
+  --bg-tertiary: #374151;
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+  --border-color: #4b5563;
+  --border-hover: #6b7280;
+  --accent-color: #3b82f6;
+  --accent-light: rgba(59, 130, 246, 0.25);
+  --success-color: #10b981;
+  --error-color: #ef4444;
+  --warning-color: #f59e0b;
+}
+
+/* ============================================
+   FORCE DARK THEME ON MODAL SPECIFIC ELEMENTS
+   ============================================ */
+
+/* Ensure all text in dark theme modal is light colored */
+.dark-theme .modal *,
+body.dark-theme .modal *,
+html.dark-theme .modal * {
+  color: inherit;
+}
+
+.dark-theme .modal-body *:not(.btn):not(.badge):not(.alert),
+body.dark-theme .modal-body *:not(.btn):not(.badge):not(.alert),
+html.dark-theme .modal-body *:not(.btn):not(.badge):not(.alert) {
+  color: #f9fafb !important;
+}
+
+/* Override Bootstrap's default colors in dark theme */
+.dark-theme .modal .text-dark,
+body.dark-theme .modal .text-dark,
+html.dark-theme .modal .text-dark {
+  color: #f9fafb !important;
+}
+
+.dark-theme .modal .bg-white,
+body.dark-theme .modal .bg-white,
+html.dark-theme .modal .bg-white {
+  background-color: #1f2937 !important;
+}
+
+.dark-theme .modal .border,
+body.dark-theme .modal .border,
+html.dark-theme .modal .border {
+  border-color: #4b5563 !important;
+}
+
+/* ============================================
+   IMPORTANT OVERRIDES FOR STUBBORN ELEMENTS
+   ============================================ */
+
+/* Force all form elements to be dark themed */
+.dark-theme .modal input,
+.dark-theme .modal select,
+.dark-theme .modal textarea,
+body.dark-theme .modal input,
+body.dark-theme .modal select,
+body.dark-theme .modal textarea,
+html.dark-theme .modal input,
+html.dark-theme .modal select,
+html.dark-theme .modal textarea {
+  background-color: #111827 !important;
+  color: #f9fafb !important;
+  border-color: #4b5563 !important;
+}
+
+/* Force all labels to be light colored */
+.dark-theme .modal label,
+body.dark-theme .modal label,
+html.dark-theme .modal label {
+  color: #f9fafb !important;
+}
+
+/* Force all paragraphs and spans to be light colored */
+.dark-theme .modal p,
+.dark-theme .modal span:not(.badge),
+.dark-theme .modal div:not(.alert):not(.btn),
+body.dark-theme .modal p,
+body.dark-theme .modal span:not(.badge),
+body.dark-theme .modal div:not(.alert):not(.btn),
+html.dark-theme .modal p,
+html.dark-theme .modal span:not(.badge),
+html.dark-theme .modal div:not(.alert):not(.btn) {
+  color: #f9fafb !important;
 }

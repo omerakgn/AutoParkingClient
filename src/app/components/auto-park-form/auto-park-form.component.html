@@ -1,4 +1,4 @@
-<!-- auto-park-form.component.html - Worker pattern gibi basit -->
+<!-- auto-park-form.component.html - BOOTSTRAP MODAL UYUMLU VERSİYON -->
 
 <div class="form-container" [formGroup]="autoParkForm">
 
@@ -30,19 +30,24 @@
     </div>
   </div>
 
-  <!-- Step 1: Basic Info Step Component - Tüm Event Binding'ler -->
+  <!-- Step 1: Basic Info Step Component - YENİ BOOTSTRAP MODAL EVENT BİNDİNGLER -->
   <app-basic-info-step 
-    *ngIf="currentStep === 0"
-    [formGroup]="infoForm"
-    [isFieldInvalid]="isFieldInvalid.bind(this)"
-    [getFieldError]="getFieldError.bind(this)"
-    (locationSelected)="onLocationSelected($event)"
-    (locationConfirmed)="onLocationConfirmed($event)"
-    (locationError)="onLocationError($event)"
-    (parkingLotImagesSelected)="onParkingLotImagesSelected($event)"
-    (parkingLotImageCleared)="onParkingLotImageCleared($event)"
-    (allParkingLotImagesCleared)="onAllParkingLotImagesCleared()">
-  </app-basic-info-step>
+      *ngIf="currentStep === 0"
+      [formGroup]="infoForm"
+      [photos]="photos"
+      [isFieldInvalid]="isFieldInvalid.bind(this)"
+      [getFieldError]="getFieldError.bind(this)"
+      (locationSelected)="onLocationSelected($event)"
+      (locationConfirmed)="onLocationConfirmed($event)"
+      (locationError)="onLocationError($event)"
+      [currentLatitude]="getCurrentLatitude()"
+      [currentLongitude]="getCurrentLongitude()"
+      (photosChanged)="onPhotosChanged($event)"
+      (photoUploaded)="onPhotoUploaded($event)"
+      (photoRemoved)="onPhotoRemoved($event)"
+      (mainPhotoChanged)="onMainPhotoChanged($event)"
+      (photosReordered)="onPhotosReordered($event)">
+    </app-basic-info-step>
 
   <!-- Step 2: Features Distribution Step Component -->
   <app-features-distribution-step 
@@ -83,7 +88,7 @@
   </app-workers-step>
 
   <!-- Step 5: Parking Spots Step Component -->
-  <app-parking-spots-step 
+  <app-parking-spots-step
     *ngIf="currentStep === 4"
     [formArray]="parkingSpots"
     [availableSlotFeatures]="availableSlotFeatures"
@@ -94,6 +99,7 @@
     [isArrayFieldInvalid]="isArrayFieldInvalid.bind(this)"
     [getArrayFieldError]="getArrayFieldError.bind(this)"
     [ParkingSpotType]="ParkingSpotType"
+    [infoForm]="infoForm"
     (addParkingSpot)="addParkingSpot()"
     (removeParkingSpot)="removeParkingSpot($event)"
     (generateParkingSpots)="generateParkingSpots()"

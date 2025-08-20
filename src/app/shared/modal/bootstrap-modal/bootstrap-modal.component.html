@@ -1,0 +1,50 @@
+<!-- shared/bootstrap-modal/bootstrap-modal.component.html - Fixed Version -->
+<div class="modal fade" 
+     [id]="modalId"
+     tabindex="-1" 
+     [attr.aria-labelledby]="modalId + 'Label'" 
+     aria-hidden="true"
+     [ngClass]="{'show': isVisible, 'd-block': isVisible}"
+     [style.display]="isVisible ? 'block' : 'none'"
+     [attr.data-bs-backdrop]="backdropClose ? 'true' : 'static'"
+     [attr.data-bs-keyboard]="escapeClose"
+     (click)="onBackdropClick($event)">
+  
+  <div class="modal-dialog modal-dialog-centered"
+       [ngClass]="getModalSizeClass()"
+       [class.modal-dialog-scrollable]="scrollable"
+       (click)="$event.stopPropagation()">
+    
+    <div class="modal-content bg-dark border-secondary">
+      
+      <!-- Modal Header -->
+      <div class="modal-header border-secondary bg-gradient" *ngIf="showHeader">
+        <div class="d-flex align-items-center">
+          <span class="me-2 fs-5" *ngIf="headerIcon">{{ headerIcon }}</span>
+          <h5 class="modal-title text-light" [id]="modalId + 'Label'">
+            {{ title }}
+          </h5>
+        </div>
+        <button type="button" 
+                class="btn-close btn-close-white" 
+                *ngIf="showCloseButton"
+                (click)="closeModal()"
+                [attr.aria-label]="closeButtonLabel">
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body bg-dark text-light" 
+           [style.max-height]="maxBodyHeight"
+           [style.overflow-y]="scrollable ? 'auto' : 'visible'">
+        <ng-content></ng-content>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer border-secondary bg-gradient" *ngIf="showFooter">
+        <ng-content select="[slot=footer]"></ng-content>
+      </div>
+    </div>
+  </div>
+</div>
+

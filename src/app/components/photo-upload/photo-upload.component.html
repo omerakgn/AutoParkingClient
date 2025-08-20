@@ -1,196 +1,289 @@
-<!-- IMAGE MODAL - Basitleştirilmiş -->
-<div class="image-modal-overlay" *ngIf="showModal" (click)="closeModal()">
-  <div class="modal-container" (click)="$event.stopPropagation()">
-    
-    <!-- Close Button -->
-    <button 
-      type="button" 
-      class="modal-close"
-      (click)="closeModal()">
-      ✖️
-    </button>
-    
-    <!-- Navigation Buttons -->
-    <button 
-      type="button" 
-      class="nav-prev"
-      *ngIf="modalImageIndex > 0"
-      (click)="previousImage()">
-      ⬅️
-    </button>
-    
-    <button 
-      type="button" 
-      class="nav-next"
-      *ngIf="modalImageIndex < previewUrls.length - 1"
-      (click)="nextImage()">
-      ➡️
-    </button>
-    
-    <!-- Main Image -->
-    <img 
-      [src]="modalImageSrc" 
-      [alt]="modalImageName"
-      class="modal-image">
-    
-    <!-- Image Info -->
-    <div class="modal-info">
-      <span>{{ modalImageName }} ({{ modalImageIndex + 1 }}/{{ previewUrls.length }})</span>
-    </div>
-    
-  </div>
-</div>
-<div class="photo-upload-wrapper">
+<!-- photo-upload.component.html - BOOTSTRAP MODAL İLE GÜNCELLENMİŞ -->
+<app-bootstrap-modal 
+  modalId="imagePreviewModal"
+  [title]="'Fotoğraf Önizleme'"
+  [isVisible]="isImageModalOpen"
+  [size]="'xl'"
+  [scrollable]="false"
+  [showFooter]="true"
+  [headerIcon]="'🖼️'"
+  (modalClosed)="closeImageModal()"
+  (backdropClicked)="closeImageModalWithConfirmation()">
   
-  <!-- Fotoğraf Upload Area (sadece yer varsa göster) -->
-  <div 
-    class="photo-container"
-    [ngStyle]="containerStyles"
-    [class.disabled]="disabled"
-    [class.drag-over]="isDragOver"
-    [class.has-files]="hasFiles"
-    [class.upload-disabled]="!canAddMore"
-    *ngIf="canAddMore"
-    (click)="openFileInput()"
-    (dragover)="onDragOver($event)"
-    (dragleave)="onDragLeave($event)"
-    (drop)="onDrop($event)">
-    
-    <!-- Loading durumu -->
-    <div class="loading-overlay" *ngIf="isImageLoading">
-      <div class="loading-spinner">⏳</div>
-      <span class="loading-text">Yükleniyor...</span>
-    </div>
-    
-    <!-- Upload placeholder -->
-    <div class="empty-photo" *ngIf="!isImageLoading">
-      <div class="photo-placeholder">
-        <div class="placeholder-icon">
-          <span *ngIf="!isDragOver">📷</span>
-          <span *ngIf="isDragOver">📁</span>
-        </div>
-        
-        <div class="placeholder-message">
-          <p class="main-text" *ngIf="!isDragOver">{{ placeholder }}</p>
-          <p class="main-text drag-text" *ngIf="isDragOver">Dosyaları buraya bırakın</p>
-        </div>
-        
-        <div class="placeholder-info" *ngIf="!isDragOver">
-          <small class="format-info">{{ getFormattedAcceptedTypes() }}</small>
-          <small class="size-info">En fazla {{ formatFileSize(maxSize) }} / dosya</small>
-          <small class="count-info">
-            {{ selectedFiles.length }}/{{ maxFiles }} fotoğraf
-            <span *ngIf="remainingSlots > 0">({{ remainingSlots }} slot kaldı)</span>
-          </small>
+  <!-- Modal Content -->
+  <div *ngIf="selectedImage && selectedImageIndex !== null">
+    <div class="modal-image-container text-center">
+      <img [src]="selectedImage.url" 
+           [alt]="selectedImage.name"
+           class="img-fluid rounded shadow"
+           style="max-height: 70vh; width: auto;">
+      
+      <!-- Image Info -->
+      <div class="image-info mt-3">
+        <div class="row text-start">
+          <div class="col-md-6">
+            <div class="info-item">
+              <strong>Dosya Adı:</strong>
+              <span class="ms-2">{{ selectedImage.name }}</span>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="info-item">
+              <strong>Boyut:</strong>
+              <span class="ms-2">{{ getPhotoSizeFormatted(selectedImage.size) }}</span>
+            </div>
+          </div>
+          <div class="col-md-6 mt-2">
+            <div class="info-item">
+              <strong>Format:</strong>
+              <span class="ms-2">{{ selectedImage.type }}</span>
+            </div>
+          </div>
+          <div class="col-md-6 mt-2">
+            <div class="info-item">
+              <strong>Durum:</strong>
+              <span class="ms-2">
+                <span class="badge" 
+                      [ngClass]="selectedImage.isMain ? 'bg-warning' : 'bg-secondary'">
+                  {{ selectedImage.isMain ? '👑 Vitrin Fotoğrafı' : 'Normal Fotoğraf' }}
+                </span>
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
-  
-  <!-- Dosya Limiti Uyarısı -->
-  <div class="limit-warning" *ngIf="!canAddMore">
-    <div class="warning-content">
-      <span class="warning-icon">📸</span>
-      <span class="warning-text">En fazla {{ maxFiles }} fotoğraf yüklenebilir</span>
-      <button 
-        type="button" 
-        class="btn btn-sm btn-outline-primary"
-        (click)="clearAllFiles()"
-        *ngIf="allowClear">
-        🗑️ Tümünü Temizle
-      </button>
-    </div>
-  </div>
-  
-  <!-- Gizli file input -->
-  <input 
-    type="file"
-    id="photo-file-input"
-    [accept]="acceptAttribute"
-    [disabled]="disabled"
-    [multiple]="multiple && canAddMore"
-    (change)="onFileSelected($event)"
-    style="display: none;">
-  
-  <!-- Fotoğraf Önizlemeleri Grid -->
-  <div class="photo-previews" *ngIf="hasFiles && showPreview">
-    <div class="preview-header">
-      <h4 class="preview-title">
-        📷 Yüklenen Fotoğraflar ({{ selectedFiles.length }}/{{ maxFiles }})
-      </h4>
-      <button 
-        type="button" 
-        class="btn btn-sm btn-outline-danger"
-        *ngIf="allowClear && selectedFiles.length > 1"
-        (click)="clearAllFiles()">
-        🗑️ Tümünü Sil
+
+  <!-- Modal Footer Content -->
+  <div slot="footer" class="d-flex justify-content-between w-100 flex-wrap gap-2">
+    <!-- Sol taraf - Sil butonu -->
+    <div class="flex-shrink-0">
+      <button type="button" 
+              class="btn btn-outline-danger"
+              *ngIf="selectedImageIndex !== null"
+              (click)="confirmRemoveImage(selectedImageIndex!)">
+        <i class="fas fa-trash-alt me-1"></i>
+        Sil
       </button>
     </div>
     
-    <div class="preview-grid" [style.grid-template-columns]="gridColumns">
-      <div 
-        class="preview-item" 
-        *ngFor="let previewUrl of previewUrls; let i = index"
-        [class.loading]="!previewUrl">
+    <!-- Sağ taraf - Action butonları -->
+    <div class="d-flex gap-2 flex-shrink-0">
+      <button type="button" 
+              class="btn btn-outline-light"
+              (click)="closeImageModal()">
+        <i class="fas fa-times me-1"></i>
+        Kapat
+      </button>
+      
+      <button type="button" 
+              class="btn btn-outline-success"
+              *ngIf="selectedImage && !selectedImage.isMain"
+              (click)="setAsMainPhoto(selectedImageIndex!); closeImageModal()">
+        <i class="fas fa-crown me-1"></i>
+        Vitrin Yap
+      </button>
+      
+      <button type="button" 
+              class="btn btn-outline-info"
+              (click)="downloadImage(selectedImage)">
+        <i class="fas fa-download me-1"></i>
+        İndir
+      </button>
+    </div>
+  </div>
+</app-bootstrap-modal>
+
+<div class="photo-upload-wrapper">
+  <!-- Photo Upload Container -->
+  <div class="photo-container" 
+       [class.disabled]="!canAddMorePhotos()"
+       [class.upload-disabled]="isUploading"
+       [class.drag-over]="false"
+       (dragover)="onDragOver($event)"
+       (dragleave)="onDragLeave($event)"
+       (drop)="onFileDrop($event)"
+       (click)="fileInput.click()">
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" *ngIf="isUploading">
+      <div class="loading-spinner">⚡</div>
+      <div class="loading-text">Yükleniyor... {{ uploadProgress }}%</div>
+    </div>
+
+    <!-- Limit Warning -->
+    <div class="limit-warning" *ngIf="!canAddMorePhotos()">
+      <div class="warning-content">
+        <div class="warning-icon">⚠️</div>
+        <div class="warning-text">
+          Maksimum {{ maxPhotos }} fotoğraf yükleyebilirsiniz
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty Photo Placeholder -->
+    <div class="empty-photo">
+      <div class="photo-placeholder">
+        <div class="placeholder-icon">📷</div>
+        <div class="placeholder-message">
+          <p class="main-text">Fotoğraf yüklemek için tıklayın</p>
+          <p class="main-text drag-text">veya sürükleyip bırakın</p>
+        </div>
+        <div class="placeholder-info">
+          <small class="format-info">{{ getAcceptedFormatsString() }}</small>
+          <small class="size-info">Maksimum {{ maxFileSize / 1024 / 1024 }}MB</small>
+          <small class="count-info">{{ maxPhotos }} adede kadar</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- File Input -->
+    <input #fileInput
+           type="file"
+           multiple
+           [accept]="acceptedFormats.join(',')"
+           (change)="onFileSelected($event)"
+           style="display: none;">
+  </div>
+
+  <!-- Photo Previews -->
+  <div class="photo-previews" *ngIf="photos.length > 0">
+    <div class="preview-header">
+      <h5 class="preview-title">
+        📋 Fotoğraflar ({{ getPhotoCount() }}/{{ maxPhotos }})
+      </h5>
+      <div class="header-actions">
+        <small class="reorder-hint">
+          <i class="fas fa-arrows-alt me-1"></i>
+          Sıraya almak için sürükleyin
+        </small>
+      </div>
+    </div>
+
+    <!-- CDK Drop List -->
+    <div class="preview-grid" 
+         cdkDropList 
+         (cdkDropListDropped)="onDrop($event)"
+         [cdkDropListData]="photos">
+      
+      <div *ngFor="let photo of photos; let i = index" 
+           class="preview-item"
+           [class.main-photo]="photo.isMain"
+           cdkDrag
+           [cdkDragData]="photo">
         
-        <!-- Fotoğraf önizlemesi -->
-        <div class="preview-image-container" *ngIf="previewUrl">
-          <img 
-            [src]="previewUrl" 
-            [alt]="selectedFiles[i] || 'Önizleme'"
-            class="preview-image">
+        <!-- Drag handle -->
+        <div class="drag-handle" cdkDragHandle>
+          <span class="drag-dots">⋮⋮</span>
+        </div>
+        
+        <!-- Main photo badge -->
+        <div *ngIf="photo.isMain" class="main-photo-badge">👑</div>
+        
+        <!-- Image container -->
+        <div class="preview-image-container">
+          <img [src]="photo.url" 
+               [alt]="'Fotoğraf ' + (i + 1)" 
+               class="preview-image">
           
-          <!-- Hover overlay -->
+          <!-- Overlay actions -->
           <div class="preview-overlay">
             <div class="overlay-actions">
-              <button 
-                type="button" 
-                class="overlay-btn view-btn"
-                (click)="openImageModal(previewUrl, i); $event.stopPropagation()"
-                title="Büyüt"
-                aria-label="Resmi büyüt">
-                👁️
+              <!-- View button - Bootstrap Modal açma -->
+              <button type="button" 
+                      class="overlay-btn view-btn"
+                      (click)="openImageModal(photo, i)"
+                      aria-label="Fotoğrafı görüntüle">
+                <i class="fas fa-eye"></i>
               </button>
-              <button 
-                type="button" 
-                class="overlay-btn remove-btn"
-                (click)="removeFile(i); $event.stopPropagation()"
-                title="Sil"
-                aria-label="Resmi sil">
-                🗑️
+              
+              <!-- Set as main button -->
+              <button *ngIf="!photo.isMain" 
+                      type="button" 
+                      class="overlay-btn main-btn"
+                      (click)="setAsMainPhoto(i)"
+                      aria-label="Vitrin fotoğrafı yap">
+                <i class="fas fa-crown"></i>
+              </button>
+              
+              <!-- Remove button -->
+              <button type="button" 
+                      class="overlay-btn remove-btn"
+                      (click)="removePhoto(i)"
+                      aria-label="Fotoğrafı sil">
+                <i class="fas fa-trash"></i>
               </button>
             </div>
           </div>
-          
-          <!-- Index numarası -->
-          <div class="image-index">{{ i + 1 }}</div>
         </div>
         
-        <!-- Loading durumu -->
-        <div class="preview-loading" *ngIf="!previewUrl">
-          <div class="loading-spinner">⏳</div>
+        <!-- Image index -->
+        <div class="image-index">{{ i + 1 }}</div>
+      </div>
+    </div>
+
+    <!-- Add More Photos Button -->
+    <div class="add-more-photos" *ngIf="canAddMorePhotos()">
+      <button type="button" 
+              class="btn btn-outline-primary"
+              (click)="fileInput.click()"
+              [disabled]="isUploading">
+        <i class="fas fa-plus me-1"></i>
+        Daha Fazla Fotoğraf Ekle
+      </button>
+    </div>
+
+    <!-- Main Photo Info -->
+    <div class="main-photo-info" *ngIf="hasMainPhoto()">
+      <div class="info-content">
+        <span class="info-icon">👑</span>
+        <div class="info-text">
+          <strong>Vitrin Fotoğrafı:</strong> {{ getMainPhoto()?.name }}
+        </div>
+        <small class="info-hint">
+          Bu fotoğraf otopark kartında görünecek
+        </small>
+      </div>
+    </div>
+  </div>
+
+  <!-- File Info List -->
+  <div class="file-info-list" *ngIf="photos.length > 0">
+    <div class="file-info-header">
+      <h5>📄 Dosya Bilgileri</h5>
+    </div>
+    <div class="file-info-items">
+      <div *ngFor="let photo of photos; let i = index" 
+           class="file-info-item">
+        <div class="file-details">
+          <div class="file-name">
+            <span class="name-index">{{ i + 1 }}.</span>
+            <span class="name-text">{{ photo.name }}</span>
+            <span *ngIf="photo.isMain" class="badge bg-warning ms-2">👑</span>
+          </div>
+          <div class="file-meta">
+            <span class="file-size">{{ getPhotoSizeFormatted(photo.size) }}</span>
+            <span class="file-type">{{ photo.type }}</span>
+          </div>
         </div>
       </div>
     </div>
   </div>
-  
-  <!-- Validasyon Durumu -->
-  <div class="validation-status" *ngIf="required">
-    <div class="status-item" [class.valid]="isMinimumMet" [class.invalid]="!isMinimumMet">
-      <span class="status-icon">{{ isMinimumMet ? '✅' : '❌' }}</span>
+
+  <!-- Validation Status -->
+  <div class="validation-status" *ngIf="photos.length > 0">
+    <div class="status-item" 
+         [class.valid]="isPhotoListValid()"
+         [class.invalid]="!isPhotoListValid()">
+      <span class="status-icon">
+        {{ isPhotoListValid() ? '✅' : '⚠️' }}
+      </span>
       <span class="status-text">
-        Minimum {{ minFiles }} fotoğraf gerekli
-        <span *ngIf="selectedFiles.length > 0">({{ selectedFiles.length }} yüklendi)</span>
+        {{ isPhotoListValid() ? 'Fotoğraf listesi geçerli' : 'Fotoğraf limiti aşıldı' }}
       </span>
     </div>
   </div>
-  
-  <!-- Drag & Drop ipucu -->
-  <div class="drag-hint" *ngIf="canAddMore">
-    <small class="hint-text">
-      💡 Çoklu seçim için Ctrl+Click kullanın veya dosyaları sürükleyip bırakın
-    </small>
-  </div>
-
 </div>
 
+<!-- BOOTSTRAP MODAL COMPONENT KULLANIMI -->

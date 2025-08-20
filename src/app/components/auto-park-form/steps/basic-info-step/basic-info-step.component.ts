@@ -1,6 +1,6 @@
-// steps/basic-info-step/basic-info-step.component.ts - Worker pattern gibi basit
+// basic-info-step.component.ts - LocationPicker'a direkt veri gönderen KESIN çözüm
 
-import { Component, Input, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ViewChild, OnInit, SimpleChanges, OnChanges, ChangeDetectorRef, AfterViewInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { LocationPickerComponent } from '../../../location-picker/location-picker.component';
 
@@ -10,68 +10,320 @@ import { LocationPickerComponent } from '../../../location-picker/location-picke
   styleUrls: ['./basic-info-step.component.css'],
   standalone: false
 })
-export class BasicInfoStepComponent {
+export class BasicInfoStepComponent implements OnInit, OnChanges, AfterViewInit {
   @Input() formGroup!: FormGroup;
-  
+  @Input() photos: any[] = [];
+  @Input() currentLatitude: number | null = null;  
+  @Input() currentLongitude: number | null = null; 
   @Output() locationSelected = new EventEmitter<any>();
   @Output() locationConfirmed = new EventEmitter<any>();
   @Output() locationError = new EventEmitter<any>();
+  @Output() parkingLotImagesReordered = new EventEmitter<File[]>();
   
-  // Worker pattern gibi basit - sadece dosyalar
-  @Output() parkingLotImagesSelected = new EventEmitter<File[]>();
-  @Output() parkingLotImageCleared = new EventEmitter<number>(); // ✅ YENİ EKLEME
-  @Output() allParkingLotImagesCleared = new EventEmitter<void>(); // ✅ YENİ EKLEME // ✅ Çoğul form
+  @Output() photosChanged = new EventEmitter<any[]>();
+  @Output() photoUploaded = new EventEmitter<any>();
+  @Output() photoRemoved = new EventEmitter<number>();
+  @Output() mainPhotoChanged = new EventEmitter<number>();
+  @Output() photosReordered = new EventEmitter<any[]>();
 
-  @ViewChild('locationPicker') locationPickerComponent!: LocationPickerComponent;
+ @ViewChild('locationPicker') locationPickerComponent!: LocationPickerComponent;
+
   
   parseFloat = parseFloat;
   
-  // Basit değişken
+  // Photo upload için state - DÜZELTME: Ana component'ten veri alacağız
   selectedImageFiles: File[] = [];
+ 
 
-  // Konum metodları - aynı
+  constructor(private cdr: ChangeDetectorRef){
+    
+  }
+
+  ngAfterViewInit(): void {
+  console.log('🔄 BASICINFO: ngAfterViewInit başladı');
+  
+  // Her 500ms'de bir dene, toplamda 20 saniye
+  for (let i = 0; i < 40; i++) {
+    setTimeout(() => {
+      console.log(`🔄 BASICINFO: Deneme ${i + 1}/40`);
+      this.sendLocationDataToLocationPicker();
+    }, i * 500);
+  }
+}
+
+  // ✅ KESIN ÇÖZÜM: LocationPicker'a direkt veri gönderme metodu
+  private sendLocationDataToLocationPicker(): void {
+  const lat = this.formGroup.get('latitude')?.value;
+  const lng = this.formGroup.get('longitude')?.value;
+  
+  if (lat && lng) {   
+    if (this.locationPickerComponent) {      
+      if (typeof google === 'undefined') {  
+        return;
+      }
+      try {
+
+        this.locationPickerComponent.selectedLocation = {
+          latitude: parseFloat(lat),
+          longitude: parseFloat(lng)
+        };
+        
+        
+        this.locationPickerComponent.updateSelectedLocationInfo(
+          parseFloat(lat), 
+          parseFloat(lng)
+        );
+     
+      } catch (error) {
+     
+      }
+    } else {
+
+    }
+  } else {
+   
+  }
+}
+
+  public checkAndRestoreLocationMarker(): void {
+    console.log('📍 BasicInfoStep: checkAndRestoreLocationMarker çağrıldı');
+    
+    // ✅ KESIN ÇÖZÜM: Direkt veri gönder
+    this.sendLocationDataToLocationPicker();
+  }
+
+  ngOnInit(): void {
+    console.log('🔄 BasicInfoStep ngOnInit - photos:', this.photos.length);
+    console.log('🔄 BasicInfoStep ngOnInit - form lat:', this.formGroup.get('latitude')?.value);
+    console.log('🔄 BasicInfoStep ngOnInit - form lng:', this.formGroup.get('longitude')?.value);
+  
+    this.loadExistingPhotos();
+    this.loadExistingLocation();
+  }
+  
+  ngOnChanges(changes: SimpleChanges): void {
+    console.log('🔄 BasicInfoStep: ngOnChanges çağrıldı:', changes);
+    
+    if (changes['photos'] && changes['photos'].currentValue) {
+      console.log('📸 BasicInfoStep: Photos değişti:', changes['photos'].currentValue.length);
+      this.photos = [...changes['photos'].currentValue];
+      this.selectedImageFiles = this.photos.map(photo => photo.file).filter(file => file);
+    }
+    
+    if ((changes['currentLatitude'] || changes['currentLongitude']) && 
+        this.currentLatitude && this.currentLongitude) {
+      console.log('📍 BasicInfoStep: Konum değişti:', { 
+        lat: this.currentLatitude, 
+        lng: this.currentLongitude 
+      });
+      
+      // Change detection'ı zorla
+      this.cdr.detectChanges();
+      
+      // ✅ KESIN ÇÖZÜM: LocationPicker'a direkt veri gönder
+      setTimeout(() => {
+        if (this.locationPickerComponent) {
+          console.log('📍 BasicInfoStep: ngOnChanges\'tan LocationPicker güncelleniyor...');
+          
+          this.locationPickerComponent.selectedLocation = {
+            latitude: this.currentLatitude!,
+            longitude: this.currentLongitude!
+          };
+          
+          this.locationPickerComponent.updateSelectedLocationInfo(
+            this.currentLatitude!, 
+            this.currentLongitude!
+          );
+          
+          // Location picker'da da change detection zorla
+          this.cdr.detectChanges();
+          
+          console.log('📍 BasicInfoStep: Konum ve marker set edildi');
+        }
+      }, 100);
+    }
+  }
+
+  private updateLocationInfo(): void {
+    if (this.locationPickerComponent && this.currentLatitude && this.currentLongitude) {
+      // Location picker'ın kendi metodunu çağır
+      this.locationPickerComponent.updateSelectedLocationInfo(
+        this.currentLatitude, 
+        this.currentLongitude
+      );
+    }
+  }
+
+  // ============================================
+  // YENİ METODLAR - MEVCUT VERİLERİ YÜKLEME
+  // ============================================
+
+  private loadExistingPhotos(): void {
+    // Ana component'teki fotoğraf verilerini kontrol et
+    // Eğer ana component'te photos var ise buraya yükle
+    console.log('📸 BasicInfoStep: Mevcut fotoğraflar yükleniyor...');
+    
+    // Bu method parent component'ten çağrılacak şekilde ayarlanmalı
+    // Şimdilik boş array ile başlayalım
+    if (!this.photos || this.photos.length === 0) {
+      this.photos = [];
+      console.log('📸 BasicInfoStep: Boş fotoğraf listesi başlatıldı');
+    }
+  }
+
+  private loadExistingLocation(): void {
+    // Form'dan mevcut konum verilerini al
+    const currentLat = this.formGroup.get('latitude')?.value;
+    const currentLng = this.formGroup.get('longitude')?.value;
+    
+    if (currentLat && currentLng) {
+      console.log('📍 BasicInfoStep: Mevcut konum verileri:', { currentLat, currentLng });
+      
+      // ✅ KESIN ÇÖZÜM: LocationPicker'a mevcut konumu bildir
+      setTimeout(() => {
+        if (this.locationPickerComponent) {
+          // Mevcut konumu location picker'a set et
+          this.locationPickerComponent.selectedLocation = {
+            latitude: parseFloat(currentLat),
+            longitude: parseFloat(currentLng)
+          };
+          
+          // updateSelectedLocationInfo'yu çağır
+          this.locationPickerComponent.updateSelectedLocationInfo(
+            parseFloat(currentLat),
+            parseFloat(currentLng)
+          );
+        }
+      }, 500);
+    }
+  }
+
+  // ============================================
+  // KONUM METODLARI - FORM SYNC İLE GÜNCELLENDİ
+  // ============================================
+
   onLocationSelected(event: any): void {
+    console.log('📍 BasicInfoStep: Yeni konum seçildi:', event);
+    
+    // Form'u güncelle
+    this.updateLocationInForm(event);
+    
+    // Parent component'e bildir
     this.locationSelected.emit(event);
   }
 
   onLocationConfirmed(event: any): void {
+    console.log('📍 BasicInfoStep: Konum onaylandı:', event);
+    
+    // Form'u güncelle
+    this.updateLocationInForm(event);
+    
+    // Parent component'e bildir
     this.locationConfirmed.emit(event);
   }
 
   onLocationError(event: any): void {
+    console.error('📍 BasicInfoStep: Konum hatası:', event);
     this.locationError.emit(event);
   }
 
-  // Worker pattern gibi basit fotoğraf metodları
-  onImagesSelected(files: File[]): void {
-    console.log('📸 BasicInfoStep: Fotoğraflar seçildi:', files.length, 'dosya');
-    
-    this.selectedImageFiles = files; // Local state'i güncelle
-    this.parkingLotImagesSelected.emit(files); // Parent'a bildir
-    
-    files.forEach((file, index) => {
-      console.log(`📸 BasicInfoStep: Dosya ${index + 1}:`, file.name);
-    });
+  private updateLocationInForm(coordinates: any): void {
+    if (coordinates && coordinates.latitude && coordinates.longitude) {
+      // Form kontrollerini güncelle
+      this.formGroup.patchValue({
+        latitude: coordinates.latitude.toString(),
+        longitude: coordinates.longitude.toString()
+      }, { emitEvent: false }); // Sonsuz loop'u önlemek için
+
+      // Form kontrollerini touched olarak işaretle
+      this.formGroup.get('latitude')?.markAsTouched();
+      this.formGroup.get('longitude')?.markAsTouched();
+      
+      console.log('📍 BasicInfoStep: Form güncellendi:', {
+        lat: this.formGroup.get('latitude')?.value,
+        lng: this.formGroup.get('longitude')?.value
+      });
+    }
   }
 
-  // ✅ YENİ EKLEME: Dosya silme event handler'ı
-  onImageCleared(index: number): void {
+  // ============================================
+  // PHOTO UPLOAD METODLARI - FORM SYNC İLE GÜNCELLENDİ
+  // ============================================
+
+  onPhotosChanged(photos: any[]): void {
+    console.log('📸 BasicInfoStep: Fotoğraflar değişti:', photos.length, 'fotoğraf');
+    
+    // Local state'i güncelle
+    this.photos = [...photos];
+    this.selectedImageFiles = photos.map(photo => photo.file).filter(file => file);
+    
+    // Ana component'e bildir
+    this.photosChanged.emit(photos);
+    
+    console.log('📸 BasicInfoStep: Güncellenen fotoğraf sayısı:', this.photos.length);
+  }
+
+  onPhotoUploaded(photo: any): void {
+    console.log('📸 BasicInfoStep: Yeni fotoğraf yüklendi:', photo.name);
+    this.photoUploaded.emit(photo);
+  }
+
+  onPhotoRemoved(index: number): void {
     console.log('📸 BasicInfoStep: Fotoğraf silindi, index:', index);
-    this.parkingLotImageCleared.emit(index); // Parent'a bildir
+    this.photoRemoved.emit(index);
   }
 
-  // ✅ YENİ EKLEME: Tüm dosyaları temizleme event handler'ı
-  onAllImagesCleared(): void {
-    console.log('📸 BasicInfoStep: Tüm fotoğraflar temizlendi');
-    this.selectedImageFiles = []; // Local state'i temizle
-    this.allParkingLotImagesCleared.emit(); // Parent'a bildir
+  onMainPhotoChanged(index: number): void {
+    console.log('📸 BasicInfoStep: Vitrin fotoğrafı değişti, index:', index);
+    this.mainPhotoChanged.emit(index);
   }
 
-  onImageValidationError(errorMessage: string): void {
-    console.error('Validation hatası:', errorMessage);
+  onPhotosReordered(photos: any[]): void {
+    console.log('📸 BasicInfoStep: Fotoğraf sıralaması değişti');
+    
+    // Local state'i güncelle
+    this.photos = [...photos];
+    this.selectedImageFiles = photos.map(photo => photo.file).filter(file => file);
+    
+    // Ana component'e bildir
+    this.photosReordered.emit(photos);
+    this.parkingLotImagesReordered.emit(this.selectedImageFiles);
   }
 
-  // Harita metodları - aynı
+  // ============================================
+  // DATA PERSISTENCE METODLARI - YENİ EKLENEN
+  // ============================================
+
+  // Ana component'ten fotoğrafları set etmek için
+  setPhotos(photos: any[]): void {
+    console.log('📸 BasicInfoStep: Dışarıdan fotoğraflar set ediliyor:', photos.length);
+    this.photos = [...photos];
+    this.selectedImageFiles = photos.map(photo => photo.file).filter(file => file);
+  }
+
+  // Ana component'ten konum set etmek için
+  setLocation(latitude: number, longitude: number): void {
+    console.log('📍 BasicInfoStep: Dışarıdan konum set ediliyor:', { latitude, longitude });
+    
+    // Form'u güncelle
+    this.formGroup.patchValue({
+      latitude: latitude.toString(),
+      longitude: longitude.toString()
+    }, { emitEvent: false });
+
+    // ✅ KESIN ÇÖZÜM: LocationPicker'ı güncelle
+    setTimeout(() => {
+      if (this.locationPickerComponent) {
+        this.locationPickerComponent.selectedLocation = { latitude, longitude };
+        this.locationPickerComponent.updateSelectedLocationInfo(latitude, longitude);
+      }
+    }, 100);
+  }
+
+  // ============================================
+  // HARİTA METODLARI - AYNI KALDI
+  // ============================================
+
   openInGoogleMaps(): void {
     const latitude = this.formGroup.get('latitude')?.value;
     const longitude = this.formGroup.get('longitude')?.value;
@@ -99,7 +351,7 @@ export class BasicInfoStepComponent {
     }
   }
 
-  // Validasyon metodları - aynı
+
   isFieldInvalid(fieldName: string): boolean {
     const control = this.formGroup.get(fieldName);
     return !!(control && control.invalid && (control.dirty || control.touched));

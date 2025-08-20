@@ -13,7 +13,7 @@ import { NgxSpinnerModule } from 'ngx-spinner';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { HomeComponent } from './components/home/home.component';
 import { AppRoutingModule } from './app-routing.module';
-
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { LoginComponent } from './components/login/login.component';
 import { JwtModule } from '@auth0/angular-jwt';
 import { environment } from './environments/environment';
@@ -30,6 +30,11 @@ import { PricingStepComponent } from './components/auto-park-form/steps/pricing-
 import { WorkersStepComponent } from './components/auto-park-form/steps/workers-step/workers-step.component';
 import { ParkingSpotsStepComponent } from './components/auto-park-form/steps/parking-spots-step/parking-spots-step.component';
 import { PhotoUploadComponent } from './components/photo-upload/photo-upload.component';
+import { ConfirmDialogComponent } from './shared/dialogs/confirm-dialog/confirm-dialog.component';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
+import { BootstrapModalComponent } from './shared/modal/bootstrap-modal/bootstrap-modal.component';
+import { GoogleMapsModule } from '@angular/google-maps';
 
 const firebaseConfig = {
   apiKey: "AIzaSyBZl_5cLtvID8EXH34W8pOG-B4uMPM6ppo",
@@ -60,6 +65,8 @@ const firebaseConfig = {
     WorkersStepComponent,
     ParkingSpotsStepComponent,
     PhotoUploadComponent,
+    ConfirmDialogComponent,
+    BootstrapModalComponent,
     
   ],
   imports: [
@@ -86,7 +93,11 @@ const firebaseConfig = {
     }),
     AngularFireModule.initializeApp(firebaseConfig),
     AngularFireAuthModule,
-    FormsModule 
+    FormsModule,
+    DragDropModule,
+    MatDialogModule,
+    MatButtonModule,
+    GoogleMapsModule
 
     
    

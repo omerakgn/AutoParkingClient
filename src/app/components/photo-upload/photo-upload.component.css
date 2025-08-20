@@ -1,4 +1,9 @@
-/* shared/components/photo-upload/photo-upload.component.css - Tema uyumlu ve responsive */
+/* photo-upload.component.css - BOOTSTRAP MODAL UYUMLU, TEMİZ STİLLER */
+
+/* ============================================
+   TEMİZ VE KAPSAMLI PHOTO UPLOAD STİLLERİ
+   Bootstrap Modal ile uyumlu çalışacak şekilde
+   ============================================ */
 
 .photo-upload-wrapper {
   width: 100%;
@@ -195,12 +200,41 @@
   color: var(--text-primary);
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.reorder-hint {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* PREVIEW GRID */
 .preview-grid {
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  transition: background-color 0.3s ease;
 }
 
+.preview-grid.cdk-drop-list-dragging {
+  background-color: rgba(var(--accent-rgb, 0, 123, 255), 0.1) !important;
+  border: 2px dashed var(--accent-color, #007bff) !important;
+  border-radius: var(--radius-sm);
+  padding: 10px;
+}
+
+.preview-grid.cdk-drop-list-receiving {
+  background-color: rgba(var(--accent-rgb, 0, 123, 255), 0.05) !important;
+}
+
+/* PREVIEW ITEM */
 .preview-item {
   position: relative;
   aspect-ratio: 1;
@@ -209,12 +243,99 @@
   background: var(--bg-tertiary);
   border: 2px solid var(--border-color);
   transition: all 0.3s ease;
+  cursor: grab !important;
 }
 
 .preview-item:hover {
   border-color: var(--accent-color);
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
+}
+
+.preview-item.cdk-drag-dragging {
+  cursor: grabbing !important;
+  transform: rotate(3deg) translateY(-5px) scale(1.05) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4) !important;
+  z-index: 1000 !important;
+  opacity: 0.9 !important;
+  border-color: var(--accent-color, #007bff) !important;
+  position: fixed !important;
+  pointer-events: none !important;
+}
+
+.preview-item.cdk-drag-animating {
+  transition: transform 300ms cubic-bezier(0, 0, 0.2, 1) !important;
+}
+
+.cdk-drop-list-dragging .preview-item:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* DRAG HANDLE */
+.drag-handle {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  background: rgba(0,0,0,0.8);
+  color: white;
+  border-radius: 3px;
+  padding: 3px 5px;
+  cursor: grab;
+  z-index: 15;
+  opacity: 0;
+  transition: all 0.3s ease;
+  font-size: 0.6rem;
+  font-weight: bold;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.preview-item:hover .drag-handle {
+  opacity: 1;
+}
+
+.drag-handle:hover {
+  background: rgba(0,0,0,0.95);
+  transform: scale(1.05);
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.drag-dots {
+  font-weight: bold;
+  letter-spacing: -1px;
+}
+
+/* MAIN PHOTO BADGE */
+.main-photo-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  color: #b8860b;
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.3rem;
+  z-index: 15;
+  box-shadow: 0 1px 4px rgba(255, 215, 0, 0.4);
+  border: 1px solid white;
+  animation: pulse 2s infinite;
+  margin-left: 3px;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.preview-item.main-photo {
+  border: 3px solid #ffd700 !important;
+  box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3) !important;
 }
 
 .preview-image-container {
@@ -286,6 +407,29 @@
   color: var(--accent-color);
 }
 
+.main-btn {
+  background: var(--bg-primary-alpha);
+  border: 2px solid #ffd700;
+  border-radius: var(--radius-sm);
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+  min-width: 36px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffd700;
+  backdrop-filter: blur(4px);
+}
+
+.main-btn:hover {
+  background: rgba(255, 215, 0, 0.2);
+  transform: scale(1.1);
+  box-shadow: var(--shadow-sm);
+}
+
 .remove-btn:hover {
   border-color: var(--error-color);
   color: var(--error-color);
@@ -310,19 +454,69 @@
   backdrop-filter: blur(4px);
 }
 
-/* === PREVIEW LOADING === */
-.preview-loading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  background: var(--bg-secondary);
+/* CDK DRAG PLACEHOLDER */
+.cdk-drag-placeholder {
+  background: rgba(var(--accent-rgb, 0, 123, 255), 0.1) !important;
+  border: 2px dashed var(--accent-color, #007bff) !important;
+  border-radius: var(--radius-sm);
+  opacity: 0.6;
+  transition: transform 300ms cubic-bezier(0, 0, 0.2, 1);
+  aspect-ratio: 1;
+  width: 100% !important;
+  height: auto !important;
 }
 
-.preview-loading .loading-spinner {
-  font-size: 1.5rem;
-  color: var(--accent-color);
+/* === ADD MORE PHOTOS BUTTON === */
+.add-more-photos {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.add-more-photos .btn {
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.add-more-photos .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* === MAIN PHOTO INFO === */
+.main-photo-info {
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  margin-top: 1rem;
+}
+
+.info-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.info-icon {
+  font-size: 1.2rem;
+}
+
+.info-text {
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  flex: 1;
+  min-width: 200px;
+}
+
+.info-hint {
+  color: var(--text-secondary);
+  font-style: italic;
+  opacity: 0.8;
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
 }
 
 /* === FILE INFO LIST === */
@@ -441,16 +635,42 @@
   font-weight: 500;
 }
 
-/* === DRAG HINT === */
-.drag-hint {
-  margin-top: 1rem;
-  text-align: center;
+/* === MODAL IMAGE CONTAINER === */
+.modal-image-container {
+  padding: 1rem 0;
 }
 
-.hint-text {
-  color: var(--text-muted);
-  font-style: italic;
-  font-size: 0.75rem;
+.modal-image-container img {
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.modal-image-container img:hover {
+  transform: scale(1.02);
+}
+
+.image-info {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+.info-item strong {
+  min-width: 80px;
+  color: var(--text-primary);
 }
 
 /* === DARK THEME SPECIFIC OVERRIDES === */
@@ -485,6 +705,26 @@
   color: var(--text-primary);
 }
 
+.dark-theme .preview-grid.cdk-drop-list-dragging {
+  background-color: rgba(var(--accent-rgb, 0, 123, 255), 0.2) !important;
+  border-color: var(--accent-color) !important;
+}
+
+.dark-theme .cdk-drag-placeholder {
+  background: rgba(var(--accent-rgb, 0, 123, 255), 0.2) !important;
+  border-color: var(--accent-color) !important;
+}
+
+.dark-theme .drag-handle {
+  background: rgba(255,255,255,0.9);
+  color: var(--text-primary);
+}
+
+.dark-theme .main-photo-info {
+  background: rgba(255, 215, 0, 0.1);
+  border-color: rgba(255, 215, 0, 0.3);
+}
+
 /* === RESPONSIVE DESIGN === */
 @media (max-width: 768px) {
   .preview-grid {
@@ -496,6 +736,11 @@
     flex-direction: column;
     gap: 0.75rem;
     align-items: flex-start;
+  }
+  
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
   }
   
   .warning-content {
@@ -567,6 +812,10 @@
   .count-info {
     font-size: 0.7rem;
   }
+  
+  .drag-handle {
+    opacity: 1 !important;
+  }
 }
 
 @media (max-width: 480px) {
@@ -599,7 +848,7 @@
   }
 }
 
-/* === CUSTOM SCROLLBAR - TEMA UYUMLU === */
+/* === CUSTOM SCROLLBAR === */
 .file-info-items::-webkit-scrollbar {
   width: 6px;
 }
@@ -615,6 +864,11 @@
 
 .file-info-items::-webkit-scrollbar-thumb:hover {
   background: var(--border-hover);
+}
+
+.file-info-items {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) var(--bg-tertiary);
 }
 
 /* === ENHANCED FOCUS STATES === */
@@ -644,28 +898,6 @@
   }
 }
 
-/* === ACCESSIBILITY IMPROVEMENTS === */
-.overlay-btn[aria-label] {
-  position: relative;
-}
-
-.overlay-btn[aria-label]:hover::after {
-  content: attr(aria-label);
-  position: absolute;
-  bottom: -35px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  padding: 4px 8px;
-  font-size: 0.75rem;
-  white-space: nowrap;
-  z-index: 100;
-  box-shadow: var(--shadow-sm);
-}
-
 /* === PRINT STYLES === */
 @media print {
   .photo-upload-wrapper {
@@ -673,7 +905,8 @@
   }
   
   .overlay-actions,
-  .drag-hint {
+  .drag-handle,
+  .add-more-photos {
     display: none;
   }
   
@@ -686,6 +919,4 @@
     gap: 0.5rem;
   }
 }
-/* Modal stilleri - photo-upload.component.css dosyasına eklenecek */
-
 

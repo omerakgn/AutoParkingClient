@@ -1,0 +1,846 @@
+/* steps/parking-spots-step/parking-spots-step.component.css - GÜNCELLENMIŞ KÜÇÜK KARTLAR */
+
+/* ============================================
+   GENEL STİLLER - MEVCUT YAPIYI KORUR
+   ============================================ */
+.form-step {
+  width: 100%;
+  max-width: none;
+}
+
+.info-panel,
+.stats-panel,
+.compatibility-check {
+  margin-bottom: 2rem;
+}
+
+/* ============================================
+   İSTATİSTİK VE DAĞILIM PANELİ
+   ============================================ */
+.stats-panel {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.stats-panel h4 {
+  margin: 0 0 1rem 0;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-primary);
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-label {
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.stat-value {
+  font-weight: bold;
+  color: var(--accent-color);
+  font-size: 1rem;
+  font-family: 'Courier New', monospace;
+}
+
+/* Dağılım Durumu */
+.distribution-status {
+  margin-top: 1rem;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.status-valid {
+  background: var(--success-bg);
+  color: var(--success-color);
+  border: 1px solid var(--success-color);
+}
+
+.status-invalid {
+  background: var(--warning-bg);
+  color: var(--warning-color);
+  border: 1px solid var(--warning-color);
+}
+
+.status-icon {
+  font-size: 1.1rem;
+}
+
+.status-text {
+  flex: 1;
+}
+
+/* ============================================
+   KOMPAKT SPOT KARTI GRİDİ - GÜNCELLENMIŞ KÜÇÜK KARTLAR
+   ============================================ */
+.parking-spots-section {
+  margin: 2rem 0;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.section-header h4 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.2rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.completion-badge {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-success {
+  background: var(--success-bg);
+  color: var(--success-color);
+  border: 1px solid var(--success-color);
+}
+
+.badge-warning {
+  background: var(--warning-bg);
+  color: var(--warning-color);
+  border: 1px solid var(--warning-color);
+}
+
+.badge-error {
+  background: var(--error-bg);
+  color: var(--error-color);
+  border: 1px solid var(--error-color);
+}
+
+/* Spots Grid - KÜÇÜLTÜLMÜŞ KARTLAR */
+.spots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); /* 200px'den 160px'e küçültüldü */
+  gap: 0.75rem; /* 1rem'den 0.75rem'e küçültüldü */
+  margin-top: 1rem;
+}
+
+/* ============================================
+   SPOT KARTI - KÜÇÜLTÜLMÜŞ KOMPAKT TASARIM
+   ============================================ */
+.spot-card {
+  background: var(--bg-primary);
+  border: 2px solid var(--border-color);
+  border-radius: 10px; /* 12px'den 10px'e düşürüldü */
+  padding: 0.6rem; /* 0.875rem'den 0.6rem'e düşürüldü */
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  min-height: 100px; /* 120px'den 100px'e düşürüldü */
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transform: translateZ(0); /* GPU acceleration */
+  will-change: transform; /* Optimize for animations */
+}
+
+.spot-card:hover {
+  transform: translateY(-3px); /* -4px'den -3px'e düşürüldü */
+  box-shadow: var(--shadow-md); /* shadow-lg'den shadow-md'ye düşürüldü */
+  border-color: var(--accent-color);
+}
+
+.spot-card.invalid {
+  border-color: var(--warning-color);
+  background: var(--warning-bg);
+}
+
+.spot-card.warning {
+  border-left: 4px solid var(--error-color);
+}
+
+.spot-card.inactive {
+  opacity: 0.7;
+  background: var(--bg-secondary);
+}
+
+/* Spot Card Header - Küçültülmüş */
+.spot-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem; /* 0.75rem'den 0.5rem'e düşürüldü */
+}
+
+.spot-number {
+  font-size: 0.95rem; /* 1.1rem'den 0.95rem'e düşürüldü */
+  font-weight: bold;
+  color: var(--accent-color);
+  font-family: 'Courier New', monospace;
+  background: var(--accent-light);
+  padding: 0.2rem 0.4rem; /* 0.3rem 0.5rem'den düşürüldü */
+  border-radius: 5px; /* 6px'den 5px'e düşürüldü */
+  min-width: 38px; /* 45px'den 38px'e düşürüldü */
+  text-align: center;
+}
+
+.spot-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  padding: 0.15rem; /* 0.2rem'den 0.15rem'e düşürüldü */
+  border-radius: 3px; /* 4px'den 3px'e düşürüldü */
+  cursor: pointer;
+  font-size: 0.75rem; /* 0.8rem'den 0.75rem'e düşürüldü */
+  transition: all 0.2s ease;
+  width: 20px; /* 24px'den 20px'e düşürüldü */
+  height: 20px; /* 24px'den 20px'e düşürüldü */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-danger-icon {
+  color: var(--error-color);
+  background: var(--error-bg);
+}
+
+.btn-danger-icon:hover {
+  background: var(--error-color);
+  color: white;
+  transform: scale(1.1);
+}
+
+/* Spot Info - Küçültülmüş */
+.spot-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem; /* 0.5rem'den 0.4rem'e düşürüldü */
+}
+
+.spot-type {
+  margin-bottom: 0.25rem; /* 0.3rem'den 0.25rem'e düşürüldü */
+}
+
+.type-badge {
+  padding: 0.2rem 0.4rem; /* 0.25rem 0.5rem'den düşürüldü */
+  border-radius: 10px; /* 12px'den 10px'e düşürüldü */
+  font-size: 0.7rem; /* 0.75rem'den 0.7rem'e düşürüldü */
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2px; /* 0.3px'den 0.2px'e düşürüldü */
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge-standard {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: white;
+}
+
+.badge-electric {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+}
+
+.badge-disabled {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  color: white;
+}
+
+.badge-motorcycle {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+}
+
+.badge-bicycle {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+}
+
+.badge-truck {
+  background: linear-gradient(135deg, #6b7280, #4b5563);
+  color: white;
+}
+
+/* Spot Details - Küçültülmüş */
+.spot-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem; /* 0.3rem'den 0.25rem'e düşürüldü */
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.1rem 0; /* 0.15rem'den 0.1rem'e düşürüldü */
+}
+
+.detail-label {
+  font-size: 0.75rem; /* 0.8rem'den 0.75rem'e düşürüldü */
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.detail-value {
+  font-size: 0.75rem; /* 0.8rem'den 0.75rem'e düşürüldü */
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.status-badge {
+  padding: 0.1rem 0.3rem; /* 0.15rem 0.4rem'den düşürüldü */
+  border-radius: 6px; /* 8px'den 6px'e düşürüldü */
+  font-size: 0.65rem; /* 0.7rem'den 0.65rem'e düşürüldü */
+  font-weight: 600;
+}
+
+.status-active {
+  background: var(--success-bg);
+  color: var(--success-color);
+}
+
+.status-inactive {
+  background: var(--error-bg);
+  color: var(--error-color);
+}
+
+/* Spot Validation - Küçültülmüş */
+.spot-validation {
+  margin-top: auto;
+  padding-top: 0.4rem; /* 0.5rem'den 0.4rem'e düşürüldü */
+}
+
+.validation-status {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem; /* 0.3rem'den 0.25rem'e düşürüldü */
+  padding: 0.25rem; /* 0.3rem'den 0.25rem'e düşürüldü */
+  border-radius: 5px; /* 6px'den 5px'e düşürüldü */
+  font-size: 0.7rem; /* 0.75rem'den 0.7rem'e düşürüldü */
+  font-weight: 500;
+}
+
+.validation-status.valid {
+  background: var(--success-bg);
+  color: var(--success-color);
+}
+
+.validation-status.invalid {
+  background: var(--warning-bg);
+  color: var(--warning-color);
+}
+
+.validation-icon {
+  font-size: 0.8rem; /* 0.85rem'den 0.8rem'e düşürüldü */
+}
+
+.validation-text {
+  flex: 1;
+}
+
+/* Spot Warning - Küçültülmüş */
+.spot-warning {
+  position: absolute;
+  top: 0.25rem; /* 0.3rem'den 0.25rem'e düşürüldü */
+  right: 0.25rem; /* 0.3rem'den 0.25rem'e düşürüldü */
+  background: var(--error-color);
+  color: white;
+  padding: 0.1rem 0.25rem; /* 0.15rem 0.3rem'den düşürüldü */
+  border-radius: 3px; /* 4px'den 3px'e düşürüldü */
+  font-size: 0.6rem; /* 0.65rem'den 0.6rem'e düşürüldü */
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.1rem; /* 0.15rem'den 0.1rem'e düşürüldü */
+  box-shadow: var(--shadow-sm);
+}
+
+.warning-icon {
+  font-size: 0.6rem;
+}
+
+.warning-text {
+  font-size: 0.55rem;
+}
+
+/* ============================================
+   ADD SPOT CARD - Küçültülmüş
+   ============================================ */
+.add-spot-card {
+  border: 2px dashed var(--border-color);
+  background: var(--bg-secondary);
+  justify-content: center;
+  align-items: center;
+  min-height: 100px; /* 120px'den 100px'e düşürüldü */
+}
+
+.add-spot-card:hover {
+  border-color: var(--accent-color);
+  background: var(--accent-light);
+}
+
+.add-spot-content {
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.add-icon {
+  font-size: 1.75rem; /* 2rem'den 1.75rem'e düşürüldü */
+  color: var(--accent-color);
+  margin-bottom: 0.25rem; /* 0.3rem'den 0.25rem'e düşürüldü */
+  font-weight: bold;
+}
+
+.add-text {
+  font-size: 0.8rem; /* 0.85rem'den 0.8rem'e düşürüldü */
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+
+/* ============================================
+   RESPONSİVE TASARIM - KÜÇÜK KARTLAR İÇİN GÜNCELLENMIŞ
+   ============================================ */
+@media (max-width: 1400px) {
+  .spots-grid {
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 0.65rem;
+  }
+}
+
+@media (max-width: 1200px) {
+  .spots-grid {
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 0.6rem;
+  }
+  
+  .spot-card {
+    min-height: 95px;
+    padding: 0.55rem;
+  }
+  
+  .spot-number {
+    font-size: 0.9rem;
+    min-width: 35px;
+    padding: 0.15rem 0.35rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .spots-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 0.5rem;
+  }
+  
+  .spot-card {
+    padding: 0.5rem;
+    min-height: 90px;
+  }
+  
+  .spot-number {
+    font-size: 0.85rem;
+    padding: 0.15rem 0.3rem;
+    min-width: 32px;
+  }
+  
+  .type-badge {
+    font-size: 0.65rem;
+    padding: 0.15rem 0.35rem;
+  }
+  
+  .detail-label,
+  .detail-value {
+    font-size: 0.7rem;
+  }
+  
+  .validation-status {
+    font-size: 0.65rem;
+    padding: 0.2rem;
+    gap: 0.2rem;
+  }
+  
+  .btn-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.75rem;
+  }
+  
+  .modal-container {
+    max-width: 95%;
+    margin: 0.5rem;
+    max-height: 90vh;
+  }
+  
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 1rem 1.25rem;
+  }
+  
+  .modal-body {
+    max-height: calc(90vh - 120px);
+  }
+  
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .spots-grid {
+    grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+    gap: 0.4rem;
+  }
+  
+  .spot-card {
+    padding: 0.4rem;
+    min-height: 85px;
+  }
+  
+  .spot-number {
+    font-size: 0.8rem;
+    padding: 0.1rem 0.25rem;
+    min-width: 28px;
+  }
+  
+  .type-badge {
+    padding: 0.1rem 0.3rem;
+    font-size: 0.6rem;
+  }
+  
+  .detail-label,
+  .detail-value {
+    font-size: 0.65rem;
+  }
+  
+  .validation-status {
+    font-size: 0.6rem;
+    padding: 0.15rem;
+  }
+  
+  .add-icon {
+    font-size: 1.5rem;
+  }
+  
+  .add-text {
+    font-size: 0.75rem;
+  }
+  
+  .spot-warning {
+    top: 0.2rem;
+    right: 0.2rem;
+    padding: 0.05rem 0.2rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  
+  .modal-overlay {
+    padding: 0.25rem;
+  }
+  
+  .modal-container {
+    max-width: 98%;
+    max-height: 95vh;
+  }
+  
+  .modal-header h3 {
+    font-size: 1.1rem;
+  }
+  
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 0.875rem 1rem;
+  }
+  
+  .modal-body {
+    max-height: calc(95vh - 110px);
+  }
+  
+  .modal-footer {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .modal-footer .btn {
+    width: 100%;
+    min-width: auto;
+  }
+}
+
+/* ============================================
+   ULTRA KOMPAKT MOD - ÇOK KÜÇÜK EKRANLAR İÇİN
+   ============================================ */
+@media (max-width: 360px) {
+  .spots-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 0.3rem;
+  }
+  
+  .spot-card {
+    padding: 0.35rem;
+    min-height: 75px;
+    border-radius: 8px;
+  }
+  
+  .spot-number {
+    font-size: 0.75rem;
+    padding: 0.05rem 0.2rem;
+    min-width: 24px;
+  }
+  
+  .type-badge {
+    padding: 0.05rem 0.25rem;
+    font-size: 0.55rem;
+    border-radius: 6px;
+  }
+  
+  .spot-header {
+    margin-bottom: 0.3rem;
+  }
+  
+  .spot-info {
+    gap: 0.3rem;
+  }
+  
+  .spot-details {
+    gap: 0.2rem;
+  }
+  
+  .detail-item {
+    padding: 0.05rem 0;
+  }
+  
+  .detail-label,
+  .detail-value {
+    font-size: 0.6rem;
+  }
+  
+  .validation-status {
+    font-size: 0.55rem;
+    padding: 0.1rem;
+    gap: 0.15rem;
+  }
+  
+  .validation-icon {
+    font-size: 0.7rem;
+  }
+  
+  .btn-icon {
+    width: 16px;
+    height: 16px;
+    font-size: 0.65rem;
+  }
+  
+  .add-icon {
+    font-size: 1.3rem;
+    margin-bottom: 0.15rem;
+  }
+  
+  .add-text {
+    font-size: 0.7rem;
+    line-height: 1.1;
+  }
+}
+
+/* ============================================
+   PERFORMANS OPTİMİZASYONU - KÜÇÜK KARTLAR İÇİN
+   ============================================ */
+
+/* Hover animasyonlarını mobile'da devre dışı bırak */
+@media (hover: none) {
+  .spot-card:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+/* Reduced motion desteği */
+@media (prefers-reduced-motion: reduce) {
+  .spot-card {
+    transition: none;
+  }
+  
+  .spot-card:hover {
+    transform: none;
+  }
+}
+
+/* ============================================
+   DENSİTE KONTROLÜ - KARTLAR ARASI MESAFE (OPSIYONEL)
+   ============================================ */
+
+/* Çok yoğun görünüm (daha çok kart göstermek için) */
+.spots-grid.dense {
+  gap: 0.4rem;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+
+.spots-grid.dense .spot-card {
+  min-height: 90px;
+  padding: 0.5rem;
+}
+
+/* Normal yoğunluk (varsayılan) */
+.spots-grid.normal {
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+
+/* Gevşek yoğunluk (daha az kart, daha büyük) */
+.spots-grid.loose {
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.spots-grid.loose .spot-card {
+  min-height: 110px;
+  padding: 0.75rem;
+}
+
+/* ============================================
+   UYUMLULUK KONTROLÜ
+   ============================================ */
+.compatibility-check {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.compatibility-check h4 {
+  margin: 0 0 1rem 0;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+.compatibility-status {
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid;
+}
+
+.compatibility-status.compatible {
+  background: var(--success-bg);
+  border-color: var(--success-color);
+}
+
+.compatibility-status.incompatible {
+  background: var(--error-bg);
+  border-color: var(--error-color);
+}
+
+.compatibility-summary {
+  margin-bottom: 1rem;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+.summary-label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.summary-value {
+  font-weight: 500;
+}
+
+.compatibility-errors {
+  margin-top: 1rem;
+}
+
+.error-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.error-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: var(--bg-primary);
+  border-radius: 8px;
+  border: 1px solid var(--error-color);
+}
+
+.error-icon {
+  font-size: 1rem;
+  color: var(--error-color);
+}
+
+.error-text {
+  flex: 1;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}

@@ -1,0 +1,657 @@
+/* ============================================
+   ANGULAR MATERIAL DIALOG - MEVCUT TEMA UYUMLU
+   styles.css dosyanızın sonuna ekleyin
+   ============================================ */
+
+/* === DIALOG CONTAINER BASE === */
+.mat-dialog-container,
+.mat-mdc-dialog-container {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border: 2px solid var(--border-color) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-lg) !important;
+  padding: 0 !important;
+  max-width: 520px !important;
+  min-width: 420px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+}
+
+/* Dialog backdrop styling */
+.cdk-overlay-backdrop.mat-dialog-backdrop,
+.cdk-overlay-backdrop.mat-mdc-dialog-backdrop {
+  background: rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* === DIALOG TITLE SECTION === */
+.mat-dialog-title,
+.mat-mdc-dialog-title,
+h2[mat-dialog-title] {
+  background: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  margin: 0 !important;
+  padding: 28px 32px 24px 32px !important;
+  font-size: 1.375rem !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  border-bottom: 2px solid var(--border-color) !important;
+  position: relative !important;
+}
+
+/* Accent line under title */
+.mat-dialog-title::after,
+.mat-mdc-dialog-title::after,
+h2[mat-dialog-title]::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-hover));
+  border-radius: 2px;
+}
+
+/* === DIALOG CONTENT SECTION === */
+.mat-dialog-content,
+.mat-mdc-dialog-content,
+mat-dialog-content {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  padding: 32px !important;
+  margin: 0 !important;
+  max-height: 450px !important;
+  min-height: auto !important;
+  font-size: 1rem !important;
+  line-height: 1.65 !important;
+  overflow-y: auto !important;
+}
+
+/* Content paragraph styling */
+.mat-dialog-content p,
+.mat-mdc-dialog-content p,
+mat-dialog-content p {
+  color: var(--text-secondary) !important;
+  margin: 0 0 16px 0 !important;
+  font-size: 1rem !important;
+  line-height: 1.65 !important;
+  font-weight: 400 !important;
+}
+
+.mat-dialog-content p:last-child,
+.mat-mdc-dialog-content p:last-child,
+mat-dialog-content p:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* === DIALOG ACTIONS SECTION === */
+.mat-dialog-actions,
+.mat-mdc-dialog-actions,
+mat-dialog-actions {
+  background: var(--bg-secondary) !important;
+  border-top: 2px solid var(--border-color) !important;
+  padding: 24px 32px !important;
+  margin: 0 !important;
+  min-height: auto !important;
+  display: flex !important;
+  gap: 16px !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+}
+
+/* === DIALOG BUTTON BASE STYLES === */
+.mat-dialog-actions .mat-button,
+.mat-dialog-actions .mat-mdc-button,
+.mat-mdc-dialog-actions .mat-button,
+.mat-mdc-dialog-actions .mat-mdc-button,
+mat-dialog-actions button[mat-button] {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  background: var(--bg-primary) !important;
+  color: var(--text-secondary) !important;
+  border: 2px solid var(--border-color) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 14px 28px !important;
+  font-size: 0.925rem !important;
+  font-weight: 500 !important;
+  min-width: 100px !important;
+  height: auto !important;
+  line-height: 1.4 !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  text-transform: none !important;
+  letter-spacing: 0.025em !important;
+  margin: 0 !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* === CANCEL BUTTON (İPTAL) STYLES === */
+.mat-dialog-actions .mat-button:first-child,
+.mat-dialog-actions .mat-mdc-button:first-child,
+.mat-mdc-dialog-actions .mat-button:first-child,
+.mat-mdc-dialog-actions .mat-mdc-button:first-child,
+mat-dialog-actions button[mat-button]:first-child {
+  color: var(--text-muted) !important;
+  border-color: var(--border-color) !important;
+  background: var(--bg-primary) !important;
+}
+
+.mat-dialog-actions .mat-button:first-child:hover,
+.mat-dialog-actions .mat-mdc-button:first-child:hover,
+.mat-mdc-dialog-actions .mat-button:first-child:hover,
+.mat-mdc-dialog-actions .mat-mdc-button:first-child:hover,
+mat-dialog-actions button[mat-button]:first-child:hover {
+  background: var(--bg-tertiary) !important;
+  border-color: var(--border-hover) !important;
+  color: var(--text-secondary) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+/* === CONFIRM BUTTON (EVET) STYLES === */
+.mat-dialog-actions .mat-button:last-child,
+.mat-dialog-actions .mat-mdc-button:last-child,
+.mat-mdc-dialog-actions .mat-button:last-child,
+.mat-mdc-dialog-actions .mat-mdc-button:last-child,
+mat-dialog-actions button[mat-button]:last-child {
+  background: var(--accent-color) !important;
+  color: white !important;
+  border-color: var(--accent-color) !important;
+  font-weight: 600 !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.mat-dialog-actions .mat-button:last-child:hover,
+.mat-dialog-actions .mat-mdc-button:last-child:hover,
+.mat-mdc-dialog-actions .mat-button:last-child:hover,
+.mat-mdc-dialog-actions .mat-mdc-button:last-child:hover,
+mat-dialog-actions button[mat-button]:last-child:hover {
+  background: var(--accent-hover) !important;
+  border-color: var(--accent-hover) !important;
+  transform: translateY(-3px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* === BUTTON FOCUS STATES === */
+.mat-dialog-actions .mat-button:focus,
+.mat-dialog-actions .mat-mdc-button:focus,
+.mat-mdc-dialog-actions .mat-button:focus,
+.mat-mdc-dialog-actions .mat-mdc-button:focus,
+mat-dialog-actions button[mat-button]:focus {
+  outline: 3px solid var(--accent-light) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 4px var(--accent-light), var(--shadow-md) !important;
+}
+
+/* === BUTTON ACTIVE STATES === */
+.mat-dialog-actions .mat-button:active,
+.mat-dialog-actions .mat-mdc-button:active,
+.mat-mdc-dialog-actions .mat-button:active,
+.mat-mdc-dialog-actions .mat-mdc-button:active,
+mat-dialog-actions button[mat-button]:active {
+  transform: translateY(0px) scale(0.96) !important;
+  transition: transform 0.1s ease !important;
+}
+
+/* ============================================
+   DARK THEME DIALOG STYLES
+   ============================================ */
+
+/* Dark theme container */
+.dark-theme .mat-dialog-container,
+.dark-theme .mat-mdc-dialog-container {
+  background: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8) !important;
+}
+
+.dark-theme .cdk-overlay-backdrop.mat-dialog-backdrop,
+.dark-theme .cdk-overlay-backdrop.mat-mdc-dialog-backdrop {
+  background: rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Dark theme title */
+.dark-theme .mat-dialog-title,
+.dark-theme .mat-mdc-dialog-title,
+.dark-theme h2[mat-dialog-title] {
+  background: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border-bottom-color: var(--border-color) !important;
+}
+
+.dark-theme .mat-dialog-title::after,
+.dark-theme .mat-mdc-dialog-title::after,
+.dark-theme h2[mat-dialog-title]::after {
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-hover)) !important;
+}
+
+/* Dark theme content */
+.dark-theme .mat-dialog-content,
+.dark-theme .mat-mdc-dialog-content,
+.dark-theme mat-dialog-content {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark-theme .mat-dialog-content p,
+.dark-theme .mat-mdc-dialog-content p,
+.dark-theme mat-dialog-content p {
+  color: var(--text-secondary) !important;
+}
+
+/* Dark theme actions */
+.dark-theme .mat-dialog-actions,
+.dark-theme .mat-mdc-dialog-actions,
+.dark-theme mat-dialog-actions {
+  background: var(--bg-secondary) !important;
+  border-top-color: var(--border-color) !important;
+}
+
+/* Dark theme buttons */
+.dark-theme .mat-dialog-actions .mat-button,
+.dark-theme .mat-dialog-actions .mat-mdc-button,
+.dark-theme .mat-mdc-dialog-actions .mat-button,
+.dark-theme .mat-mdc-dialog-actions .mat-mdc-button,
+.dark-theme mat-dialog-actions button[mat-button] {
+  background: var(--bg-primary) !important;
+  color: var(--text-secondary) !important;
+  border-color: var(--border-color) !important;
+}
+
+.dark-theme .mat-dialog-actions .mat-button:first-child:hover,
+.dark-theme .mat-dialog-actions .mat-mdc-button:first-child:hover,
+.dark-theme .mat-mdc-dialog-actions .mat-button:first-child:hover,
+.dark-theme .mat-mdc-dialog-actions .mat-mdc-button:first-child:hover,
+.dark-theme mat-dialog-actions button[mat-button]:first-child:hover {
+  background: var(--bg-tertiary) !important;
+  border-color: var(--border-hover) !important;
+  color: var(--text-secondary) !important;
+}
+
+.dark-theme .mat-dialog-actions .mat-button:last-child,
+.dark-theme .mat-dialog-actions .mat-mdc-button:last-child,
+.dark-theme .mat-mdc-dialog-actions .mat-button:last-child,
+.dark-theme .mat-mdc-dialog-actions .mat-mdc-button:last-child,
+.dark-theme mat-dialog-actions button[mat-button]:last-child {
+  background: var(--accent-color) !important;
+  border-color: var(--accent-color) !important;
+  color: white !important;
+}
+
+.dark-theme .mat-dialog-actions .mat-button:last-child:hover,
+.dark-theme .mat-dialog-actions .mat-mdc-button:last-child:hover,
+.dark-theme .mat-mdc-dialog-actions .mat-button:last-child:hover,
+.dark-theme .mat-mdc-dialog-actions .mat-mdc-button:last-child:hover,
+.dark-theme mat-dialog-actions button[mat-button]:last-child:hover {
+  background: var(--accent-hover) !important;
+  border-color: var(--accent-hover) !important;
+}
+
+/* ============================================
+   RESPONSIVE DIALOG STYLES
+   ============================================ */
+
+/* Tablet ve küçük ekranlar */
+@media (max-width: 768px) {
+  .mat-dialog-container,
+  .mat-mdc-dialog-container {
+    min-width: 320px !important;
+    max-width: 95vw !important;
+    margin: 16px !important;
+  }
+
+  .mat-dialog-title,
+  .mat-mdc-dialog-title,
+  h2[mat-dialog-title] {
+    padding: 24px 24px 20px 24px !important;
+    font-size: 1.25rem !important;
+  }
+
+  .mat-dialog-content,
+  .mat-mdc-dialog-content,
+  mat-dialog-content {
+    padding: 24px !important;
+    font-size: 0.95rem !important;
+  }
+
+  .mat-dialog-actions,
+  .mat-mdc-dialog-actions,
+  mat-dialog-actions {
+    padding: 20px 24px !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  .mat-dialog-actions .mat-button,
+  .mat-dialog-actions .mat-mdc-button,
+  .mat-mdc-dialog-actions .mat-button,
+  .mat-mdc-dialog-actions .mat-mdc-button,
+  mat-dialog-actions button[mat-button] {
+    width: 100% !important;
+    padding: 16px 24px !important;
+    font-size: 1rem !important;
+    min-width: auto !important;
+  }
+
+  /* Mobile'da buton sırasını değiştir - confirm button üstte */
+  .mat-dialog-actions,
+  .mat-mdc-dialog-actions,
+  mat-dialog-actions {
+    flex-direction: column-reverse !important;
+  }
+}
+
+/* Çok küçük ekranlar */
+@media (max-width: 480px) {
+  .mat-dialog-container,
+  .mat-mdc-dialog-container {
+    min-width: 280px !important;
+    max-width: 98vw !important;
+    margin: 8px !important;
+  }
+
+  .mat-dialog-title,
+  .mat-mdc-dialog-title,
+  h2[mat-dialog-title] {
+    padding: 20px 20px 16px 20px !important;
+    font-size: 1.125rem !important;
+  }
+
+  .mat-dialog-content,
+  .mat-mdc-dialog-content,
+  mat-dialog-content {
+    padding: 20px !important;
+    font-size: 0.9rem !important;
+  }
+
+  .mat-dialog-actions,
+  .mat-mdc-dialog-actions,
+  mat-dialog-actions {
+    padding: 16px 20px !important;
+    gap: 10px !important;
+  }
+}
+
+/* ============================================
+   DIALOG ANIMATION ENHANCEMENTS
+   ============================================ */
+
+.mat-dialog-container,
+.mat-mdc-dialog-container {
+  animation: dialogSlideInBounce 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+@keyframes dialogSlideInBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(-40px) rotateX(15deg);
+  }
+  60% {
+    opacity: 0.9;
+    transform: scale(1.05) translateY(-10px) rotateX(5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotateX(0deg);
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY ENHANCEMENTS
+   ============================================ */
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .mat-dialog-container,
+  .mat-mdc-dialog-container {
+    border: 4px solid var(--text-primary) !important;
+  }
+
+  .mat-dialog-title,
+  .mat-mdc-dialog-title,
+  h2[mat-dialog-title] {
+    border-bottom: 4px solid var(--text-primary) !important;
+  }
+
+  .mat-dialog-actions,
+  .mat-mdc-dialog-actions,
+  mat-dialog-actions {
+    border-top: 4px solid var(--text-primary) !important;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .mat-dialog-container,
+  .mat-mdc-dialog-container {
+    animation: none !important;
+  }
+
+  .mat-dialog-actions .mat-button,
+  .mat-dialog-actions .mat-mdc-button,
+  .mat-mdc-dialog-actions .mat-button,
+  .mat-mdc-dialog-actions .mat-mdc-button,
+  mat-dialog-actions button[mat-button] {
+    transition: none !important;
+  }
+
+  .mat-dialog-actions .mat-button:hover,
+  .mat-dialog-actions .mat-mdc-button:hover,
+  .mat-mdc-dialog-actions .mat-button:hover,
+  .mat-mdc-dialog-actions .mat-mdc-button:hover,
+  mat-dialog-actions button[mat-button]:hover {
+    transform: none !important;
+  }
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR FOR DIALOG CONTENT
+   ============================================ */
+
+/* Webkit scrollbar styling */
+.mat-dialog-content::-webkit-scrollbar,
+.mat-mdc-dialog-content::-webkit-scrollbar,
+mat-dialog-content::-webkit-scrollbar {
+  width: 8px !important;
+}
+
+.mat-dialog-content::-webkit-scrollbar-track,
+.mat-mdc-dialog-content::-webkit-scrollbar-track,
+mat-dialog-content::-webkit-scrollbar-track {
+  background: var(--bg-secondary) !important;
+  border-radius: 4px !important;
+}
+
+.mat-dialog-content::-webkit-scrollbar-thumb,
+.mat-mdc-dialog-content::-webkit-scrollbar-thumb,
+mat-dialog-content::-webkit-scrollbar-thumb {
+  background: var(--border-color) !important;
+  border-radius: 4px !important;
+  border: 1px solid var(--bg-primary) !important;
+}
+
+.mat-dialog-content::-webkit-scrollbar-thumb:hover,
+.mat-mdc-dialog-content::-webkit-scrollbar-thumb:hover,
+mat-dialog-content::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover) !important;
+}
+
+/* Firefox scrollbar */
+.mat-dialog-content,
+.mat-mdc-dialog-content,
+mat-dialog-content {
+  scrollbar-width: thin !important;
+  scrollbar-color: var(--border-color) var(--bg-secondary) !important;
+}
+
+/* Dark theme scrollbar */
+.dark-theme .mat-dialog-content::-webkit-scrollbar-track,
+.dark-theme .mat-mdc-dialog-content::-webkit-scrollbar-track,
+.dark-theme mat-dialog-content::-webkit-scrollbar-track {
+  background: var(--bg-secondary) !important;
+}
+
+.dark-theme .mat-dialog-content::-webkit-scrollbar-thumb,
+.dark-theme .mat-mdc-dialog-content::-webkit-scrollbar-thumb,
+.dark-theme mat-dialog-content::-webkit-scrollbar-thumb {
+  background: var(--border-color) !important;
+}
+
+.dark-theme .mat-dialog-content,
+.dark-theme .mat-mdc-dialog-content,
+.dark-theme mat-dialog-content {
+  scrollbar-color: var(--border-color) var(--bg-secondary) !important;
+}
+
+/* ============================================
+   DIALOG STATE ENHANCEMENTS
+   ============================================ */
+
+/* Loading state */
+.mat-dialog-container.loading,
+.mat-mdc-dialog-container.loading {
+  pointer-events: none !important;
+  opacity: 0.8 !important;
+}
+
+.mat-dialog-container.loading::after,
+.mat-mdc-dialog-container.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  border: 4px solid var(--border-color);
+  border-top: 4px solid var(--accent-color);
+  border-radius: 50%;
+  animation: dialogSpin 1s linear infinite;
+  z-index: 1000;
+}
+
+@keyframes dialogSpin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Error state */
+.mat-dialog-container.error,
+.mat-mdc-dialog-container.error {
+  border-color: var(--error-color) !important;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15), var(--shadow-lg) !important;
+}
+
+.mat-dialog-container.error .mat-dialog-title,
+.mat-mdc-dialog-container.error .mat-mdc-dialog-title,
+.mat-dialog-container.error h2[mat-dialog-title],
+.mat-mdc-dialog-container.error h2[mat-dialog-title] {
+  background: var(--error-bg) !important;
+  color: var(--error-color) !important;
+  border-bottom-color: var(--error-color) !important;
+}
+
+.mat-dialog-container.error .mat-dialog-title::after,
+.mat-mdc-dialog-container.error .mat-mdc-dialog-title::after,
+.mat-dialog-container.error h2[mat-dialog-title]::after,
+.mat-mdc-dialog-container.error h2[mat-dialog-title]::after {
+  background: var(--error-color) !important;
+}
+
+/* ============================================
+   DIALOG BACKDROP ENHANCEMENTS
+   ============================================ */
+
+/* Enhanced backdrop blur */
+.cdk-overlay-backdrop.mat-dialog-backdrop,
+.cdk-overlay-backdrop.mat-mdc-dialog-backdrop {
+  animation: dialogBackdropFadeIn 0.3s ease-out !important;
+}
+
+@keyframes dialogBackdropFadeIn {
+  0% {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+/* Fallback for browsers without backdrop-filter support */
+@supports not (backdrop-filter: blur(8px)) {
+  .cdk-overlay-backdrop.mat-dialog-backdrop,
+  .cdk-overlay-backdrop.mat-mdc-dialog-backdrop {
+    background: rgba(0, 0, 0, 0.75) !important;
+  }
+  
+  .dark-theme .cdk-overlay-backdrop.mat-dialog-backdrop,
+  .dark-theme .cdk-overlay-backdrop.mat-mdc-dialog-backdrop {
+    background: rgba(0, 0, 0, 0.9) !important;
+  }
+}
+
+/* ============================================
+   MODERN VISUAL ENHANCEMENTS
+   ============================================ */
+
+/* Subtle gradient overlay on title */
+.mat-dialog-title,
+.mat-mdc-dialog-title,
+h2[mat-dialog-title] {
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%) !important;
+  position: relative;
+}
+
+/* Glass morphism effect on container */
+.mat-dialog-container,
+.mat-mdc-dialog-container {
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  background: var(--bg-primary-alpha) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-lg), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Button gradient effects */
+.mat-dialog-actions .mat-button:last-child,
+.mat-dialog-actions .mat-mdc-button:last-child,
+.mat-mdc-dialog-actions .mat-button:last-child,
+.mat-mdc-dialog-actions .mat-mdc-button:last-child,
+mat-dialog-actions button[mat-button]:last-child {
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ripple effect simulation */
+.mat-dialog-actions .mat-button:last-child::before,
+.mat-dialog-actions .mat-mdc-button:last-child::before,
+.mat-mdc-dialog-actions .mat-button:last-child::before,
+.mat-mdc-dialog-actions .mat-mdc-button:last-child::before,
+mat-dialog-actions button[mat-button]:last-child::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.mat-dialog-actions .mat-button:last-child:hover::before,
+.mat-dialog-actions .mat-mdc-button:last-child:hover::before,
+.mat-mdc-dialog-actions .mat-button:last-child:hover::before,
+.mat-mdc-dialog-actions .mat-mdc-button:last-child:hover::before,
+mat-dialog-actions button[mat-button]:last-child:hover::before {
+  transform: translateX(100%);
+}

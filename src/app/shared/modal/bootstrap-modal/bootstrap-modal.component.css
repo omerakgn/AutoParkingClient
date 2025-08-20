@@ -1,0 +1,865 @@
+/* shared/bootstrap-modal/bootstrap-modal.component.css */
+
+/* ============================================
+   BOOTSTRAP MODAL DARK THEME OVERRIDES
+   ============================================ */
+
+/* Host element dark theme detection */
+:host-context(.dark-theme) .modal-content,
+:host-context(body.dark-theme) .modal-content,
+.dark-theme .modal-content,
+body.dark-theme .modal-content {
+  background-color: var(--bg-primary) !important;
+  border: 2px solid var(--border-color) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Fallback for when CSS variables are not available */
+:host-context(.dark-theme) .modal-content,
+:host-context(body.dark-theme) .modal-content,
+.dark-theme .modal-content,
+body.dark-theme .modal-content {
+  background-color: #1f2937 !important;
+  border-color: #4b5563 !important;
+  color: #f9fafb !important;
+}
+
+/* Modal Genel Stilleri */
+.modal {
+  z-index: 999999;
+}
+
+/* Modal Header - Enhanced Dark Theme Support */
+:host-context(.dark-theme) .modal-header,
+:host-context(body.dark-theme) .modal-header,
+.dark-theme .modal-header,
+body.dark-theme .modal-header {
+  background: linear-gradient(135deg, var(--bg-secondary, #111827), var(--bg-primary, #1f2937)) !important;
+  border-bottom: 2px solid var(--border-color, #4b5563) !important;
+  border-radius: 15px 15px 0 0 !important;
+  padding: 1.5rem !important;
+}
+
+:host-context(.dark-theme) .modal-title,
+:host-context(body.dark-theme) .modal-title,
+.dark-theme .modal-title,
+body.dark-theme .modal-title {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  color: var(--text-primary, #f9fafb) !important;
+  margin: 0 !important;
+}
+
+/* Modal Body - Enhanced Dark Theme Support */
+:host-context(.dark-theme) .modal-body,
+:host-context(body.dark-theme) .modal-body,
+.dark-theme .modal-body,
+body.dark-theme .modal-body {
+  background-color: var(--bg-primary, #1f2937) !important;
+  padding: 2rem !important;
+  color: var(--text-primary, #f9fafb) !important;
+}
+
+/* Modal Footer - Enhanced Dark Theme Support */
+:host-context(.dark-theme) .modal-footer,
+:host-context(body.dark-theme) .modal-footer,
+.dark-theme .modal-footer,
+body.dark-theme .modal-footer {
+  background: linear-gradient(135deg, var(--bg-primary, #1f2937), var(--bg-secondary, #111827)) !important;
+  border-top: 2px solid var(--border-color, #4b5563) !important;
+  border-radius: 0 0 15px 15px !important;
+  padding: 1.5rem !important;
+}
+
+/* Close Button Dark Theme - Enhanced */
+:host-context(.dark-theme) .btn-close-white,
+:host-context(body.dark-theme) .btn-close-white,
+.dark-theme .btn-close-white,
+body.dark-theme .btn-close-white,
+.btn-close-white {
+  filter: invert(1) grayscale(100%) brightness(200%) !important;
+  opacity: 0.8 !important;
+  transition: all 0.3s ease !important;
+  width: 1.5rem !important;
+  height: 1.5rem !important;
+}
+
+:host-context(.dark-theme) .btn-close-white:hover,
+:host-context(body.dark-theme) .btn-close-white:hover,
+.dark-theme .btn-close-white:hover,
+body.dark-theme .btn-close-white:hover,
+.btn-close-white:hover {
+  opacity: 1 !important;
+  transform: scale(1.1) !important;
+  filter: invert(1) grayscale(100%) brightness(300%) !important;
+}
+
+:host-context(.dark-theme) .btn-close-white:focus,
+:host-context(body.dark-theme) .btn-close-white:focus,
+.dark-theme .btn-close-white:focus,
+body.dark-theme .btn-close-white:focus,
+.btn-close-white:focus {
+  box-shadow: 0 0 0 0.25rem var(--accent-light, rgba(59, 130, 246, 0.25)) !important;
+  opacity: 1 !important;
+}
+
+/* Modal Backdrop Dark Theme - Enhanced */
+:host-context(.dark-theme) .modal-backdrop,
+:host-context(body.dark-theme) .modal-backdrop,
+.dark-theme .modal-backdrop,
+body.dark-theme .modal-backdrop,
+.modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+:host-context(.dark-theme) .modal-backdrop.show,
+:host-context(body.dark-theme) .modal-backdrop.show,
+.dark-theme .modal-backdrop.show,
+body.dark-theme .modal-backdrop.show,
+.modal-backdrop.show {
+  opacity: 1 !important;
+}
+
+/* ============================================
+   FORM ELEMENTS DARK THEME IN MODAL
+   ============================================ */
+
+.modal-body .form-label {
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.modal-body .form-control,
+.modal-body .form-select {
+  background-color: var(--bg-secondary) !important;
+  border: 2px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  font-size: 0.95rem !important;
+  padding: 0.75rem 1rem !important;
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+}
+
+.modal-body .form-control:focus,
+.modal-body .form-select:focus {
+  background-color: var(--bg-secondary) !important;
+  border-color: var(--accent-color) !important;
+  box-shadow: 0 0 0 0.25rem var(--accent-light) !important;
+  color: var(--text-primary) !important;
+  outline: none !important;
+}
+
+.modal-body .form-control::placeholder {
+  color: var(--text-muted) !important;
+  opacity: 0.8 !important;
+}
+
+/* Input Group Dark Theme */
+.modal-body .input-group-text {
+  background-color: var(--bg-tertiary) !important;
+  border: 2px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  font-weight: 500 !important;
+}
+
+/* Form Validation */
+.modal-body .form-control.is-invalid,
+.modal-body .form-select.is-invalid {
+  border-color: var(--error-color) !important;
+  box-shadow: 0 0 0 0.25rem rgba(239, 68, 68, 0.25) !important;
+}
+
+.modal-body .invalid-feedback {
+  display: block !important;
+  color: var(--error-color) !important;
+  font-size: 0.875rem !important;
+  margin-top: 0.5rem !important;
+  font-weight: 500 !important;
+}
+
+/* Form Text */
+.modal-body .form-text {
+  color: var(--text-muted) !important;
+  font-size: 0.825rem !important;
+  margin-top: 0.5rem !important;
+}
+
+.modal-body .form-text.text-success {
+  color: var(--success-color) !important;
+}
+
+/* Switch Toggle Dark Theme */
+.modal-body .form-check-input {
+  background-color: var(--bg-tertiary) !important;
+  border: 2px solid var(--border-color) !important;
+  width: 3rem !important;
+  height: 1.5rem !important;
+}
+
+.modal-body .form-check-input:checked {
+  background-color: var(--success-color) !important;
+  border-color: var(--success-color) !important;
+}
+
+.modal-body .form-check-input:focus {
+  box-shadow: 0 0 0 0.25rem var(--accent-light) !important;
+}
+
+.modal-body .form-check-label {
+  color: var(--text-primary) !important;
+  font-weight: 500 !important;
+  margin-left: 1rem !important;
+}
+
+/* ============================================
+   CARD COMPONENTS IN MODAL
+   ============================================ */
+
+.modal-body .card {
+  background-color: var(--bg-secondary) !important;
+  border: 2px solid var(--border-color) !important;
+  border-radius: 12px !important;
+}
+
+.modal-body .card-header {
+  background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary)) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  border-radius: 12px 12px 0 0 !important;
+  padding: 1rem 1.25rem !important;
+}
+
+.modal-body .card-title {
+  color: var(--text-primary) !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+}
+
+.modal-body .card-body {
+  padding: 1.25rem !important;
+}
+
+/* ============================================
+   BADGE COMPONENTS IN MODAL
+   ============================================ */
+
+.modal-body .badge {
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  padding: 0.5rem 0.75rem !important;
+  border-radius: 20px !important;
+}
+
+.modal-body .badge.bg-success {
+  background-color: var(--success-color) !important;
+  color: #ffffff !important;
+}
+
+.modal-body .badge.bg-danger {
+  background-color: var(--error-color) !important;
+  color: #ffffff !important;
+}
+
+.modal-body .badge.bg-warning {
+  background-color: var(--warning-color) !important;
+  color: #000000 !important;
+}
+
+.modal-body .badge.bg-info {
+  background-color: var(--accent-color) !important;
+  color: #ffffff !important;
+}
+
+/* ============================================
+   ALERT COMPONENTS IN MODAL
+   ============================================ */
+
+.modal-body .alert {
+  border-radius: 12px !important;
+  border: 2px solid !important;
+  font-weight: 500 !important;
+  margin-bottom: 1rem !important;
+}
+
+.modal-body .alert-warning {
+  background-color: var(--warning-bg) !important;
+  border-color: var(--warning-color) !important;
+  color: var(--warning-color) !important;
+}
+
+.modal-body .alert-danger {
+  background-color: var(--error-bg) !important;
+  border-color: var(--error-color) !important;
+  color: var(--error-color) !important;
+}
+
+.modal-body .alert-success {
+  background-color: var(--success-bg) !important;
+  border-color: var(--success-color) !important;
+  color: var(--success-color) !important;
+}
+
+.modal-body .alert-info {
+  background-color: var(--accent-light) !important;
+  border-color: var(--accent-color) !important;
+  color: var(--accent-color) !important;
+}
+
+.modal-body .alert-link {
+  color: inherit !important;
+  font-weight: 600 !important;
+  text-decoration: underline !important;
+}
+
+.modal-body .alert-link:hover {
+  opacity: 0.8 !important;
+}
+
+/* ============================================
+   BUTTON COMPONENTS IN MODAL
+   ============================================ */
+
+.modal-body .btn,
+.modal-footer .btn {
+  font-weight: 500 !important;
+  padding: 0.75rem 1.5rem !important;
+  border-radius: 8px !important;
+  border: none !important;
+  transition: all 0.3s ease !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+}
+
+.modal-body .btn:hover,
+.modal-footer .btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+.modal-body .btn:disabled,
+.modal-footer .btn:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.modal-body .btn-success,
+.modal-footer .btn-success {
+  background: linear-gradient(135deg, var(--success-color), #20c997) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3) !important;
+}
+
+.modal-body .btn-success:hover,
+.modal-footer .btn-success:hover {
+  background: linear-gradient(135deg, #20c997, var(--success-color)) !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4) !important;
+  color: #ffffff !important;
+}
+
+.modal-body .btn-primary,
+.modal-footer .btn-primary {
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-hover)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px var(--accent-light) !important;
+}
+
+.modal-body .btn-primary:hover,
+.modal-footer .btn-primary:hover {
+  background: linear-gradient(135deg, var(--accent-hover), var(--accent-color)) !important;
+  box-shadow: 0 4px 12px var(--accent-light) !important;
+  color: #ffffff !important;
+}
+
+.modal-body .btn-secondary,
+.modal-footer .btn-secondary {
+  background: linear-gradient(135deg, var(--text-secondary), #5a6268) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(108, 117, 125, 0.3) !important;
+}
+
+.modal-body .btn-secondary:hover,
+.modal-footer .btn-secondary:hover {
+  background: linear-gradient(135deg, #5a6268, var(--text-secondary)) !important;
+  box-shadow: 0 4px 12px rgba(108, 117, 125, 0.4) !important;
+  color: #ffffff !important;
+}
+
+.modal-body .btn-outline-danger,
+.modal-footer .btn-outline-danger {
+  border: 2px solid var(--error-color) !important;
+  color: var(--error-color) !important;
+  background: transparent !important;
+}
+
+.modal-body .btn-outline-danger:hover,
+.modal-footer .btn-outline-danger:hover {
+  background: var(--error-color) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4) !important;
+}
+
+.modal-body .btn-danger,
+.modal-footer .btn-danger {
+  background: linear-gradient(135deg, var(--error-color), #c82333) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3) !important;
+}
+
+.modal-body .btn-danger:hover,
+.modal-footer .btn-danger:hover {
+  background: linear-gradient(135deg, #c82333, var(--error-color)) !important;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4) !important;
+  color: #ffffff !important;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+/* Large screens - lg */
+@media (min-width: 992px) {
+  .modal-lg {
+    max-width: 900px !important;
+  }
+  
+  .modal-xl {
+    max-width: 1140px !important;
+  }
+}
+
+/* Medium screens - md */
+@media (max-width: 991.98px) {
+  .modal-dialog {
+    max-width: 90% !important;
+    margin: 1rem auto !important;
+  }
+  
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 1.25rem !important;
+  }
+  
+  .modal-title {
+    font-size: 1.1rem !important;
+  }
+  
+  .btn {
+    padding: 0.625rem 1.25rem !important;
+    font-size: 0.9rem !important;
+  }
+}
+
+/* Small screens - sm */
+@media (max-width: 767.98px) {
+  .modal-dialog {
+    max-width: 95% !important;
+    margin: 0.5rem auto !important;
+  }
+  
+  .modal-body {
+    max-height: 60vh !important;
+    overflow-y: auto !important;
+  }
+  
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 1rem !important;
+  }
+  
+  .modal-title {
+    font-size: 1rem !important;
+  }
+  
+  .form-control,
+  .form-select {
+    font-size: 0.9rem !important;
+    padding: 0.625rem 0.875rem !important;
+  }
+  
+  .btn {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.85rem !important;
+  }
+  
+  /* Footer'da butonları dikey dizme */
+  .modal-footer {
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+  }
+  
+  .modal-footer .btn {
+    width: 100% !important;
+  }
+}
+
+/* Extra small screens - xs */
+@media (max-width: 575.98px) {
+  .modal-dialog {
+    max-width: 98% !important;
+    margin: 0.25rem auto !important;
+  }
+  
+  .modal-body {
+    max-height: 55vh !important;
+    padding: 0.75rem !important;
+  }
+  
+  .modal-header,
+  .modal-footer {
+    padding: 0.75rem !important;
+  }
+  
+  .modal-title {
+    font-size: 0.95rem !important;
+  }
+  
+  .form-label {
+    font-size: 0.9rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .form-control,
+  .form-select {
+    font-size: 0.85rem !important;
+    padding: 0.5rem 0.75rem !important;
+  }
+  
+  .input-group-text {
+    padding: 0.5rem 0.75rem !important;
+  }
+  
+  .btn {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.8rem !important;
+  }
+  
+  .card-header,
+  .card-body {
+    padding: 0.75rem !important;
+  }
+  
+  .alert {
+    padding: 0.75rem !important;
+    font-size: 0.85rem !important;
+  }
+  
+  .badge {
+    font-size: 0.7rem !important;
+    padding: 0.375rem 0.625rem !important;
+  }
+}
+
+/* ============================================
+   SCROLLBAR STYLING FOR MODAL
+   ============================================ */
+
+.modal-body::-webkit-scrollbar {
+  width: 8px !important;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: var(--bg-primary) !important;
+  border-radius: 4px !important;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: var(--border-color) !important;
+  border-radius: 4px !important;
+  border: 1px solid var(--bg-primary) !important;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover) !important;
+}
+
+/* Firefox scrollbar */
+.modal-body {
+  scrollbar-width: thin !important;
+  scrollbar-color: var(--border-color) var(--bg-primary) !important;
+}
+
+/* ============================================
+   ANIMATION IMPROVEMENTS
+   ============================================ */
+
+.modal.fade .modal-dialog {
+  transform: translate(0, -50px) !important;
+  transition: transform 0.3s ease-out !important;
+}
+
+.modal.show .modal-dialog {
+  transform: none !important;
+}
+
+/* Smooth transitions for all interactive elements */
+.modal-body .form-control,
+.modal-body .form-select,
+.modal-body .btn,
+.modal-footer .btn,
+.modal-body .form-check-input,
+.modal-body .alert {
+  transition: all 0.3s ease !important;
+}
+
+/* Focus states for accessibility */
+.modal-body .form-control:focus,
+.modal-body .form-select:focus,
+.modal-body .btn:focus,
+.modal-footer .btn:focus,
+.modal-body .form-check-input:focus {
+  outline: 2px solid var(--accent-color) !important;
+  outline-offset: 2px !important;
+}
+
+/* ============================================
+   SELECT OPTION STYLING
+   ============================================ */
+
+.modal-body .form-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23d1d5db' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m1 6 7 7 7-7'/%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.75rem center !important;
+  background-size: 16px 12px !important;
+  padding-right: 3rem !important;
+}
+
+.modal-body .form-select option {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+.modal-body .form-select option:disabled {
+  color: var(--text-muted) !important;
+  background-color: var(--bg-tertiary) !important;
+}
+
+/* ============================================
+   FULLSCREEN MODAL SUPPORT
+   ============================================ */
+
+.modal-fullscreen {
+  width: 100vw !important;
+  max-width: none !important;
+  height: 100vh !important;
+  margin: 0 !important;
+}
+
+.modal-fullscreen .modal-content {
+  height: 100vh !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.modal-fullscreen .modal-body {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  max-height: none !important;
+}
+
+/* ============================================
+   LOADING STATE STYLES
+   ============================================ */
+
+.modal-body .btn.loading {
+  position: relative !important;
+  color: transparent !important;
+  pointer-events: none !important;
+}
+
+.modal-body .btn.loading::after,
+.modal-footer .btn.loading::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 16px !important;
+  height: 16px !important;
+  border: 2px solid transparent !important;
+  border-top: 2px solid currentColor !important;
+  border-radius: 50% !important;
+  animation: spin 1s linear infinite !important;
+  color: white !important;
+}
+
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ============================================
+   DARK/LIGHT THEME TOGGLE SUPPORT
+   ============================================ */
+
+/* Light theme overrides (when .light-theme class is present) */
+:host-context(.light-theme) .modal-content {
+  background-color: #ffffff !important;
+  border-color: #e5e7eb !important;
+  color: #1f2937 !important;
+}
+
+:host-context(.light-theme) .modal-header {
+  background: linear-gradient(135deg, #f8fafc, #ffffff) !important;
+  border-bottom-color: #e5e7eb !important;
+}
+
+:host-context(.light-theme) .modal-title {
+  color: #1f2937 !important;
+}
+
+:host-context(.light-theme) .modal-body {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+:host-context(.light-theme) .modal-footer {
+  background: linear-gradient(135deg, #ffffff, #f8fafc) !important;
+  border-top-color: #e5e7eb !important;
+}
+
+:host-context(.light-theme) .btn-close-white {
+  filter: invert(0) grayscale(0) brightness(0.2) !important;
+}
+
+:host-context(.light-theme) .modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ============================================
+   HIGH CONTRAST MODE SUPPORT
+   ============================================ */
+
+@media (prefers-contrast: high) {
+  .modal-content {
+    border-width: 3px !important;
+    border-color: var(--text-primary) !important;
+  }
+  
+  .modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.9) !important;
+    backdrop-filter: none !important;
+  }
+  
+  .btn {
+    border: 2px solid var(--text-primary) !important;
+  }
+  
+  .form-control,
+  .form-select {
+    border-width: 3px !important;
+  }
+}
+
+/* ============================================
+   REDUCED MOTION SUPPORT
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .modal.fade .modal-dialog,
+  .modal-body *,
+  .modal-footer *,
+  .modal-header * {
+    transition: none !important;
+    animation: none !important;
+  }
+  
+  .modal-backdrop {
+    backdrop-filter: none !important;
+  }
+  
+  .btn:hover {
+    transform: none !important;
+  }
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+
+@media print {
+  .modal,
+  .modal-backdrop {
+    display: none !important;
+  }
+}
+
+/* ============================================
+   CUSTOM UTILITY CLASSES
+   ============================================ */
+
+.modal-body .text-gradient {
+  background: linear-gradient(135deg, var(--accent-color), var(--success-color));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 600;
+}
+
+.modal-body .border-gradient {
+  border: 2px solid;
+  border-image: linear-gradient(135deg, var(--accent-color), var(--success-color)) 1;
+}
+
+/* ============================================
+   COMPONENT SPECIFIC OVERRIDES
+   ============================================ */
+
+/* Form validation enhancements */
+.modal-body .was-validated .form-control:valid {
+  border-color: var(--success-color) !important;
+  padding-right: calc(1.5em + 0.75rem) !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%2316a34a' d='m2.3 6.73.94-.94 2.94 2.94.94-.94L2.3 2.94z'/%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right calc(0.375em + 0.1875rem) center !important;
+  background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem) !important;
+}
+
+.modal-body .was-validated .form-control:invalid {
+  border-color: var(--error-color) !important;
+  padding-right: calc(1.5em + 0.75rem) !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath d='m5.8 4.6 4.8 4.8 M4.2 4.2l4.8 4.8'/%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right calc(0.375em + 0.1875rem) center !important;
+  background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem) !important;
+}
+
+/* Custom checkbox and radio styling */
+.modal-body .form-check-input[type="checkbox"] {
+  border-radius: 0.375em !important;
+}
+
+.modal-body .form-check-input[type="radio"] {
+  border-radius: 50% !important;
+}
+
+.modal-body .form-check-input:checked[type="checkbox"] {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3e%3cpath fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'/%3e%3c/svg%3e") !important;
+}
+
+.modal-body .form-check-input:checked[type="radio"] {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='white'/%3e%3c/svg%3e") !important;
+}
+
+/* ============================================
+   Z-INDEX MANAGEMENT
+   ============================================ */
+
+.modal {
+  z-index: 1055 !important;
+}
+
+.modal-backdrop {
+  z-index: 1050 !important;
+}

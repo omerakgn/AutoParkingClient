@@ -2,12 +2,7 @@
 <div class="form-step active" [formGroup]="formGroup">
   <h2>Özellikler ve Alan Dağılımı</h2>
 
-  <!-- Toplam Alan Bilgisi -->
-  <div class="info-panel">
-    <h4>📊 Toplam Alan: {{ formGroup.get('totalSpots')?.value || 0 }}</h4>
-    <p>Bu alanları aşağıdaki özellikler ve türlere göre dağıtınız.</p>
-  </div>
-
+  
   <div class="features-section">
     <h4>Otopark Özellikleri</h4>
     <div class="checkbox-group">
@@ -199,26 +194,6 @@
     </div>
   </div>
 
-  <!-- Özellik-Alan Uyumluluğu Kontrolü -->
-  <div class="feature-requirement-check" *ngIf="getSpotDistributionStatus().isValid">
-    <h4>🔗 Özellik-Alan Uyumluluğu</h4>
-    <div class="requirement-status" [ngClass]="validateFeatureSlotRequirements().isValid ? 'valid' : 'invalid'">
-      <div class="status-icon">
-        <span *ngIf="validateFeatureSlotRequirements().isValid">✅</span>
-        <span *ngIf="!validateFeatureSlotRequirements().isValid">❌</span>
-      </div>
-      <div class="status-messages">
-        <div *ngIf="validateFeatureSlotRequirements().isValid" class="success-message">
-          <strong>Tüm özellikler için gerekli alan sayıları tanımlandı!</strong>
-        </div>
-        <div *ngIf="!validateFeatureSlotRequirements().isValid" class="error-messages">
-          <div *ngFor="let error of validateFeatureSlotRequirements().missingFeatures" class="error-item">
-            <strong>⚠️ {{ error }}</strong>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- Alan Dağılımı Kontrolü -->
   <div class="distribution-check">

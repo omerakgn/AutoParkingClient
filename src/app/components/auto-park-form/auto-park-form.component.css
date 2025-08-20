@@ -1,4 +1,4 @@
-/* auto-park-form.component.css - TEMA DESTEKLİ STİLLER */
+/* auto-park-form.component.css - TEMA DESTEKLİ STİLLER - GÜNCELLENMIŞ */
 
 * {
     margin: 0;
@@ -237,6 +237,7 @@ label {
     font-size: 0.95rem;
 }
 
+/* Input Stilleri - Number Spinner Kaldırma ile Birlikte */
 input[type='text'],
 input[type='number'],
 input[type='time'],
@@ -249,6 +250,18 @@ input[type='file'] {
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     background: var(--bg-primary);
     color: var(--text-primary);
+}
+
+/* Number Input Spinner Kaldırma */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+    display: none !important;
+}
+
+input[type='number'] {
+    -moz-appearance: textfield !important;
 }
 
 input[type='text']:focus,
@@ -932,41 +945,238 @@ input.error {
     color: var(--text-primary);
 }
 
-/* FINAL CHECK ALERT */
+/* ============================================
+   MODERN FINAL CHECK ALERT STİLLERİ
+   ============================================ */
+
+/* Ana Container - Modern Card Tasarımı */
 .final-check-alert {
-    margin-top: 30px;
+    margin: 40px 0;
+    position: relative;
+    z-index: 1;
 }
 
+/* Alert Wrapper - Glassmorphism Efekti */
+.final-check-alert .alert {
+    background: linear-gradient(135deg, 
+        rgba(251, 191, 36, 0.15) 0%, 
+        rgba(245, 158, 11, 0.1) 100%);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(251, 191, 36, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 
+        0 20px 40px -12px rgba(251, 191, 36, 0.15),
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Alert Hover Efekti */
+.final-check-alert .alert:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 25px 50px -12px rgba(251, 191, 36, 0.25),
+        0 12px 40px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    border-color: rgba(251, 191, 36, 0.4);
+}
+
+/* Animated Background Gradient */
+.final-check-alert .alert::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.1), 
+        transparent);
+    animation: shimmer-alert 3s infinite;
+    z-index: -1;
+}
+
+@keyframes shimmer-alert {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Title - Modern Typography */
+.check-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--warning-color);
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.check-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--warning-color), transparent);
+    border-radius: 2px;
+}
+
+/* Checklist Container - Grid Layout */
 .checklist {
-    margin: 15px 0;
+    display: grid;
+    gap: 16px;
+    margin: 25px 0;
+    position: relative;
 }
 
+/* Individual Checklist Items - Card Design */
 .checklist-item {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-    padding: 8px;
-    background-color: var(--bg-primary-alpha);
-    border-radius: 4px;
+    gap: 16px;
+    padding: 18px 22px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
+/* Hover Effects */
+.checklist-item:hover {
+    transform: translateX(8px);
+    border-color: rgba(251, 191, 36, 0.5);
+    box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.1),
+        -4px 0 15px rgba(251, 191, 36, 0.2);
+    background: rgba(255, 255, 255, 0.85);
+}
+
+/* Custom Checkbox Design */
 .checklist-item input[type="checkbox"] {
-    margin: 0;
-    transform: scale(1.2);
-    accent-color: var(--success-color);
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-primary);
+    cursor: not-allowed;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+    box-shadow: 
+        0 2px 8px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
+/* Checked State */
+.checklist-item input[type="checkbox"]:checked {
+    background: linear-gradient(135deg, var(--success-color), #059669);
+    border-color: var(--success-color);
+    transform: scale(1.1);
+    box-shadow: 
+        0 4px 15px rgba(16, 185, 129, 0.3),
+        0 2px 8px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Checkmark Icon */
+.checklist-item input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    animation: checkmark-appear 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes checkmark-appear {
+    0% {
+        transform: translate(-50%, -50%) scale(0) rotate(180deg);
+        opacity: 0;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* Labels - Modern Typography */
 .checklist-item label {
-    margin: 0;
-    cursor: default;
+    font-size: 15px;
+    font-weight: 500;
     color: var(--text-primary);
+    cursor: default;
+    margin: 0;
+    line-height: 1.5;
+    transition: color 0.3s ease;
 }
 
+/* Checked Item Styling */
+.checklist-item:has(input[type="checkbox"]:checked) {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.checklist-item:has(input[type="checkbox"]:checked) label {
+    color: var(--success-color);
+    font-weight: 600;
+}
+
+/* Warning Text - Enhanced */
 .warning-text {
-    margin-top: 15px;
-    font-size: 13px;
-    line-height: 1.4;
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(239, 68, 68, 0.08);
+    border: 2px solid rgba(239, 68, 68, 0.2);
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--error-color);
+    position: relative;
+    backdrop-filter: blur(5px);
+}
+
+.warning-text strong {
+    font-weight: 700;
+    color: var(--error-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Progress Indicator */
+.checklist::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -10px;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, 
+        rgba(251, 191, 36, 0.3) 0%,
+        rgba(16, 185, 129, 0.5) 100%);
+    border-radius: 2px;
+    animation: progress-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes progress-glow {
+    0% { opacity: 0.5; box-shadow: 0 0 5px rgba(251, 191, 36, 0.3); }
+    100% { opacity: 1; box-shadow: 0 0 15px rgba(16, 185, 129, 0.5); }
 }
 
 /* FEATURES SECTION ENHANCEMENTS */
@@ -1617,11 +1827,120 @@ input[type='file']:hover {
 }
 
 /* ============================================
+   DARK THEME DÜZELTMELERİ
+   ============================================ */
+
+/* Dark Theme için Final Check Alert */
+.dark-theme .final-check-alert .alert {
+    background: linear-gradient(135deg, 
+        rgba(251, 191, 36, 0.2) 0%, 
+        rgba(245, 158, 11, 0.15) 100%) !important;
+    border: 2px solid rgba(251, 191, 36, 0.4) !important;
+}
+
+.dark-theme .checklist-item {
+    background: rgba(31, 41, 55, 0.8) !important;
+    border: 2px solid rgba(75, 85, 99, 0.4) !important;
+    backdrop-filter: blur(15px);
+}
+
+.dark-theme .checklist-item:hover {
+    background: rgba(31, 41, 55, 0.9) !important;
+    border-color: rgba(251, 191, 36, 0.6) !important;
+}
+
+.dark-theme .checklist-item:has(input[type="checkbox"]:checked) {
+    background: rgba(16, 185, 129, 0.15) !important;
+    border-color: rgba(16, 185, 129, 0.4) !important;
+}
+
+.dark-theme .warning-text {
+    background: rgba(239, 68, 68, 0.12) !important;
+    border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+/* Dark Theme için Photo Container */
+.dark-theme .photo-container {
+    background: var(--bg-secondary) !important;
+    border: 2px dashed var(--border-color) !important;
+}
+
+.dark-theme .photo-container:hover {
+    border-color: var(--accent-color) !important;
+    background: var(--bg-tertiary) !important;
+}
+
+.dark-theme .photo-instruction {
+    color: var(--accent-color) !important;
+}
+
+.dark-theme .photo-instruction:hover {
+    color: var(--accent-hover) !important;
+}
+
+.dark-theme .photo-info {
+    background: var(--bg-primary) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.dark-theme .file-info {
+    color: var(--text-secondary) !important;
+}
+
+/* ============================================
    RESPONSİVE TASARIM
    ============================================ */
 
-/* Location Picker Responsive Düzeltmeler */
+/* Responsive Design - Final Check Alert */
 @media (max-width: 768px) {
+    .final-check-alert .alert {
+        padding: 25px 20px;
+        border-radius: 16px;
+        margin: 30px 0;
+    }
+    
+    .check-title {
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+    
+    .checklist {
+        gap: 12px;
+        margin: 20px 0;
+    }
+    
+    .checklist-item {
+        padding: 15px 18px;
+        gap: 12px;
+    }
+    
+    .checklist-item:hover {
+        transform: translateY(-2px);
+    }
+    
+    .checklist-item input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+    }
+    
+    .checklist-item label {
+        font-size: 14px;
+    }
+    
+    .warning-text {
+        padding: 15px;
+        font-size: 13px;
+        margin-top: 20px;
+    }
+    
+    .checklist::after {
+        display: none;
+    }
+    
+    /* Location Picker Responsive Düzeltmeler */
     .location-picker-wrapper {
         margin: 20px 0 25px 0;
         min-height: 400px;
@@ -1771,9 +2090,73 @@ input[type='file']:hover {
         flex: 1;
         text-align: center;
     }
+
+    /* Responsive Fotoğraf Stilleri */
+    .photo-container {
+        max-width: 100%;
+        height: 180px;
+        margin: 12px 0;
+    }
+    
+    .photo-placeholder img {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .photo-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 12px;
+    }
+    
+    .photo-info .btn-sm {
+        align-self: flex-end;
+        width: auto;
+    }
+    
+    .photo-instruction {
+        font-size: 13px;
+        margin: 10px 0;
+    }
 }
 
 @media (max-width: 480px) {
+    .final-check-alert .alert {
+        padding: 20px 15px;
+        border-radius: 14px;
+    }
+    
+    .check-title {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+    
+    .checklist {
+        gap: 10px;
+        margin: 15px 0;
+    }
+    
+    .checklist-item {
+        padding: 12px 15px;
+        gap: 10px;
+        border-radius: 12px;
+    }
+    
+    .checklist-item input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .checklist-item label {
+        font-size: 13px;
+    }
+    
+    .warning-text {
+        padding: 12px;
+        font-size: 12px;
+    }
+    
     .location-picker-wrapper {
         min-height: 350px;
     }
@@ -1849,199 +2232,7 @@ input[type='file']:hover {
     .form-group {
         margin-bottom: 15px;
     }
-}
 
-/* ============================================
-   ERİŞİLEBİLİRLİK
-   ============================================ */
-
-@media (prefers-reduced-motion: reduce) {
-    * {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
-}
-
-/* Focus indicators */
-.btn:focus-visible,
-input:focus-visible {
-    outline: 2px solid var(--border-focus);
-    outline-offset: 2px;
-}
-/* ============================================
-   FOTOĞRAF YÜKLEME STİLLERİ - BASICINFO STEP
-   ============================================ */
-
-/* Fotoğraf Container - Sabit Boyutlu */
-.photo-container {
-    width: 100%;
-    max-width: 350px;
-    height: 220px;
-    border: 2px dashed var(--border-color);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    margin: 15px 0;
-    background: var(--bg-secondary);
-    overflow: hidden;
-    position: relative;
-}
-
-.photo-container:hover {
-    border-color: var(--accent-color);
-    background: var(--bg-tertiary);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-}
-
-/* Boş Fotoğraf Placeholder */
-.empty-photo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.photo-placeholder img {
-    width: 64px;
-    height: 64px;
-    opacity: 0.4;
-    filter: grayscale(1);
-    transition: all 0.3s ease;
-}
-
-.photo-container:hover .photo-placeholder img {
-    opacity: 0.6;
-    transform: scale(1.05);
-}
-
-/* Fotoğraf Önizleme - SABİT BOYUTLU */
-.photo-preview {
-    width: 100%;
-    height: 100%;
-    border-radius: 8px;
-    overflow: hidden;
-    position: relative;
-}
-
-.photo-preview img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.3s ease;
-}
-
-.photo-container:hover .photo-preview img {
-    transform: scale(1.02);
-}
-
-/* Tıklama Metni */
-.photo-instruction {
-    text-align: center;
-    margin: 12px 0;
-    cursor: pointer;
-    color: var(--accent-color);
-    font-weight: 500;
-    font-size: 14px;
-    transition: all 0.3s ease;
-    user-select: none;
-}
-
-.photo-instruction:hover {
-    color: var(--accent-hover);
-    text-decoration: underline;
-}
-
-.photo-instruction span {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-/* Fotoğraf Bilgisi */
-.photo-info {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 12px;
-    padding: 12px 16px;
-    background: var(--bg-primary);
-    border-radius: 8px;
-    font-size: 13px;
-    border: 1px solid var(--border-color);
-    box-shadow: var(--shadow-sm);
-}
-
-.file-info {
-    color: var(--text-secondary);
-    flex: 1;
-    margin-right: 12px;
-    word-break: break-all;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-}
-
-/* Buton stilleri ana component'ten geliyor, sadece küçük düzeltmeler */
-.photo-info .btn-sm {
-    padding: 6px 12px;
-    font-size: 11px;
-    border-radius: 6px;
-    font-weight: 500;
-}
-
-.photo-info .btn-outline-danger {
-    border-color: var(--error-color);
-    color: var(--error-color);
-    background: transparent;
-    transition: all 0.3s ease;
-}
-
-.photo-info .btn-outline-danger:hover {
-    background: var(--error-color);
-    color: white;
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-sm);
-}
-
-/* Responsive Fotoğraf Stilleri */
-@media (max-width: 768px) {
-    .photo-container {
-        max-width: 100%;
-        height: 180px;
-        margin: 12px 0;
-    }
-    
-    .photo-placeholder img {
-        width: 48px;
-        height: 48px;
-    }
-    
-    .photo-info {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-        padding: 10px 12px;
-    }
-    
-    .photo-info .btn-sm {
-        align-self: flex-end;
-        width: auto;
-    }
-    
-    .photo-instruction {
-        font-size: 13px;
-        margin: 10px 0;
-    }
-}
-
-@media (max-width: 480px) {
     .photo-container {
         height: 160px;
         margin: 10px 0;
@@ -2062,9 +2253,81 @@ input:focus-visible {
     }
 }
 
-/* Dark mode desteği için */
-@media (prefers-color-scheme: dark) {
-    .photo-placeholder img {
-        filter: grayscale(1) invert(0.8);
+/* ============================================
+   ERİŞİLEBİLİRLİK
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .final-check-alert .alert,
+    .checklist-item,
+    .checklist-item input[type="checkbox"] {
+        transition: none;
+        animation: none;
+    }
+    
+    .final-check-alert .alert::before {
+        animation: none;
+    }
+    
+    .checklist::after {
+        animation: none;
+    }
+}
+
+/* Focus States for Accessibility */
+.btn:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+}
+
+.checklist-item:focus-within {
+    outline: 3px solid var(--accent-light);
+    outline-offset: 2px;
+    border-color: var(--accent-color);
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .final-check-alert .alert {
+        border-width: 3px;
+        background: var(--bg-primary);
+    }
+    
+    .checklist-item {
+        border-width: 2px;
+        background: var(--bg-primary);
+    }
+    
+    .checklist-item input[type="checkbox"]:checked {
+        background: var(--success-color);
+        border-color: var(--success-color);
+    }
+}
+
+/* Print Styles */
+@media print {
+    .final-check-alert .alert {
+        background: white;
+        border: 2px solid #ccc;
+        box-shadow: none;
+        break-inside: avoid;
+    }
+    
+    .checklist-item {
+        background: #f9f9f9;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+    }
+    
+    .final-check-alert .alert::before,
+    .checklist::after {
+        display: none;
     }
 }

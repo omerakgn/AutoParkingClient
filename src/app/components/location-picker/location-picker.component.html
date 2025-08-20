@@ -1,4 +1,4 @@
-<!-- location-picker.component.html -->
+<!-- location-picker.component.html - Angular Google Maps (Final) -->
 <div class="location-picker-container">
   <div class="map-header">
     <h3>Konum Seçin</h3>
@@ -8,12 +8,52 @@
       <div class="spinner"></div>
       <p>Konumunuz alınıyor...</p>
     </div>
-    
- 
   </div>
 
-  <!-- Harita container -->
-  <div id="map" class="map-container"></div>
+  <!-- Google Maps Component -->
+  <div class="map-wrapper">
+    <!-- Harita yükleniyor mesajı -->
+    <div *ngIf="!isMapLoaded || !mapOptions" class="map-loading-overlay">
+      <div class="loading-content">
+        <div class="spinner-large"></div>
+        <p>Harita yükleniyor...</p>
+      </div>
+    </div>
+
+    <google-map 
+      *ngIf="mapOptions"
+      [center]="center"
+      [zoom]="zoom"
+      [options]="mapOptions"
+      (mapClick)="onMapClick($event)"
+      width="100%"
+      height="400px"
+      [class.map-loaded]="isMapLoaded">
+      
+      <!-- Kullanıcı konumu marker -->
+      <map-marker
+        *ngIf="userLocationPosition && userLocationMarkerOptions"
+        [position]="userLocationPosition"
+        [options]="userLocationMarkerOptions">
+        
+        <map-info-window>
+          <div>{{ userLocationInfoContent }}</div>
+        </map-info-window>
+      </map-marker>
+      
+      <!-- Seçilen konum marker -->
+      <map-marker
+        *ngIf="selectedLocationPosition && selectedLocationMarkerOptions"
+        [position]="selectedLocationPosition"
+        [options]="selectedLocationMarkerOptions">
+        
+        <map-info-window>
+          <div>{{ selectedLocationInfoContent }}</div>
+        </map-info-window>
+      </map-marker>
+      
+    </google-map>
+  </div>
 
   <!-- Kontrol butonları -->
   <div class="map-controls">
@@ -47,4 +87,25 @@
       Mavi nokta mevcut konumunuzu, yeşil işaretçi ise seçtiğiniz konumu gösterir.
     </small>
   </div>
+
+  <!-- Debug Bilgisi (geçici) -->
+  <div style="background: yellow; padding: 5px; margin: 5px;" *ngIf="selectedLocationPosition">
+    DEBUG: selectedLocationPosition = {{ selectedLocationPosition | json }}
+    <br>
+    selectedLocation = {{ selectedLocation | json }}
+  </div>
+</div>
+
+<div style="background: yellow; padding: 10px; margin: 10px; border: 2px solid red;">
+  <h4>🔍 DEBUG BİLGİLERİ:</h4>
+  <p><strong>selectedLocation:</strong> {{ selectedLocation | json }}</p>
+  <p><strong>selectedLocationPosition:</strong> {{ selectedLocationPosition | json }}</p>
+  <p><strong>userLocationPosition:</strong> {{ userLocationPosition | json }}</p>
+  <p><strong>isMapLoaded:</strong> {{ isMapLoaded }}</p>
+  <p><strong>mapOptions:</strong> {{ mapOptions ? 'MEVCUT' : 'NULL' }}</p>
+  <p><strong>selectedLocationMarkerOptions:</strong> {{ selectedLocationMarkerOptions ? 'MEVCUT' : 'NULL' }}</p>
+  
+  <button (click)="debugMarkers()" style="background: red; color: white; padding: 5px;">
+    🔍 Debug Markers
+  </button>
 </div>

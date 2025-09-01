@@ -139,25 +139,7 @@
     </div>
   </div>
 
-  <!-- Konum Bilgisi Özeti -->
-  <div class="location-summary" *ngIf="formGroup.get('latitude')?.value && formGroup.get('longitude')?.value">
-    <h4 class="summary-title">📍 Seçilen Konum Özeti</h4>
-    
-    <div class="location-actions">
-      <button 
-        type="button" 
-        class="btn btn-outline-primary btn-sm"
-        (click)="openInGoogleMaps()">
-        🗺️ Google Maps'te Aç
-      </button>
-      <button 
-        type="button" 
-        class="btn btn-outline-secondary btn-sm"
-        (click)="copyCoordinates()">
-        📋 Koordinatları Kopyala
-      </button>
-    </div>
-  </div>
+  
 
   <!-- Son Kontrol Uyarısı -->
   <div class="final-check-alert">

@@ -1,5 +1,7 @@
 import { Component, OnInit, OnDestroy, Output, EventEmitter, Input, AfterViewInit, ViewChild } from '@angular/core';
 import { GoogleMap } from '@angular/google-maps';
+import { ConfirmDialogService } from '../../services/confirm-dialog.service';
+import { ToastrService } from '../../services/toastr.service';
 
 export interface LocationCoordinates {
   latitude: number;
@@ -47,6 +49,8 @@ export class LocationPickerComponent implements OnInit, AfterViewInit, OnDestroy
   userLocationInfoContent = 'Mevcut Konumunuz';
   selectedLocationInfoContent = '';
 
+  constructor(private confirmDialog: ConfirmDialogService,private toastrService: ToastrService)
+  {}
   ngOnInit(): void {
     // Google Maps API'sinin tam olarak yüklenmesini bekle
     this.waitForGoogleMapsAPI().then(() => {
@@ -277,16 +281,32 @@ export class LocationPickerComponent implements OnInit, AfterViewInit, OnDestroy
     this.selectedLocation = { latitude: lat, longitude: lng };
     
     // Event emit et
-    this.locationSelected.emit(this.selectedLocation);
 
     console.log('✅ Konum seçildi:', this.selectedLocation);
   }
 
   confirmLocation(): void {
-    if (this.selectedLocation) {
-      this.locationConfirmed.emit(this.selectedLocation);
-      console.log('✅ Konum onaylandı:', this.selectedLocation);
-    }
+    this.confirmDialog.openDialog({
+      title: 'Konum Onay',
+      message: `Konum bilgisi müşterilerin otoparkınızı bulması için kritik öneme sahiptir. Otopark Konum bilgisinin doğru olduğuna emin misiniz ?`,
+      confirmText: 'Evet',
+      cancelText: 'Hayır'
+    }).subscribe(result => {
+      if (result) {
+        if (this.selectedLocation) {
+        this.locationConfirmed.emit(this.selectedLocation);
+        console.log('✅ Konum onaylandı:', this.selectedLocation);
+        return;
+      }else{ 
+        this.toastrService.error("Konum onaylanamadı lütfen tekrar deneyin","Bir sorunla karşılaştık!")
+      }
+
+      } else {
+        console.log('İşlem iptal edildi.');
+      }
+    });
+
+    
   }
 
   clearLocation(): void {
@@ -294,11 +314,15 @@ export class LocationPickerComponent implements OnInit, AfterViewInit, OnDestroy
     this.selectedLocationPosition = undefined;
     this.selectedLocationInfoContent = '';
     this.selectedLocation = undefined;
+    this.locationConfirmed.emit(this.selectedLocation);
+    this.locationSelected.emit(this.selectedLocation);
+
     
-    console.log('🗑️ Seçili konum temizlendi');
+    
+    this.toastrService.info('Seçili konum temizlendi', 'Konum Temizlendi');
   }
 
-  getCurrentUserLocation(): void {
+  /*getCurrentUserLocation(): void {
     if (this.userLocation) {
       // Kullanıcı konumunu seçili konum yap
       this.selectedLocation = { ...this.userLocation };
@@ -316,15 +340,13 @@ export class LocationPickerComponent implements OnInit, AfterViewInit, OnDestroy
       this.center = { lat: this.userLocation.latitude, lng: this.userLocation.longitude };
       this.zoom = this.initialZoom;
       
-      // Event emit et
-      this.locationSelected.emit(this.selectedLocation);
       
       console.log('📍 Mevcut konum seçildi:', this.selectedLocation);
     } else {
       // Kullanıcı konumu yoksa tekrar al
       this.getUserLocation();
     }
-  }
+  }*/
 
   // External update metodu
   updateSelectedLocationInfo(lat: number, lng: number): void {

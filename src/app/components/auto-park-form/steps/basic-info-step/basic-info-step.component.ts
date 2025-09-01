@@ -205,27 +205,71 @@ export class BasicInfoStepComponent implements OnInit, OnChanges, AfterViewInit 
   onLocationSelected(event: any): void {
     console.log('📍 BasicInfoStep: Yeni konum seçildi:', event);
     
-    // Form'u güncelle
-    this.updateLocationInForm(event);
-    
-    // Parent component'e bildir
-    this.locationSelected.emit(event);
+    // ✅ DÜZELTME: undefined/null kontrolü ekle
+    if (event && event.latitude && event.longitude) {
+      // Form'u güncelle
+      this.updateLocationInForm(event);
+      
+      // Parent component'e bildir
+      this.locationSelected.emit(event);
+    } else {
+      console.log('📍 BasicInfoStep: Konum seçimi temizlendi veya geçersiz:', event);
+      
+      // Form'u temizle
+      this.clearLocationInForm();
+      
+      // Parent component'e bildir
+      this.locationSelected.emit(null);
+    }
   }
 
   onLocationConfirmed(event: any): void {
     console.log('📍 BasicInfoStep: Konum onaylandı:', event);
     
-    // Form'u güncelle
-    this.updateLocationInForm(event);
-    
-    // Parent component'e bildir
-    this.locationConfirmed.emit(event);
+    // ✅ DÜZELTME: undefined/null kontrolü ekle
+    if (event && event.latitude && event.longitude) {
+      // Form'u güncelle
+      this.updateLocationInForm(event);
+      
+      // Parent component'e bildir
+      this.locationConfirmed.emit(event);
+    } else {
+      console.log('📍 BasicInfoStep: Konum onayı temizlendi veya geçersiz:', event);
+      
+      // Form'u temizle
+      this.clearLocationInForm();
+      
+      // Parent component'e bildir
+      this.locationConfirmed.emit(null);
+    }
   }
 
   onLocationError(event: any): void {
     console.error('📍 BasicInfoStep: Konum hatası:', event);
     this.locationError.emit(event);
   }
+
+  private clearLocationInForm(): void {
+    console.log('🗑️ BasicInfoStep: Form konum verileri temizleniyor...');
+    
+    // Form kontrollerini temizle
+    this.formGroup.patchValue({
+      latitude: '',
+      longitude: ''
+    }, { emitEvent: false }); // Sonsuz loop'u önlemek için
+
+    // Form kontrollerini pristine ve untouched yap
+    this.formGroup.get('latitude')?.markAsUntouched();
+    this.formGroup.get('latitude')?.markAsPristine();
+    this.formGroup.get('longitude')?.markAsUntouched();
+    this.formGroup.get('longitude')?.markAsPristine();
+    
+    console.log('🗑️ BasicInfoStep: Form temizlendi:', {
+      lat: this.formGroup.get('latitude')?.value,
+      lng: this.formGroup.get('longitude')?.value
+    });
+  }
+
 
   private updateLocationInForm(coordinates: any): void {
     if (coordinates && coordinates.latitude && coordinates.longitude) {

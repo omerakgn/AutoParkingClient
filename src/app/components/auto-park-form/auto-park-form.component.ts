@@ -16,6 +16,7 @@ import { LocationPickerComponent } from '../location-picker/location-picker.comp
 import { ChangeDetectorRef } from '@angular/core';
 import { ConfirmDialogService } from '../../services/confirm-dialog.service';
 import { BasicInfoStepComponent } from './steps/basic-info-step/basic-info-step.component';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 export const PARKING_SPOT_TYPE_LABELS: Record<ParkingSpotType, string> = {
   [ParkingSpotType.Standard]: 'Standart',
@@ -74,7 +75,8 @@ export class AutoParkFormComponent implements OnInit {
     private router: Router,
     private toastrService: ToastrService,
     private cdr: ChangeDetectorRef,
-    private confirmService: ConfirmDialogService
+    private confirmService: ConfirmDialogService,
+    private spinner: NgxSpinnerService
   ) {
     this.autoParkForm = this.createForm();
   }
@@ -703,22 +705,17 @@ private validateAllSpotTypesHavePricing(): boolean {
       return false;
     }
     
-    if (!latValue) {
-      this.toastrService.error('Lütfen haritadan konum seçiniz (Enlem)', 'Konum Gerekli');
+    if (!latValue && latValue) {
+      this.toastrService.error('Lütfen haritadan konum seçiniz', 'Konum Gerekli');
       latControl?.setErrors({ required: true });
       latControl?.markAsTouched();
       return false;
     }
     
-    if (!lngValue) {
-      this.toastrService.error('Lütfen haritadan konum seçiniz (Boylam)', 'Konum Gerekli');
-      lngControl?.setErrors({ required: true });
-      lngControl?.markAsTouched();
-      return false;
-    }
+ 
     
     if (!this.isValidCoordinates(latValue, lngValue)) {
-      this.toastrService.error('Seçilen koordinatlar geçerli değil', 'Konum Hatası');
+      this.toastrService.error('Geçerli bir konum bilgisi gerekmektedir', 'Konum Hatası');
       return false;
     }
     
@@ -855,7 +852,7 @@ private validateAllSpotTypesHavePricing(): boolean {
   phoneNumberValidator(control: AbstractControl): ValidationErrors | null {
     if (!control.value) return null;
     
-    const phoneRegex = /^(\+90|0)?[5][0-9]{9}$/;
+    const phoneRegex = /^[5][0-9]{9}$/;
     if (!phoneRegex.test(control.value)) {
       return { invalidPhone: true };
     }
@@ -1472,12 +1469,12 @@ private validateAllSpotTypesHavePricing(): boolean {
     const totalSpots = this.infoForm.get('totalSpots')?.value;
     
     if (!totalSpots || totalSpots <= 0) {
-      alert('Lütfen önce toplam alan sayısını giriniz.');
+      this.toastrService.error("Lütfen önce toplam alan sayısını giriniz.","Hata");
       return;
     }
     
     if (totalSpots > 1000) {
-      alert('Maksimum 1000 park alanı oluşturulabilir.');
+       this.toastrService.error("Maksimum 1000 park alanı oluşturulabilir.","Hata");
       return;
     }
 
@@ -1723,6 +1720,7 @@ private validateAllSpotTypesHavePricing(): boolean {
     if (this.autoParkForm.valid) {
       this.isLoading = true;
       
+      this.spinner.show();
       const formData = this.prepareCompleteFormData();
       const hasFiles = this.hasWorkerFiles();
       
@@ -1730,9 +1728,11 @@ private validateAllSpotTypesHavePricing(): boolean {
       this.completeAutoParkService.createCompleteAutoPark(multipartFormData).subscribe({
         next: (response) => {
           this.handleSuccess(response);
+          
         },
         error: (error) => {
           this.handleError(error);
+          this.spinner.hide();
         }
       });
     } else {

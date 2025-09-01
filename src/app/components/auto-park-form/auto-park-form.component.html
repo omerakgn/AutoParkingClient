@@ -1,4 +1,13 @@
 <!-- auto-park-form.component.html - BOOTSTRAP MODAL UYUMLU VERSİYON -->
+<ngx-spinner 
+  [bdColor]="'rgba(0,0,0,0.6)'" 
+  size="medium" 
+  [color]="'var(--bg-primary)'" 
+  type="ball-scale-multiple">
+  <p [style.color]="'var(--text-primary)'" [style.fontSize]="'16px'" [style.marginTop]="'10px'">
+    İşlem yapılıyor...
+  </p>
+</ngx-spinner>
 
 <div class="form-container" [formGroup]="autoParkForm">
 

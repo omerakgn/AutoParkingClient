@@ -228,10 +228,130 @@
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgb(37, 99, 235)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
 }
 
+/* ✅ Navbar Right Controls */
+.navbar-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* ✅ Theme Switch Styles - Çerçevesiz */
+.theme-switch-item {
+    display: flex;
+    align-items: center;
+}
+
+.theme-toggle-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem;
+    background: transparent;
+    border: none;
+    transition: none;
+    position: relative;
+}
+
+.theme-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.theme-icon {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+}
+
+/* Switch Styles */
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 3rem;
+    height: 1.5rem;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.theme-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    transition: all 0.3s ease;
+    border-radius: 1rem;
+}
+
+.theme-slider:before {
+    position: absolute;
+    content: "";
+    height: 1rem;
+    width: 1rem;
+    left: 2px;
+    bottom: 2px;
+    background: var(--accent-color);
+    transition: all 0.3s ease;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Checked State */
+input:checked + .theme-slider {
+    background: var(--accent-color);
+    border-color: var(--accent-hover);
+}
+
+input:checked + .theme-slider:before {
+    transform: translateX(1.5rem);
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Focus State */
+input:focus + .theme-slider {
+    box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+/* Icon Animation - Sadece tıklama animasyonu */
+.theme-toggle-container:has(input:checked) .fa-moon {
+    color: var(--accent-color);
+    transform: scale(1.1);
+}
+
+.theme-toggle-container:has(input:not(:checked)) .fa-sun {
+    color: var(--warning-color);
+    transform: scale(1.1);
+}
+
 /* Mobile Styles */
 @media (max-width: 991px) {
     .modern-navbar {
         padding: 1rem !important;
+    }
+
+    /* Container basit flex düzeni */
+    .container-fluid {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    /* Sağ kontroller mobilde */
+    .navbar-right-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
     }
 
     .navbar-collapse {
@@ -243,6 +363,7 @@
         margin-top: 1rem !important;
         box-shadow: var(--shadow-lg) !important;
         border: 1px solid var(--border-color) !important;
+        width: 100%;
     }
 
     .nav-link {
@@ -272,6 +393,69 @@
     }
 }
 
+/* Desktop'ta tema switch navbar nav'da olacak */
+@media (min-width: 992px) {
+    /* Desktop'ta tema switch'i navbar-nav'a taşı */
+    .navbar-right-controls .theme-switch-item {
+        display: none;
+    }
+    
+    /* Desktop'ta tema switch navbar-nav'ın başında olacak */
+    .navbar-nav {
+        position: relative;
+    }
+    
+    .navbar-nav::before {
+        content: '';
+        display: flex;
+        align-items: center;
+        margin-right: 1rem;
+    }
+    
+    /* Desktop tema switch */
+    .navbar-collapse .navbar-nav {
+        display: flex;
+        align-items: center;
+    }
+    
+    .navbar-collapse .navbar-nav::before {
+        content: '';
+        order: -1;
+        margin-right: 1rem;
+    }
+}
+
+/* Çok küçük ekranlar için */
+@media (max-width: 576px) {
+    .theme-toggle-container {
+        gap: 0.5rem;
+        padding: 0.5rem;
+    }
+    
+    .theme-label {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+    
+    .theme-icon {
+        font-size: 0.875rem;
+    }
+    
+    .theme-switch {
+        width: 3rem;
+        height: 1.5rem;
+    }
+    
+    .theme-slider:before {
+        height: 1rem;
+        width: 1rem;
+    }
+    
+    input:checked + .theme-slider:before {
+        transform: translateX(1.5rem);
+    }
+}
+
 /* Animations */
 @keyframes slideDown {
     from {
@@ -284,200 +468,38 @@
     }
 }
 
+@keyframes themeSwitch {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.theme-toggle-container:active {
+    animation: themeSwitch 0.2s ease;
+}
+
 /* Container Adjustments */
 .container-fluid {
     max-width: 1440px !important;
     margin: 0 auto !important;
 }
-/* navbar.component.css - Mevcut CSS'inizin altına ekleyin */
-
-/* ✅ Theme Switch Styles */
-.theme-switch-item {
-  display: flex;
-  align-items: center;
-  margin: 0 0.5rem;
-}
-
-.theme-toggle-container {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem;
-  border-radius: var(--radius-md);
-  background: var(--accent-light);
-  border: 1px solid var(--border-color);
-  transition: all 0.3s ease;
-}
-
-.theme-toggle-container:hover {
-  background: rgba(59, 130, 246, 0.2);
-  border-color: var(--accent-color);
-  box-shadow: var(--shadow-sm);
-}
-
-.theme-label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.theme-icon {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  transition: all 0.3s ease;
-}
-
-/* Switch Styles */
-.theme-switch {
-  position: relative;
-  display: inline-block;
-  width: 3rem;
-  height: 1.5rem;
-}
-
-.theme-switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.theme-slider {
-  position: absolute;
-  cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--bg-secondary);
-  border: 2px solid var(--border-color);
-  transition: all 0.3s ease;
-  border-radius: 1rem;
-}
-
-.theme-slider:before {
-  position: absolute;
-  content: "";
-  height: 1rem;
-  width: 1rem;
-  left: 2px;
-  bottom: 2px;
-  background: var(--accent-color);
-  transition: all 0.3s ease;
-  border-radius: 50%;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-}
-
-/* Checked State */
-input:checked + .theme-slider {
-  background: var(--accent-color);
-  border-color: var(--accent-hover);
-}
-
-input:checked + .theme-slider:before {
-  transform: translateX(1.5rem);
-  background: white;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-}
-
-/* Focus State */
-input:focus + .theme-slider {
-  box-shadow: 0 0 0 3px var(--accent-light);
-}
-
-/* Icon Animation */
-.theme-toggle-container:has(input:checked) .fa-moon {
-  color: var(--accent-color);
-  transform: scale(1.1);
-}
-
-.theme-toggle-container:has(input:not(:checked)) .fa-sun {
-  color: var(--warning-color);
-  transform: scale(1.1);
-}
-
-/* Responsive */
-@media (max-width: 991px) {
-  .theme-switch-item {
-    order: -1;
-    margin: 0.5rem 0;
-    justify-content: center;
-  }
-  
-  .theme-toggle-container {
-    background: var(--bg-primary);
-    padding: 0.75rem;
-    border-radius: var(--radius-lg);
-  }
-}
-
-@media (max-width: 576px) {
-  .theme-toggle-container {
-    gap: 0.75rem;
-    padding: 1rem;
-  }
-  
-  .theme-label {
-    width: 2rem;
-    height: 2rem;
-  }
-  
-  .theme-icon {
-    font-size: 1rem;
-  }
-  
-  .theme-switch {
-    width: 3.5rem;
-    height: 2rem;
-  }
-  
-  .theme-slider:before {
-    height: 1.5rem;
-    width: 1.5rem;
-  }
-  
-  input:checked + .theme-slider:before {
-    transform: translateX(1.5rem);
-  }
-}
-
-/* Animation Enhancement */
-@keyframes themeSwitch {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-  100% { transform: scale(1); }
-}
-
-.theme-toggle-container:active {
-  animation: themeSwitch 0.2s ease;
-}
 
 /* Accessibility */
 .theme-switch input:focus-visible + .theme-slider {
-  outline: 2px solid var(--accent-color);
-  outline-offset: 2px;
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
 }
 
-/* Tooltip - Optional */
-.theme-toggle-container::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  bottom: -2.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--bg-tertiary);
-  color: var(--text-primary);
-  padding: 0.5rem 0.75rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.75rem;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-  z-index: 1000;
+/* Tooltip kaldırıldı - hover efekti istenmiyor */
+/* Mobilde tema switch hamburger soluna */
+.theme-switch-mobile {
+  margin-right: 0.75rem;
+  display: flex;
+  align-items: center;
 }
 
-.theme-toggle-container:hover::after {
-  opacity: 1;
+@media (min-width: 992px) {
+  .theme-switch-mobile {
+    display: none; /* desktop'ta gizle */
+  }
 }

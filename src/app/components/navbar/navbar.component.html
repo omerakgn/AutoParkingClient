@@ -1,38 +1,83 @@
-<!-- Güncellenmiş Modern Navbar -->
 <nav class="navbar navbar-expand-lg modern-navbar">
-    <div class="container-fluid">
-      <a class="navbar-brand" routerLink="">
-        <i><img src="../../../assets/cardImgBlue.png" style="width: 30px;"> <img></i>
-        <h2>BeePark</h2>
-      </a>
-      
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      
-      <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-        
-            <li class="nav-item" *ngIf="authService.isAuthenticated">
-              <a class="nav-link active" routerLink="autopark">
+  <div class="container-fluid">
+    
+    <!-- Brand -->
+    <a class="navbar-brand" routerLink="" (click)="onNavLinkClick()">
+      <i><img src="../../../assets/cardImgBlue.png" style="width: 30px;"></i>
+      <h2>BeePark</h2>
+    </a>
+
+    <!-- ✅ Tema switch mobilde hamburgerin solunda olacak -->
+    <div class="theme-switch-mobile d-lg-none">
+      <div class="theme-toggle-container">
+        <span class="theme-label">
+          <i class="fas fa-sun theme-icon" [class.active]="!isDark"></i>
+        </span>
+        <label class="theme-switch">
+          <input 
+            type="checkbox" 
+            [(ngModel)]="isDark"
+            (change)="onThemeToggle()"
+            aria-label="Koyu tema açık/kapalı"
+          >
+          <span class="theme-slider"></span>
+        </label>
+        <span class="theme-label">
+          <i class="fas fa-moon theme-icon" [class.active]="isDark"></i>
+        </span>
+      </div>
+    </div>
+
+    <!-- Hamburger Menu -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" 
+            aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapse Content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent" #navbarCollapse>
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+        <!-- ✅ Desktop için tema switch -->
+        <li class="nav-item theme-switch-item d-none d-lg-flex">
+          <!-- Aynı içerik buraya da kalabilir -->
+          <div class="theme-toggle-container">
+            <span class="theme-label">
+              <i class="fas fa-sun theme-icon" [class.active]="!isDark"></i>
+            </span>
+            <label class="theme-switch">
+              <input 
+                type="checkbox" 
+                [(ngModel)]="isDark"
+                (change)="onThemeToggle()"
+                aria-label="Koyu tema açık/kapalı"
+              >
+              <span class="theme-slider"></span>
+            </label>
+            <span class="theme-label">
+              <i class="fas fa-moon theme-icon" [class.active]="isDark"></i>
+            </span>
+          </div>
+        </li>
+
+            <li class="nav-item" *ngIf="authService.isAuthenticated" (click)="onNavLinkClick()">
+              <a class="nav-link " routerLink="autopark">
                 <i class="fas fa-parking nav-icon"></i>
                 Otoparklar
               </a>
             </li>
             
-           
-            
-            
-            <li class="nav-item dropdown" *ngIf="!authService.isAuthenticated">
+            <li class="nav-item dropdown" *ngIf="!authService.isAuthenticated" >
               <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="fas fa-sign-in-alt nav-icon"></i>
                 Giriş Yap
               </a>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item" routerLink="login">
+                <li><a class="dropdown-item" routerLink="login" (click)="onNavLinkClick()">
                   <i class="fas fa-user me-2"></i>Giriş Yap
                 </a></li>
-                <li><a class="dropdown-item" routerLink="userregister">
+                <li><a class="dropdown-item" routerLink="userregister" (click)="onNavLinkClick()">
                   <i class="fas fa-user-plus me-2"></i>Kayıt Ol
                 </a></li>
               </ul>
@@ -44,7 +89,7 @@
                 Hesabım
               </a>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item disabled" routerLink="">
+                <li><a class="dropdown-item disabled" routerLink="" (click)="onNavLinkClick()">
                   <i class="fas fa-user-edit me-2"></i>Profil
                 </a></li>
                 <li><a class="dropdown-item" style="cursor:pointer" (click)="signOut()">
@@ -52,28 +97,11 @@
                 </a></li>
               </ul>
             </li>
-             <!-- ✅ Tema Switch Ekleyin -->
-            <li class="nav-item theme-switch-item">
-              <div class="theme-toggle-container" [attr.data-tooltip]="isDark ? 'Açık temaya geç' : 'Koyu temaya geç'">
-                <span class="theme-label">
-                  <i class="fas fa-sun theme-icon" [class.active]="!isDark"></i>
-                </span>
-                <label class="theme-switch">
-                  <input 
-                    type="checkbox" 
-                    [(ngModel)]="isDark"
-                    (change)="onThemeToggle()"
-                    aria-label="Koyu tema açık/kapalı"
-                  >
-                  <span class="theme-slider"></span>
-                </label>
-                <span class="theme-label">
-                  <i class="fas fa-moon theme-icon" [class.active]="isDark"></i>
-                </span>
-              </div>
-            </li>
          
         </ul>
       </div>
     </div>
 </nav>
+
+
+

@@ -39,7 +39,7 @@ export class UserRegisterComponent implements OnInit {
       businessName: ['', [Validators.required, Validators.minLength(2)]],
       name: ['', [Validators.required, Validators.minLength(2)]],
       surname: ['', [Validators.required, Validators.minLength(2)]],
-      phonenumber: ['', [Validators.required, Validators.pattern(/^[0-9]{11}$/)]],
+      phonenumber: ['', [Validators.required, Validators.pattern(/^[0-9]{10}$/)]],
       email: ['', [Validators.required, Validators.email]],
     });
   }

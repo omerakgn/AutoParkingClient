@@ -1,4 +1,3 @@
-<!-- photo-upload.component.html - BOOTSTRAP MODAL İLE GÜNCELLENMİŞ -->
 <app-bootstrap-modal 
   modalId="imagePreviewModal"
   [title]="'Fotoğraf Önizleme'"
@@ -7,46 +6,46 @@
   [scrollable]="false"
   [showFooter]="true"
   [headerIcon]="'🖼️'"
+  [centered]="true"
   (modalClosed)="closeImageModal()"
   (backdropClicked)="closeImageModalWithConfirmation()">
   
   <!-- Modal Content -->
-  <div *ngIf="selectedImage && selectedImageIndex !== null">
-    <div class="modal-image-container text-center">
+  <div *ngIf="selectedImage && selectedImageIndex !== null" class="h-100 d-flex flex-column">
+    <!-- Image Container - Flexbox ile ortalama -->
+    <div class="modal-image-container d-flex flex-column align-items-center justify-content-center flex-grow-1">
       <img [src]="selectedImage.url" 
            [alt]="selectedImage.name"
            class="img-fluid rounded shadow"
-           style="max-height: 70vh; width: auto;">
+           style="max-height: 60vh; max-width: 100%; width: auto; height: auto; object-fit: contain;">
       
-      <!-- Image Info -->
-      <div class="image-info mt-3">
-        <div class="row text-start">
-          <div class="col-md-6">
-            <div class="info-item">
-              <strong>Dosya Adı:</strong>
-              <span class="ms-2">{{ selectedImage.name }}</span>
+      <!-- Image Info - Responsive grid -->
+      <div class="image-info mt-3 w-100" style="max-width: 600px;">
+        <div class="row g-2 text-start">
+          <div class="col-12 col-md-6">
+            <div class="info-item d-flex align-items-start">
+              <strong class="me-2 text-nowrap">Dosya Adı:</strong>
+              <span class="text-break">{{ selectedImage.name }}</span>
             </div>
           </div>
-          <div class="col-md-6">
-            <div class="info-item">
-              <strong>Boyut:</strong>
-              <span class="ms-2">{{ getPhotoSizeFormatted(selectedImage.size) }}</span>
+          <div class="col-12 col-md-6">
+            <div class="info-item d-flex align-items-center">
+              <strong class="me-2 text-nowrap">Boyut:</strong>
+              <span>{{ getPhotoSizeFormatted(selectedImage.size) }}</span>
             </div>
           </div>
-          <div class="col-md-6 mt-2">
-            <div class="info-item">
-              <strong>Format:</strong>
-              <span class="ms-2">{{ selectedImage.type }}</span>
+          <div class="col-12 col-md-6">
+            <div class="info-item d-flex align-items-center">
+              <strong class="me-2 text-nowrap">Format:</strong>
+              <span>{{ selectedImage.type }}</span>
             </div>
           </div>
-          <div class="col-md-6 mt-2">
-            <div class="info-item">
-              <strong>Durum:</strong>
-              <span class="ms-2">
-                <span class="badge" 
-                      [ngClass]="selectedImage.isMain ? 'bg-warning' : 'bg-secondary'">
-                  {{ selectedImage.isMain ? '👑 Vitrin Fotoğrafı' : 'Normal Fotoğraf' }}
-                </span>
+          <div class="col-12 col-md-6">
+            <div class="info-item d-flex align-items-center">
+              <strong class="me-2 text-nowrap">Durum:</strong>
+              <span class="badge" 
+                    [ngClass]="selectedImage.isMain ? 'bg-warning text-dark' : 'bg-secondary'">
+                {{ selectedImage.isMain ? '👑 Vitrin Fotoğrafı' : 'Normal Fotoğraf' }}
               </span>
             </div>
           </div>
@@ -55,26 +54,26 @@
     </div>
   </div>
 
-  <!-- Modal Footer Content -->
+  <!-- Modal Footer Content - Responsive button layout -->
   <div slot="footer" class="d-flex justify-content-between w-100 flex-wrap gap-2">
     <!-- Sol taraf - Sil butonu -->
-    <div class="flex-shrink-0">
+    <div class="flex-shrink-0 order-2 order-md-1">
       <button type="button" 
               class="btn btn-outline-danger"
               *ngIf="selectedImageIndex !== null"
               (click)="confirmRemoveImage(selectedImageIndex!)">
         <i class="fas fa-trash-alt me-1"></i>
-        Sil
+        <span class="d-none d-sm-inline">Sil</span>
       </button>
     </div>
     
     <!-- Sağ taraf - Action butonları -->
-    <div class="d-flex gap-2 flex-shrink-0">
+    <div class="d-flex gap-2 flex-shrink-0 order-1 order-md-2">
       <button type="button" 
-              class="btn btn-outline-light"
+              class="btn btn-outline-secondary"
               (click)="closeImageModal()">
         <i class="fas fa-times me-1"></i>
-        Kapat
+        <span class="d-none d-sm-inline">Kapat</span>
       </button>
       
       <button type="button" 
@@ -82,14 +81,14 @@
               *ngIf="selectedImage && !selectedImage.isMain"
               (click)="setAsMainPhoto(selectedImageIndex!); closeImageModal()">
         <i class="fas fa-crown me-1"></i>
-        Vitrin Yap
+        <span class="d-none d-sm-inline">Vitrin Yap</span>
       </button>
       
       <button type="button" 
               class="btn btn-outline-info"
               (click)="downloadImage(selectedImage)">
         <i class="fas fa-download me-1"></i>
-        İndir
+        <span class="d-none d-sm-inline">İndir</span>
       </button>
     </div>
   </div>

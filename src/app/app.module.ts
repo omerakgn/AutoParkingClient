@@ -105,7 +105,7 @@ const firebaseConfig = {
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
     AutoParkService,
-    {provide: "baseUrl", useValue:"https://localhost:7273/api/v1", multi: true, },
+    {provide: "baseUrl", useValue:"http://localhost:7273/api/v1", multi: true, },
     
   ],
   bootstrap: [AppComponent]

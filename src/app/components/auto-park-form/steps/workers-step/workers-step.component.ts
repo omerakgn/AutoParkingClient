@@ -82,4 +82,34 @@ export class WorkersStepComponent implements OnInit, OnDestroy {
       this.onRemoveWorker(0);
     }
   }
+    // workers-step.component.ts
+  hasExistingDocument(index: number): boolean {
+    const workerForm = this.getWorkerFormGroup(index);
+    
+    return !!(workerForm.get('existingDocumentUrl'));
+  }
+  getExistingDocument(index:number) {
+  const workerForm = this.getWorkerFormGroup(index);
+  const docData = workerForm.get('existingDocumentUrl')?.value;
+  return docData?.File
+  this.onFileSelected = docData;
+  }
+
+  getExistingDocumentName(index: number): string {
+  const workerForm = this.getWorkerFormGroup(index);
+  const docData = workerForm.get('existingDocumentUrl')?.value;
+  return docData?.originalFileName || docData?.fileName || 'Mevcut Belge';
+  }
+
+  getExistingDocumentUrl(index: number): string {
+    const workerForm = this.getWorkerFormGroup(index);
+    const docData = workerForm.get('existingDocumentUrl')?.value;
+    return docData?.downloadUrl || ''; 
+  }
+ 
+
+  hasNewDocument(index: number): boolean {
+    const workerForm = this.getWorkerFormGroup(index);
+    return !!(workerForm.get('documentFile')?.value);
+  }
 }

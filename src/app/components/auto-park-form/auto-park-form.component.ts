@@ -10,7 +10,7 @@ import { Pricing } from '../../models/pricing';
 import { CompleteAutoParkRequest } from '../../models/requests/complete-autopark-request.model';
 import { CreateWorkerRequest } from '../../models/requests/create-worker-request.model';
 import { ParkingSpotType } from '../../enums/parkingspottype';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from '../../services/toastr.service';
 import { LocationPickerComponent } from '../location-picker/location-picker.component';
 import { ChangeDetectorRef } from '@angular/core';
@@ -47,6 +47,10 @@ export class AutoParkFormComponent implements OnInit {
   selectedParkingLotImages: File[] = [];
   photos: any[] = [];
 
+  autoParkId: string | null = null;
+  isEditMode = false;
+  originalAutoParkData: any = null;
+
   ParkingSpotType = ParkingSpotType;
   PARKING_SPOT_TYPE_LABELS = PARKING_SPOT_TYPE_LABELS;
   parkingSpotTypes = [
@@ -73,6 +77,7 @@ export class AutoParkFormComponent implements OnInit {
     private autoParkService: AutoParkService,
     private completeAutoParkService: CompleteAutoParkService,
     private router: Router,
+    private route: ActivatedRoute,
     private toastrService: ToastrService,
     private cdr: ChangeDetectorRef,
     private confirmService: ConfirmDialogService,
@@ -83,6 +88,7 @@ export class AutoParkFormComponent implements OnInit {
 
   ngOnInit() {
     this.setupFormValidation();
+    this.checkRouteParams();
   }
 
   Math = Math;
@@ -444,29 +450,31 @@ export class AutoParkFormComponent implements OnInit {
     }
   }
 
-goToStep(step: number): void {
-  console.log('🚀 goToStep çağrıldı:', step);
-  
-  if (step >= 0 && step < this.totalSteps) {
-    if (step === 2 && this.isFreeParkingSelected()) {
-      return;
-    }
-    
-    if (this.canGoToStep(step)) {
-      this.currentStep = step;
-      this.scrollToTop();
+  goToStep(step: number): void {
+    if (step >= 0 && step < this.totalSteps) {
+      if (step === 2 && this.isFreeParkingSelected()) {
+        return;
+      }
       
-      // ✅ SADECE BU SATIRI EKLEYİN:
-      if (step === 0) {
-        setTimeout(() => {
-          if (this.basicInfoStepComponent) {
-            this.basicInfoStepComponent.checkAndRestoreLocationMarker();
-          }
-        }, 100);
+      if (this.canGoToStep(step)) {
+        this.currentStep = step;
+        this.scrollToTop();
+        
+        // Edit modunda step değiştiğinde veriyi yükle
+        if (this.isEditMode) {
+          this.loadStepData();
+        }
+        
+        if (step === 0) {
+          setTimeout(() => {
+            if (this.basicInfoStepComponent) {
+              this.basicInfoStepComponent.checkAndRestoreLocationMarker();
+            }
+          }, 100);
+        }
       }
     }
   }
-}
   canGoToStep(step: number): boolean {
     if (step <= this.currentStep) {
       return true;
@@ -531,6 +539,8 @@ goToStep(step: number): void {
       return false;
   }
 }
+
+
 private saveCurrentStepData(): void {
   console.log(`💾 Saving data for step ${this.currentStep}`);
   
@@ -870,6 +880,16 @@ private validateAllSpotTypesHavePricing(): boolean {
     
     return null;
   }
+  emailValidator(control: AbstractControl): ValidationErrors | null {
+  if (!control.value) return null;
+  
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  if (!emailRegex.test(control.value)) {
+    return { invalidEmail: true };
+  }
+  
+  return null;
+}
 
   // =============================================
   // VALIDATION HELPER METHODS
@@ -1160,6 +1180,7 @@ private validateAllSpotTypesHavePricing(): boolean {
       if (errors['invalidPhone']) return 'Geçerli bir telefon numarası giriniz';
       if (errors['invalidSpotNumber']) return 'Geçerli bir alan numarası giriniz';
       if (errors['pattern']) return 'Geçerli bir format giriniz';
+      if (errors['invalidEmail']) return 'Geçerli bir e-posta adresi giriniz';
     }
     
     return '';
@@ -1417,6 +1438,7 @@ private validateAllSpotTypesHavePricing(): boolean {
     const workerGroup = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]],
       surname: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]],
+      email: ['', [Validators.required, this.emailValidator]],
       phoneNumber: ['', [Validators.required, this.phoneNumberValidator]],
       documentFile: [null, Validators.required]
     });
@@ -1719,90 +1741,120 @@ private validateAllSpotTypesHavePricing(): boolean {
   onSubmit(): void {
     if (this.autoParkForm.valid) {
       this.isLoading = true;
-      
       this.spinner.show();
-      const formData = this.prepareCompleteFormData();
-      const hasFiles = this.hasWorkerFiles();
       
-      const multipartFormData = this.prepareFormData();
-      this.completeAutoParkService.createCompleteAutoPark(multipartFormData).subscribe({
-        next: (response) => {
-          this.handleSuccess(response);
-          
-        },
-        error: (error) => {
-          this.handleError(error);
-          this.spinner.hide();
-        }
-      });
+      if (this.isEditMode) {
+        // Update işlemi
+        const updateData = this.prepareFormData();
+        this.completeAutoParkService.updateCompleteAutoPark(this.autoParkId!, updateData).subscribe({
+          next: (response) => this.handleSuccess(response, 'Otopark Başarıyla Güncellendi'),
+          error: (error) => {
+            this.handleError(error);
+            this.spinner.hide();
+          }
+        });
+      } else {
+        // Create işlemi (mevcut kod)
+        const multipartFormData = this.prepareFormData();
+        this.completeAutoParkService.createCompleteAutoPark(multipartFormData).subscribe({
+          next: (response) => this.handleSuccess(response),
+          error: (error) => {
+            this.handleError(error);
+            this.spinner.hide();
+          }
+        });
+      }
     } else {
-
-      this.toastrService.error('Lütfen tüm gerekli alanları doldurun ve hataları düzeltin.',"Eksik Bilgi!");
+      this.toastrService.error('Lütfen tüm gerekli alanları doldurun ve hataları düzeltin.', "Eksik Bilgi!");
       this.markAllAsTouched();
       this.showValidationErrors();
     }
   }
 
   prepareFormData(): any {
-    console.log('🚀 prepareFormData: Worker pattern gibi basit gönderim');
+    console.log('🚀 prepareFormData: Edit mode için düzenlendi');
     console.log('🚀 selectedParkingLotImages:', this.selectedParkingLotImages.length, 'dosya');
+    console.log('🚀 existing photos:', this.photos.length, 'fotoğraf');
+    
+     const existingImages = this.photos
+    .filter(p => p.isExisting && p.id)
+    .map(img => ({
+      Id: img.id,
+      FileName: img.name,
+      DownloadUrl: img.url,
+      Order: img.order || 1,
+      IsMain: img.isMain || false
+    }));
+
+    const existingWorkerDocs = this.workers.controls
+    .map((control, index) => {
+      const existingDoc = control.get('existingDocumentUrl')?.value;
+      if (existingDoc) {
+        return {
+          workerIndex: index,
+          documentData: existingDoc
+        };
+      }
+      return null;
+    })
+    .filter(doc => doc !== null);
+
+    console.log('🚀 existing images to keep:', existingImages.length);
     
     const formValue = this.autoParkForm.value;
     const calculatedSpotCounts = this.calculateAvailableSpotsByType();
 
-    // AutoPark sadece info
-    const autopark = {
-      info: {
-        name: formValue.info.name,
-        address: formValue.info.address,
-        parkingFloors: parseInt(formValue.info.parkingFloors),
-        latitude: formValue.info.latitude ? formValue.info.latitude.toString() : '',
-        longitude: formValue.info.longitude ? formValue.info.longitude.toString() : '',
-        totalSpots: parseInt(formValue.info.totalSpots),
-        availableSpots: calculatedSpotCounts.totalAvailable,
-        
-        totalBicycleSpots: parseInt(formValue.info.totalBicycleSpots) || 0,
-        availableBicycleSpots: calculatedSpotCounts.bicycle,
-        totalMotorcycleSpots: parseInt(formValue.info.totalMotorcycleSpots) || 0,
-        availableMotorcycleSpots: calculatedSpotCounts.motorcycle,
-        totalTruckSpots: parseInt(formValue.info.totalTruckSpots) || 0,
-        availableTruckSpots: calculatedSpotCounts.truck,
-        totalCarSpots: parseInt(formValue.info.totalCarSpots) || 0,
-        availableCarSpots: calculatedSpotCounts.standard,
-        totalElectricCarSpots: parseInt(formValue.info.totalElectricCarSpots) || 0,
-        availableElectricCarSpots: calculatedSpotCounts.electric,
-        totalDisabledCarSpots: parseInt(formValue.info.totalDisabledCarSpots) || 0,
-        availableDisabledCarSpots: calculatedSpotCounts.disabled,
-        
-        isActive: formValue.info.isActive,
-        hasChargingStation: formValue.info.hasChargingStation,
-        hasCarWash: formValue.info.hasCarWash,
-        hasToilet: formValue.info.hasToilet,
-        hasDisabledSlot: formValue.info.hasDisabledSlot,
-        hasSecurity: formValue.info.hasSecurity,
-        hasMotorcycleSlot: formValue.info.hasMotorcycleSlot,
-        hasBicycleSlot: formValue.info.hasBicycleSlot,
-        hasMosque: formValue.info.hasMosque,
-        hasTruckSlot: formValue.info.hasTruckSlot,
-        isFree: formValue.info.isFree
-      }
-    };
+    const autoPark: AutoPark = {
+    info: {
+      name: formValue.info.name,
+      address: formValue.info.address,
+      parkingFloors: parseInt(formValue.info.parkingFloors),
+      latitude: formValue.info.latitude ? formValue.info.latitude.toString() : '',
+      longitude: formValue.info.longitude ? formValue.info.longitude.toString() : '',
+      totalSpots: parseInt(formValue.info.totalSpots),
+      availableSpots: calculatedSpotCounts.totalAvailable,
+      
+      totalBicycleSpots: parseInt(formValue.info.totalBicycleSpots) || 0,
+      availableBicycleSpots: calculatedSpotCounts.bicycle,
+      totalMotorcycleSpots: parseInt(formValue.info.totalMotorcycleSpots) || 0,
+      availableMotorcycleSpots: calculatedSpotCounts.motorcycle,
+      totalTruckSpots: parseInt(formValue.info.totalTruckSpots) || 0,
+      availableTruckSpots: calculatedSpotCounts.truck,
+      totalCarSpots: parseInt(formValue.info.totalCarSpots) || 0,
+      availableCarSpots: calculatedSpotCounts.standard,
+      totalElectricCarSpots: parseInt(formValue.info.totalElectricCarSpots) || 0,
+      availableElectricCarSpots: calculatedSpotCounts.electric,
+      totalDisabledCarSpots: parseInt(formValue.info.totalDisabledCarSpots) || 0,
+      availableDisabledCarSpots: calculatedSpotCounts.disabled,
+      
+      isActive: formValue.info.isActive,
+      hasChargingStation: formValue.info.hasChargingStation,
+      hasCarWash: formValue.info.hasCarWash,
+      hasToilet: formValue.info.hasToilet,
+      hasDisabledSlot: formValue.info.hasDisabledSlot,
+      hasSecurity: formValue.info.hasSecurity,
+      hasMotorcycleSlot: formValue.info.hasMotorcycleSlot,
+      hasBicycleSlot: formValue.info.hasBicycleSlot,
+      hasMosque: formValue.info.hasMosque,
+      hasTruckSlot: formValue.info.hasTruckSlot,
+      isFree: formValue.info.isFree
+    }
+    // ✅ images artık burada yok!
+  };
 
-    // Worker pattern gibi - her şey ayrı
     const completeFormData = {
-      autopark: autopark,                              // Sadece info
-      parkingLotImages: this.selectedParkingLotImages, // Worker gibi sadece dosyalar
+      autopark: autoPark,
+      parkingLotImages: this.selectedParkingLotImages, // Yeni yüklenen dosyalar
+      existingImageIds: existingImages, // Korunacak mevcut resim ID'leri
       pricing: formValue.pricing || [],
       workers: formValue.workers || [],
+      existingWorkerDocuments: existingWorkerDocs,
       parkingSpots: formValue.parkingSpots || []
     };
 
     console.log('🚀 Gönderilecek data:');
-    console.log('   📄 autopark:', !!completeFormData.autopark.info);
-    console.log('   📁 parkingLotImages:', completeFormData.parkingLotImages.length, 'dosya');
-    console.log('   📄 pricing:', completeFormData.pricing.length);
-    console.log('   📄 workers:', completeFormData.workers.length);
-    console.log('   📄 parkingSpots:', completeFormData.parkingSpots.length);
+    console.log('   📁 yeni resimler:', completeFormData.parkingLotImages.length);
+    console.log('   📁 mevcut resim ID\'leri:', completeFormData.existingImageIds);
     
     return completeFormData;
   }
@@ -1862,6 +1914,7 @@ prepareCompleteFormData(): CompleteAutoParkRequest {
   const workers: CreateWorkerRequest[] = (formValue.workers || []).map((w: any) => ({
     name: w.name,
     surname: w.surname,
+    email: w.email, 
     phoneNumber: w.phoneNumber,
     identityDocument: w.documentFile
   }));
@@ -1911,21 +1964,20 @@ prepareCompleteFormData(): CompleteAutoParkRequest {
     );
   }
 
-  private handleSuccess(response: any): void {
+  private handleSuccess(response: any, message: string = "Otopark Başarıyla Oluşturuldu"): void {
     this.isLoading = false;
-    this.toastrService.success("Otopark Başarıyla Oluşturuldu", "Başarılı");
+    this.spinner.hide();
+    this.toastrService.success(message, "Başarılı");
     
     if (response.data) {
-      console.log(`
-        Oluşturulan veriler:
-        - AutoPark ID: ${response.data.autoParkId}
-        - Fiyatlandırma sayısı: ${response.data.createdPricingCount}
-        - Çalışan sayısı: ${response.data.createdWorkerCount}
-        - Park alanı sayısı: ${response.data.createdParkingSpotsCount}
-      `);
+      console.log('İşlem tamamlandı:', response.data);
     }
     
-    this.resetForm();
+    // Edit modunda form'u reset etme
+    if (!this.isEditMode) {
+      this.resetForm();
+    }
+    
     this.router.navigate(['/autopark']);
   }
 
@@ -1952,4 +2004,154 @@ prepareCompleteFormData(): CompleteAutoParkRequest {
     
     
   }
+
+
+  private checkRouteParams(): void {
+    this.route.params.subscribe(params => {
+      this.autoParkId = params['id'] || null;
+      this.isEditMode = !!this.autoParkId;
+      
+      if (this.isEditMode) {
+        this.loadAutoParkForEdit(this.autoParkId!);
+      }
+    });
+  }
+
+private loadAutoParkForEdit(id: string): void {
+    this.spinner.show();
+    console.log("EDIT MODE", id);
+    
+    // ✅ DÜZELTME: Complete endpoint kullan
+    this.completeAutoParkService.getCompleteAutoPark(id).subscribe({
+      next: (response: any) => {
+        // Response wrapper'ını kontrol et
+        const autoPark = response.data || response;
+        this.originalAutoParkData = autoPark;
+        this.populateFormWithData(autoPark);
+        this.spinner.hide();
+      },
+      error: (error) => {
+        this.toastrService.error('Otopark bilgileri yüklenirken hata oluştu', 'Hata');
+        this.spinner.hide();
+        this.router.navigate(['/autopark']);
+      }
+    });
+}
+
+private populateFormWithData(completeData: any): void {
+    // ✅ DÜZELTME: Correct data structure
+    const autoPark = completeData.AutoPark || completeData.autoPark;
+    const info = autoPark?.Info || autoPark?.info;
+    
+    if (!info) {
+        console.error('AutoPark info data not found:', completeData);
+        return;
+    }
+
+    // Info form'unu doldur - field mapping'i düzelt
+    this.infoForm.patchValue({
+        name: info.Name || info.name || '',
+        address: info.Address || info.address || '',
+        parkingFloors: info.ParkingFloors || info.parkingFloors || 1,
+        latitude: (info.Latitude || info.latitude || '').toString(),
+        longitude: (info.Longitude || info.longitude || '').toString(),
+        totalSpots: info.TotalSpots || info.totalSpots || 0,
+        
+        totalBicycleSpots: info.TotalBicycleSpots || info.totalBicycleSpots || 0,
+        availableBicycleSpots: info.AvailableBicycleSpots || info.availableBicycleSpots || 0,
+        totalMotorcycleSpots: info.TotalMotorcycleSpots || info.totalMotorcycleSpots || 0,
+        availableMotorcycleSpots: info.AvailableMotorcycleSpots || info.availableMotorcycleSpots || 0,
+        totalTruckSpots: info.TotalTruckSpots || info.totalTruckSpots || 0,
+        availableTruckSpots: info.AvailableTruckSpots || info.availableTruckSpots || 0,
+        totalCarSpots: info.TotalCarSpots || info.totalCarSpots || 0,
+        availableCarSpots: info.AvailableCarSpots || info.availableCarSpots || 0,
+        totalElectricCarSpots: info.TotalElectricCarSpots || info.totalElectricCarSpots || 0,
+        availableElectricCarSpots: info.AvailableElectricCarSpots || info.availableElectricCarSpots || 0,
+        totalDisabledCarSpots: info.TotalDisabledCarSpots || info.totalDisabledCarSpots || 0,
+        availableDisabledCarSpots: info.AvailableDisabledCarSpots || info.availableDisabledCarSpots || 0,
+        
+        isActive: info.IsActive !== undefined ? info.IsActive : (info.isActive !== undefined ? info.isActive : true),
+        hasChargingStation: info.HasChargingStation || info.hasChargingStation || false,
+        hasCarWash: info.HasCarWash || info.hasCarWash || false,
+        hasToilet: info.HasToilet || info.hasToilet || false,
+        hasDisabledSlot: info.HasDisabledSlot || info.hasDisabledSlot || false,
+        hasSecurity: info.HasSecurity || info.hasSecurity || false,
+        hasMotorcycleSlot: info.HasMotorcycleSlot || info.hasMotorcycleSlot || false,
+        hasBicycleSlot: info.HasBicycleSlot || info.hasBicycleSlot || false,
+        hasMosque: info.HasMosque || info.hasMosque || false,
+        hasTruckSlot: info.HasTruckSlot || info.hasTruckSlot || false,
+        isFree: info.IsFree || info.isFree || false
+    }, { emitEvent: false });
+
+    // Subcollection'ları doldur 
+    this.populatePricingData(completeData.Pricing || completeData.pricing || []);
+    this.populateWorkersData(completeData.Workers || completeData.workers || []);
+    this.populateParkingSpotsData(completeData.ParkingSpots || completeData.parkingSpots || []);
+    this.loadExistingImages(completeData.Images || completeData.images || []);
+    
+    console.log('Form populated with data:', {
+        info: this.infoForm.value,
+        pricing: this.pricing.value,
+        workers: this.workers.value,
+        parkingSpots: this.parkingSpots.value,
+        photos: this.photos
+    });
+}
+  private populatePricingData(pricingData: any[]): void {
+    this.pricing.clear();
+    pricingData.forEach(price => {
+      const pricingGroup = this.fb.group({
+        id: [price.id || null],
+        spotType: [price.spotType, Validators.required],
+        pricePerMinute: [price.pricePerMinute, [Validators.required, Validators.min(0), Validators.max(100)]]
+      });
+      this.pricing.push(pricingGroup);
+    });
+  }
+
+  private populateWorkersData(workersData: any[]): void {
+    this.workers.clear();
+    workersData.forEach(worker => {
+      const workerGroup = this.fb.group({
+        id: [worker.id || null],
+        name: [worker.name || '', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]],
+        surname: [worker.surname || '', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]],
+        email: [worker.email || '', [Validators.required, this.emailValidator]],
+        phoneNumber: [worker.phoneNumber || '', [Validators.required, this.phoneNumberValidator]],
+        existingDocumentUrl: [worker.identityDocument || null]
+      });
+      this.workers.push(workerGroup);
+    });
+  }
+
+  private populateParkingSpotsData(spotsData: any[]): void {
+    this.parkingSpots.clear();
+    spotsData.forEach(spot => {
+      const spotGroup = this.fb.group({
+        id: [spot.id || null],
+        spotNumber: [spot.spotNumber || '', [Validators.required, this.spotNumberValidator]],
+        floor: [spot.floor || 1, [Validators.required, Validators.min(1), Validators.max(10)]],
+        spotType: [spot.spotType, [Validators.required]],
+        isActive: [spot.isActive !== undefined ? spot.isActive : true]
+      });
+      this.parkingSpots.push(spotGroup);
+    });
+  }
+
+private loadExistingImages(images: any[]): void {
+  console.log('📸 loadExistingImages çağrıldı:', images);
+  
+  this.photos = images.map((img, index) => ({
+    id: img.Id || img.id,
+    url: img.DownloadUrl || img.downloadUrl || img.url, // Backend'den gelen DownloadUrl
+    name: img.FileName || img.fileName || img.name || `Fotoğraf ${index + 1}`,
+    isMain: img.IsMain || img.isMain || index === 0,
+    order: img.Order || img.order || (index + 1),
+    file: null,
+    isExisting: true
+  }));
+  
+  console.log('📸 Photos yüklendi:', this.photos);
+  this.selectedParkingLotImages = []; // Yeni dosyalar için boş başla
+}
 }

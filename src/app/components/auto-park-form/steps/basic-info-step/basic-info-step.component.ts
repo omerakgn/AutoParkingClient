@@ -343,6 +343,7 @@ export class BasicInfoStepComponent implements OnInit, OnChanges, AfterViewInit 
     console.log('📸 BasicInfoStep: Dışarıdan fotoğraflar set ediliyor:', photos.length);
     this.photos = [...photos];
     this.selectedImageFiles = photos.map(photo => photo.file).filter(file => file);
+    console.log('📸 BasicInfoStep: Photos set edildi:', this.photos);
   }
 
   // Ana component'ten konum set etmek için

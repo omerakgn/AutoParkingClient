@@ -104,6 +104,7 @@ export class CompleteAutoParkService {
         workersInfo.push({
           name: worker.name,
           surname: worker.surname,
+          email: worker.email,
           phoneNumber: worker.phoneNumber
         });
 
@@ -169,4 +170,106 @@ export class CompleteAutoParkService {
 
     return formDataToSend;
   }
+
+  updateCompleteAutoPark(id: string, formData: any): Observable<CompleteAutoParkResponse> {
+  const completeData = this.prepareCompleteAutoParkUpdateData(id, formData);
+  
+  console.log("COMPLETE DATA :", formData);
+  return this.httpClientService.put<CompleteAutoParkResponse>({
+    controller: 'autopark',
+    action: 'update-complete'
+  }, completeData as any, id);
+}
+
+private prepareCompleteAutoParkUpdateData(id: string, formData: any): FormData {
+  const formDataToSend = new FormData();
+  
+  formDataToSend.append('id', id);
+  
+  let autoParkInfo: any;
+  let parkingLotImages: File[] = [];
+  let existingImages: any[] = [];
+  let pricing: any[] = [];
+  let workers: any[] = [];
+  let parkingSpots: any[] = [];
+
+  if (formData.autopark) {
+    autoParkInfo = formData.autopark.info;
+    parkingLotImages = formData.parkingLotImages || [];
+    existingImages = formData.existingImages || [];
+    pricing = formData.pricing || [];
+    workers = formData.workers || [];
+    parkingSpots = formData.parkingSpots || [];
+  }
+
+  const autoParkData = { info: autoParkInfo };
+  formDataToSend.append('autoPark', JSON.stringify(autoParkData));
+  formDataToSend.append('existingImages', JSON.stringify(existingImages));
+
+  if (parkingLotImages && parkingLotImages.length > 0) {
+    parkingLotImages.forEach((image: File, index: number) => {
+      if (image && image instanceof File) {
+        const imageKey = `parkingLotImage_${index}`;
+        formDataToSend.append(imageKey, image, image.name);
+      }
+    });
+  }
+
+  if (pricing && pricing.length > 0) {
+    const pricingData = pricing.map((p: any) => ({
+      id: p.id || null,
+      spotType: p.spotType,
+      pricePerMinute: parseFloat(p.pricePerMinute)
+    }));
+    formDataToSend.append('pricing', JSON.stringify(pricingData));
+  } else {
+    formDataToSend.append('pricing', '[]');
+  }
+
+  if (workers && workers.length > 0) {
+    const workersInfo: any[] = [];
+    
+    workers.forEach((worker: any, index: number) => {
+      workersInfo.push({
+        id: worker.id || null,
+        name: worker.name,
+        surname: worker.surname,
+        email: worker.email,
+        phoneNumber: worker.phoneNumber,
+        existingDocumentUrl: worker.existingDocumentUrl || null
+      });
+
+      if (worker.documentFile && worker.documentFile instanceof File) {
+        const workerFileKey = `workerDocument_${index}`;
+        formDataToSend.append(workerFileKey, worker.documentFile, worker.documentFile.name);
+      }
+    });
+
+    formDataToSend.append('workers', JSON.stringify(workersInfo));
+  } else {
+    formDataToSend.append('workers', '[]');
+  }
+
+  if (parkingSpots && parkingSpots.length > 0) {
+    const parkingSpotsData = parkingSpots.map((spot: any) => ({
+      id: spot.id || null,
+      spotNumber: spot.spotNumber,
+      floor: parseInt(spot.floor),
+      spotType: spot.spotType,
+      isActive: spot.isActive !== false
+    }));
+    formDataToSend.append('parkingSpots', JSON.stringify(parkingSpotsData));
+  } else {
+    formDataToSend.append('parkingSpots', '[]');
+  }
+
+  return formDataToSend;
+}
+getCompleteAutoPark(id: string): Observable<any> {
+    return this.httpClientService.get({
+      controller: 'autopark',
+      action: 'get-complete'
+    },id);
+}
+
 }

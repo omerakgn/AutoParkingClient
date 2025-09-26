@@ -80,6 +80,18 @@
       </div>
 
       <div class="form-row">
+        <div class="form-group" [class.error]="isArrayFieldInvalid('workers', i, 'email')">
+          <label>E-posta *</label>
+          <input 
+            formControlName="email" 
+            type="email"
+            [class.error]="isArrayFieldInvalid('workers', i, 'email')"
+            placeholder="ornek@email.com">
+          <div class="error-message" *ngIf="isArrayFieldInvalid('workers', i, 'email')">
+            {{ getArrayFieldError('workers', i, 'email') }}
+          </div>
+        </div>
+        
         <div class="form-group" [class.error]="isArrayFieldInvalid('workers', i, 'phoneNumber')">
           <label>Telefon *</label>
           <input 
@@ -91,9 +103,23 @@
             {{ getArrayFieldError('workers', i, 'phoneNumber') }}
           </div>
         </div>
-        
+      </div>
+
+      <div class="form-row">
         <div class="form-group" [class.error]="isArrayFieldInvalid('workers', i, 'documentFile')">
           <label>Kimlik Belgesi *</label>
+
+              <div *ngIf="hasExistingDocument(i)" class="existing-document mb-2">
+      <div class="alert alert-info">
+        <strong>Mevcut Belge:</strong> {{getExistingDocumentName(i)}}
+        <a [href]="getExistingDocumentUrl(i)" 
+           target="_blank" 
+           class="btn btn-sm btn-outline-primary ms-2">
+          Görüntüle
+        </a>
+      </div>
+    </div>
+    
           <input 
             type="file" 
             (change)="onFileSelected($event, i)"

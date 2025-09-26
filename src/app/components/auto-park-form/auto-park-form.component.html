@@ -10,7 +10,18 @@
 </ngx-spinner>
 
 <div class="form-container" [formGroup]="autoParkForm">
-
+  
+<div class="text-center mb-4">
+  <h2>
+    <span *ngIf="!isEditMode" class="text-primary">Yeni Otopark Ekle</span>
+    <span *ngIf="isEditMode" class="text-warning">Otopark Düzenle</span>
+  </h2>
+  <div *ngIf="isEditMode" class="alert alert-info mt-2">
+    <p class="mb-0">
+      <strong>{{ infoForm.get('name')?.value || 'Otopark' }}</strong> düzenleniyor.
+    </p>
+  </div>
+</div>
   <!-- Progress bar -->
   <div class="progress-bar-container">
     <div class="progress-bar">

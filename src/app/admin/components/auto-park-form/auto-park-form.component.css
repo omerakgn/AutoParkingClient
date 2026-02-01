@@ -1,0 +1,2408 @@
+/* auto-park-form.component.css - TEMA DESTEKLİ STİLLER - GÜNCELLENMIŞ */
+
+/* Photo Upload Koruması */
+app-photo-upload,
+app-photo-upload *,
+.photo-upload-wrapper,
+.photo-upload-wrapper * {
+  all: revert !important;
+}
+/* Form container stilleri - photo-upload hariç */
+.form-container {
+    box-sizing: border-box;
+}
+
+.form-container > *:not(app-photo-upload):not(.photo-upload-wrapper) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 50%, var(--accent-color) 100%);
+    min-height: 100vh;
+    padding: 1rem;
+    line-height: 1.6;
+}
+
+.form-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--bg-primary-alpha);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    padding: clamp(2rem, 4vw, 3rem);
+    position: relative;
+    overflow: hidden;
+}
+
+.form-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-color), var(--accent-hover));
+    border-radius: 20px 20px 0 0;
+}
+
+/* Progress Bar */
+.progress-bar-container {
+    margin-bottom: 2rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--bg-tertiary);
+    border-radius: 50px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-color), var(--accent-hover));
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 50px;
+    position: relative;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Step Indicators */
+.step-indicators {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.step-indicator {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid var(--border-color);
+    font-weight: 500;
+    color: var(--text-secondary);
+    min-width: 0;
+    flex: 1;
+}
+
+.step-indicator:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+}
+
+.step-indicator.active {
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+    color: white;
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--accent-light);
+}
+
+.step-indicator.completed {
+    background: linear-gradient(135deg, var(--success-color), #059669);
+    color: white;
+    border-color: var(--success-color);
+}
+
+/* Step Indicators - Ücretsiz adım için */
+.step-indicator.skipped {
+    background: var(--bg-secondary);
+    border: 2px dashed var(--border-color);
+    color: var(--text-muted);
+    opacity: 0.7;
+    font-style: italic;
+}
+
+.step-indicator.skipped .step-skipped-text {
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+.step-indicator.skipped:hover {
+    cursor: not-allowed !important;
+    background: var(--bg-secondary);
+    transform: none;
+}
+
+/* Form Steps */
+.form-step {
+    display: none;
+    animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-step.active {
+    display: block;
+}
+
+@keyframes slideIn {
+    from { 
+        opacity: 0; 
+        transform: translateX(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateX(0); 
+    }
+}
+
+h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: var(--text-primary);
+    text-align: center;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-color), var(--accent-hover));
+    border-radius: 2px;
+}
+.btn-delete-park {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: linear-gradient(135deg, var(--error-color) 0%, #c82333 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-delete-park:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+.btn-delete-park:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+.btn-delete-park i {
+    font-size: 14px;
+}
+
+/* Delete Button Animation Effect */
+.btn-delete-park::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-delete-park:hover::before {
+    left: 100%;
+}
+
+/* Delete Button Warning Style */
+.btn-delete-park {
+    border: 2px solid transparent;
+}
+
+.btn-delete-park:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Focus state for accessibility */
+.btn-delete-park:focus-visible {
+    outline: 3px solid rgba(239, 68, 68, 0.5);
+    outline-offset: 2px;
+}
+
+/* Alert Stilleri */
+.alert {
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.alert-info {
+    color: var(--accent-color);
+    background-color: var(--accent-light);
+    border-color: var(--border-focus);
+}
+
+.alert-warning {
+    color: var(--warning-color);
+    background-color: var(--warning-bg);
+    border-color: var(--warning-color);
+}
+
+.alert h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.alert p {
+    margin-bottom: 10px;
+}
+
+.alert ul {
+    margin-bottom: 0;
+    padding-left: 20px;
+}
+
+.alert li {
+    margin-bottom: 5px;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+/* Input Stilleri - Number Spinner Kaldırma ile Birlikte */
+input[type='text'],
+input[type='number'],
+input[type='time'],
+input[type='file'] {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+/* Number Input Spinner Kaldırma */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+    display: none !important;
+}
+
+input[type='number'] {
+    -moz-appearance: textfield !important;
+}
+
+input[type='text']:focus,
+input[type='number']:focus,
+input[type='time']:focus,
+input[type='file']:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px var(--accent-light);
+    transform: translateY(-1px);
+}
+
+input.error {
+    border-color: var(--error-color);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.error-message {
+    color: var(--error-color);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: shake 0.5s ease-in-out;
+}
+
+.error-message::before {
+    content: '⚠️';
+    font-size: 0.75rem;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.form-group.error label {
+    color: var(--error-color);
+}
+
+.help-text {
+    color: var(--text-muted);
+    font-size: 12px;
+    display: block;
+    margin-top: 4px;
+    font-style: italic;
+}
+
+/* Form Rows */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ============================================
+   LOCATION PICKER WRAPPER STİLLERİ
+   ============================================ */
+
+/* LOCATION PICKER WRAPPER - Form içinde özel düzenleme */
+.location-picker-wrapper {
+    margin: 25px 0 30px 0;
+    clear: both;
+    width: 100%;
+    position: relative;
+    min-height: 500px; /* Minimum yükseklik garantisi */
+}
+
+.location-picker-wrapper .form-group {
+    margin-bottom: 0;
+}
+
+.location-picker-wrapper label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+/* Location Picker Component Wrapper */
+.location-picker-wrapper app-location-picker {
+    display: block;
+    width: 100%;
+    min-height: 500px;
+    position: relative;
+}
+
+/* Form içinde Leaflet harita düzeltmeleri - KRİTİK */
+.location-picker-wrapper ::ng-deep .location-picker-container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0;
+    background: var(--bg-primary) !important;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--border-color);
+    min-height: 500px;
+}
+
+.location-picker-wrapper ::ng-deep .map-section {
+    margin-bottom: 16px;
+    position: relative;
+    width: 100%;
+    min-height: 450px; /* Sabit minimum yükseklik */
+}
+
+.location-picker-wrapper ::ng-deep .map-container {
+    position: relative;
+    width: 100% !important;
+    height: 450px !important;
+    min-height: 450px !important;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--bg-secondary);
+}
+
+.location-picker-wrapper ::ng-deep .map-element {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 450px !important;
+    position: relative;
+    z-index: 1;
+    display: block;
+}
+
+/* LEAFLET CSS DÜZELTMELERİ - EN KRİTİK KISIM */
+/* Bu düzeltmeler Leaflet'in form içinde çalışması için zorunlu */
+
+.location-picker-wrapper ::ng-deep .leaflet-container {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 450px !important;
+    background: var(--bg-primary) !important;
+    border-radius: 4px;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* Leaflet pane düzeltmeleri */
+.location-picker-wrapper ::ng-deep .leaflet-map-pane {
+    width: 100% !important;
+    height: 100% !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-tile-pane {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-overlay-pane {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Tile container düzeltmeleri */
+.location-picker-wrapper ::ng-deep .leaflet-tile-container {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-tile {
+    max-width: none !important;
+    max-height: none !important;
+    width: 256px !important;
+    height: 256px !important;
+    position: absolute !important;
+}
+
+/* Leaflet kontrolleri */
+.location-picker-wrapper ::ng-deep .leaflet-control-container {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-top,
+.location-picker-wrapper ::ng-deep .leaflet-bottom {
+    position: absolute !important;
+    z-index: 1000 !important;
+    pointer-events: none !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-left {
+    left: 0 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-right {
+    right: 0 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-top {
+    top: 0 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-bottom {
+    bottom: 0 !important;
+}
+
+/* Zoom kontrolleri */
+.location-picker-wrapper ::ng-deep .leaflet-control-zoom {
+    margin-left: 13px !important;
+    margin-top: 13px !important;
+    pointer-events: auto !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-control-zoom a {
+    background: var(--bg-primary) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+    transition: all 0.2s ease !important;
+    width: 30px !important;
+    height: 30px !important;
+    line-height: 30px !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    display: block !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-control-zoom a:hover {
+    background: var(--bg-tertiary) !important;
+    border-color: var(--accent-color) !important;
+}
+
+/* Loading durumu */
+.location-picker-wrapper ::ng-deep .map-loading {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: var(--bg-primary-alpha) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 2000 !important;
+    border-radius: 4px !important;
+}
+
+/* Adres arama bölümü */
+.location-picker-wrapper ::ng-deep .address-search-section {
+    margin-bottom: 16px;
+    padding: 12px;
+    background: var(--bg-secondary);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.location-picker-wrapper ::ng-deep .search-input-container {
+    display: flex;
+    gap: 8px;
+}
+
+.location-picker-wrapper ::ng-deep .search-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 14px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.location-picker-wrapper ::ng-deep .btn-search {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.location-picker-wrapper ::ng-deep .btn-search:hover {
+    background: var(--accent-hover);
+}
+
+/* Manuel koordinat girişi */
+.location-picker-wrapper ::ng-deep .manual-input-section {
+    margin-bottom: 16px;
+    padding: 12px;
+    background: var(--bg-secondary);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.location-picker-wrapper ::ng-deep .coordinate-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.location-picker-wrapper ::ng-deep .coordinate-input {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: 'Courier New', monospace;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+/* Error mesajları */
+.location-picker-wrapper .error-message {
+    color: var(--error-color);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.location-picker-wrapper .error-message::before {
+    content: '⚠️';
+    font-size: 0.75rem;
+}
+
+/* Form içinde error durumu */
+.location-picker-wrapper.error ::ng-deep .location-picker-container {
+    border-color: var(--error-color) !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+/* Z-index sorunları için - Leaflet için gerekli */
+.location-picker-wrapper ::ng-deep .leaflet-pane {
+    z-index: auto !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-tile-pane {
+    z-index: 1 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-overlay-pane {
+    z-index: 2 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-shadow-pane {
+    z-index: 3 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-marker-pane {
+    z-index: 4 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-tooltip-pane {
+    z-index: 5 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-popup-pane {
+    z-index: 6 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-control-pane {
+    z-index: 7 !important;
+}
+
+/* Form validation durumu için ek stiller */
+.form-group.error .location-picker-wrapper ::ng-deep .location-picker-container {
+    border-color: var(--error-color) !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+/* ============================================
+   LEAFLET MARKER DÜZELTMELERİ - YENİ EKLENEN
+   ============================================ */
+
+/* Leaflet marker görsellerini yükle - BUNU EKLE */
+.location-picker-wrapper ::ng-deep .leaflet-marker-icon {
+    background-image: url('https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon.png') !important;
+    background-size: 25px 41px !important;
+    background-repeat: no-repeat !important;
+    width: 25px !important;
+    height: 41px !important;
+    margin-left: -12px !important;
+    margin-top: -41px !important;
+    display: block !important;
+    position: absolute !important;
+    z-index: 1000 !important;
+    pointer-events: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Marker shadow'ları */
+.location-picker-wrapper ::ng-deep .leaflet-marker-shadow {
+    background-image: url('https://unpkg.com/leaflet@1.7.1/dist/images/marker-shadow.png') !important;
+    background-size: 41px 41px !important;
+    background-repeat: no-repeat !important;
+    width: 41px !important;
+    height: 41px !important;
+    margin-left: -12px !important;
+    margin-top: -41px !important;
+    display: block !important;
+    position: absolute !important;
+    z-index: 999 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Marker pane'in z-index'ini artır */
+.location-picker-wrapper ::ng-deep .leaflet-marker-pane {
+    z-index: 600 !important;
+    position: relative !important;
+}
+
+/* Shadow pane */
+.location-picker-wrapper ::ng-deep .leaflet-shadow-pane {
+    z-index: 500 !important;
+    position: relative !important;
+}
+
+/* Retina ekranlar için */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .location-picker-wrapper ::ng-deep .leaflet-marker-icon {
+        background-image: url('https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon-2x.png') !important;
+    }
+}
+
+.location-picker-wrapper ::ng-deep .custom-marker::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) rotate(45deg) !important;
+    width: 10px !important;
+    height: 10px !important;
+    background: #ffffff !important;
+    border-radius: 50% !important;
+}
+
+/* Popup ve tooltip z-index düzeltmeleri */
+.location-picker-wrapper ::ng-deep .leaflet-popup-pane {
+    z-index: 700 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-tooltip-pane {
+    z-index: 650 !important;
+}
+
+/* Genel z-index hiyerarşisi düzeltmesi */
+.location-picker-wrapper ::ng-deep .leaflet-pane {
+    position: relative !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-tile-pane {
+    z-index: 100 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-overlay-pane {
+    z-index: 200 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-shadow-pane {
+    z-index: 500 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-marker-pane {
+    z-index: 600 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-tooltip-pane {
+    z-index: 650 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-popup-pane {
+    z-index: 700 !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-control-pane {
+    z-index: 800 !important;
+}
+
+/* Dragging sırasında marker görünürlüğü */
+.location-picker-wrapper ::ng-deep .leaflet-marker-dragging {
+    z-index: 1500 !important;
+    opacity: 0.8 !important;
+}
+
+/* Marker'ların üzerine gelince cursor pointer */
+.location-picker-wrapper ::ng-deep .leaflet-marker-icon {
+    cursor: pointer !important;
+}
+
+/* Marker animasyonları için */
+.location-picker-wrapper ::ng-deep .leaflet-marker-icon {
+    transition: all 0.2s ease !important;
+}
+
+.location-picker-wrapper ::ng-deep .leaflet-marker-icon:hover {
+    transform: scale(1.1) !important;
+    z-index: 1001 !important;
+}
+
+/* ============================================
+   LOCATION SUMMARY STİLLERİ
+   ============================================ */
+
+.location-summary {
+    margin: 20px 0;
+    padding: 20px;
+    background: var(--success-bg);
+    border-radius: 8px;
+    border: 2px solid var(--success-color);
+}
+
+.location-summary h4 {
+    color: var(--success-color);
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.summary-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.coordinate-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.coordinate-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.coordinate-label {
+    font-weight: 500;
+    color: var(--success-color);
+    min-width: 60px;
+}
+
+.coordinate-value {
+    font-family: 'Courier New', monospace;
+    background-color: var(--bg-primary-alpha);
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--success-color);
+}
+
+.location-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.btn-outline-primary {
+    background: transparent;
+    color: var(--accent-color);
+    border: 2px solid var(--accent-color);
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: var(--accent-color);
+    color: white;
+}
+
+.btn-outline-secondary {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 2px solid var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+    background: var(--text-secondary);
+    color: white;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+/* ============================================
+   DİĞER FORM BİLEŞENLERİ
+   ============================================ */
+
+/* CAPACITY SECTION */
+.capacity-section {
+    margin: 30px 0;
+    padding: 25px;
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    border: 2px solid var(--border-color);
+}
+
+.capacity-section h3 {
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.capacity-visual {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: var(--bg-primary);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.capacity-header h5 {
+    margin: 0 0 10px 0;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.capacity-bar {
+    display: flex;
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 10px;
+}
+
+.occupied-bar {
+    background: linear-gradient(90deg, var(--error-color), #c82333);
+    transition: width 0.3s ease;
+}
+
+.available-bar {
+    background: linear-gradient(90deg, var(--success-color), #218838);
+    transition: width 0.3s ease;
+}
+
+.capacity-legend {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+.legend-color.occupied {
+    background: linear-gradient(90deg, var(--error-color), #c82333);
+}
+
+.legend-color.available {
+    background: linear-gradient(90deg, var(--success-color), #218838);
+}
+
+.capacity-percentage {
+    text-align: center;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* ============================================
+   MODERN FINAL CHECK ALERT STİLLERİ
+   ============================================ */
+
+/* Ana Container - Modern Card Tasarımı */
+.final-check-alert {
+    margin: 40px 0;
+    position: relative;
+    z-index: 1;
+}
+
+/* Alert Wrapper - Glassmorphism Efekti */
+.final-check-alert .alert {
+    background: linear-gradient(135deg, 
+        rgba(251, 191, 36, 0.15) 0%, 
+        rgba(245, 158, 11, 0.1) 100%);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(251, 191, 36, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 
+        0 20px 40px -12px rgba(251, 191, 36, 0.15),
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Alert Hover Efekti */
+.final-check-alert .alert:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 25px 50px -12px rgba(251, 191, 36, 0.25),
+        0 12px 40px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    border-color: rgba(251, 191, 36, 0.4);
+}
+
+/* Animated Background Gradient */
+.final-check-alert .alert::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.1), 
+        transparent);
+    animation: shimmer-alert 3s infinite;
+    z-index: -1;
+}
+
+@keyframes shimmer-alert {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Title - Modern Typography */
+.check-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--warning-color);
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.check-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--warning-color), transparent);
+    border-radius: 2px;
+}
+
+/* Checklist Container - Grid Layout */
+.checklist {
+    display: grid;
+    gap: 16px;
+    margin: 25px 0;
+    position: relative;
+}
+
+/* Individual Checklist Items - Card Design */
+.checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Hover Effects */
+.checklist-item:hover {
+    transform: translateX(8px);
+    border-color: rgba(251, 191, 36, 0.5);
+    box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.1),
+        -4px 0 15px rgba(251, 191, 36, 0.2);
+    background: rgba(255, 255, 255, 0.85);
+}
+
+/* Custom Checkbox Design */
+.checklist-item input[type="checkbox"] {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-primary);
+    cursor: not-allowed;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+    box-shadow: 
+        0 2px 8px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Checked State */
+.checklist-item input[type="checkbox"]:checked {
+    background: linear-gradient(135deg, var(--success-color), #059669);
+    border-color: var(--success-color);
+    transform: scale(1.1);
+    box-shadow: 
+        0 4px 15px rgba(16, 185, 129, 0.3),
+        0 2px 8px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Checkmark Icon */
+.checklist-item input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    animation: checkmark-appear 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes checkmark-appear {
+    0% {
+        transform: translate(-50%, -50%) scale(0) rotate(180deg);
+        opacity: 0;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* Labels - Modern Typography */
+.checklist-item label {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    cursor: default;
+    margin: 0;
+    line-height: 1.5;
+    transition: color 0.3s ease;
+}
+
+/* Checked Item Styling */
+.checklist-item:has(input[type="checkbox"]:checked) {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.checklist-item:has(input[type="checkbox"]:checked) label {
+    color: var(--success-color);
+    font-weight: 600;
+}
+
+/* Warning Text - Enhanced */
+.warning-text {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(239, 68, 68, 0.08);
+    border: 2px solid rgba(239, 68, 68, 0.2);
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--error-color);
+    position: relative;
+    backdrop-filter: blur(5px);
+}
+
+.warning-text strong {
+    font-weight: 700;
+    color: var(--error-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Progress Indicator */
+.checklist::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -10px;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, 
+        rgba(251, 191, 36, 0.3) 0%,
+        rgba(16, 185, 129, 0.5) 100%);
+    border-radius: 2px;
+    animation: progress-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes progress-glow {
+    0% { opacity: 0.5; box-shadow: 0 0 5px rgba(251, 191, 36, 0.3); }
+    100% { opacity: 1; box-shadow: 0 0 15px rgba(16, 185, 129, 0.5); }
+}
+
+/* FEATURES SECTION ENHANCEMENTS */
+.features-intro {
+    margin-bottom: 25px;
+}
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px;
+    background-color: var(--bg-primary);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.checkbox-item:hover {
+    border-color: var(--accent-color);
+    background-color: var(--accent-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.checkbox-item input[type="checkbox"] {
+    display: none;
+}
+
+.checkmark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--bg-primary);
+    position: relative;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: all 0.3s ease;
+}
+
+.checkbox-item input[type="checkbox"]:checked + .checkmark {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.checkbox-item input[type="checkbox"]:checked + .checkmark::after {
+    content: '✓';
+    position: absolute;
+    top: -2px;
+    left: 3px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.checkbox-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.checkbox-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.checkbox-description {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.checkbox-item.pricing-option {
+    border-color: var(--warning-color);
+    background: var(--warning-bg);
+}
+
+.checkbox-item.pricing-option:hover {
+    border-color: var(--warning-color);
+    background: var(--warning-bg);
+}
+
+/* SELECTED FEATURES SUMMARY */
+.selected-features-summary {
+    margin: 25px 0;
+    padding: 20px;
+    background: var(--success-bg);
+    border-radius: 8px;
+    border: 2px solid var(--success-color);
+}
+
+.selected-features-summary h4 {
+    color: var(--success-color);
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.feature-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.feature-tag {
+    background-color: var(--success-color);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.feature-tag-small {
+    background-color: var(--text-secondary);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* PRICING SECTION ENHANCEMENTS */
+.pricing-intro {
+    margin-bottom: 25px;
+}
+
+.pricing-item {
+    background-color: var(--bg-primary);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-md);
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.item-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 16px;
+}
+
+/* WORKERS SECTION */
+.workers-intro {
+    margin-bottom: 25px;
+}
+
+.worker-item {
+    background-color: var(--bg-primary);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-md);
+}
+
+/* SPOT ITEMS */
+.spot-item {
+    background-color: var(--bg-primary);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-md);
+}
+
+.slot-badges {
+    display: inline-flex;
+    gap: 5px;
+    margin-left: 10px;
+}
+
+.badge {
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.badge-charging {
+    background-color: var(--warning-color);
+    color: var(--text-primary);
+}
+
+.badge-disabled {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.badge-normal {
+    background-color: var(--success-color);
+    color: white;
+}
+
+/* INLINE CHECKBOXES */
+.checkbox-item-inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    margin-right: 15px;
+}
+
+.checkbox-item-inline input[type="checkbox"] {
+    display: none;
+}
+
+.checkmark-inline {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 3px;
+    background-color: var(--bg-primary);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.checkbox-item-inline input[type="checkbox"]:checked + .checkmark-inline {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.checkbox-item-inline input[type="checkbox"]:checked + .checkmark-inline::after {
+    content: '✓';
+    position: absolute;
+    top: -3px;
+    left: 2px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.feature-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 8px;
+}
+
+.no-features-info {
+    padding: 10px;
+    background-color: var(--bg-secondary);
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* INFO PANEL */
+.info-panel {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.info-panel h4 {
+    margin: 0 0 1rem 0;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.info-panel p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.feature-list {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.feature-item {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 2px solid;
+}
+
+.feature-item.active {
+    background: var(--success-bg);
+    color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.feature-item.inactive {
+    background: var(--error-bg);
+    color: var(--error-color);
+    border-color: var(--error-color);
+}
+
+.feature-note {
+    margin: 0.5rem 0 0 0;
+    color: var(--text-muted);
+}
+
+.feature-note a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+.feature-note a:hover {
+    text-decoration: underline;
+}
+
+/* STATS PANEL */
+.stats-panel {
+    background: var(--bg-tertiary);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+}
+
+.stats-panel h4 {
+    margin: 0 0 1rem 0;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-primary);
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.stat-label {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.stat-value {
+    font-weight: bold;
+    color: var(--accent-color);
+    font-size: 1.25rem;
+}
+
+/* WARNING MESSAGES */
+.warning-message {
+    background: var(--warning-bg);
+    color: var(--warning-color);
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    border: 1px solid var(--warning-color);
+}
+
+.warning-message a {
+    color: var(--warning-color);
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.warning-message a:hover {
+    opacity: 0.8;
+}
+
+/* NAVIGATION BUTTONS ENHANCED */
+.navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 2px solid var(--border-color);
+    gap: 20px;
+}
+
+.step-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.step-counter {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 16px;
+}
+
+.progress-text {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, var(--text-secondary) 0%, #545b62 100%);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--success-color) 0%, #1e7e34 100%);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-success:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--error-color) 0%, #c82333 100%);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-danger:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, var(--warning-color) 0%, #e0a800 100%);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-warning:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ACTION BUTTONS */
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+/* FORM SUMMARY */
+.form-summary {
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.summary-panel {
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: var(--shadow-md);
+}
+
+.summary-panel h4 {
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.summary-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.summary-section {
+    background-color: var(--bg-primary);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.summary-section h5 {
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.summary-section p {
+    margin: 5px 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* LOADING OVERLAY */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loading-content {
+    background-color: var(--bg-primary);
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    max-width: 400px;
+}
+
+.loading-spinner-large {
+    font-size: 64px;
+    animation: spin 2s linear infinite;
+    margin-bottom: 20px;
+    color: var(--accent-color);
+}
+
+.loading-content h3 {
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.loading-content p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* EMPTY STATES */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: var(--bg-secondary);
+    border: 2px dashed var(--border-color);
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.empty-content h3 {
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.empty-content p {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* TOAST CONTAINER */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+}
+
+/* File Input */
+input[type='file'] {
+    padding: 0.75rem;
+    border: 2px dashed var(--border-color);
+    background: var(--bg-secondary);
+    cursor: pointer;
+}
+
+input[type='file']:hover {
+    border-color: var(--accent-color);
+    background: var(--bg-tertiary);
+}
+
+/* ============================================
+   DARK THEME DÜZELTMELERİ
+   ============================================ */
+
+/* Dark Theme için Final Check Alert */
+.dark-theme .final-check-alert .alert {
+    background: linear-gradient(135deg, 
+        rgba(251, 191, 36, 0.2) 0%, 
+        rgba(245, 158, 11, 0.15) 100%) !important;
+    border: 2px solid rgba(251, 191, 36, 0.4) !important;
+}
+
+.dark-theme .checklist-item {
+    background: rgba(31, 41, 55, 0.8) !important;
+    border: 2px solid rgba(75, 85, 99, 0.4) !important;
+    backdrop-filter: blur(15px);
+}
+
+.dark-theme .checklist-item:hover {
+    background: rgba(31, 41, 55, 0.9) !important;
+    border-color: rgba(251, 191, 36, 0.6) !important;
+}
+
+.dark-theme .checklist-item:has(input[type="checkbox"]:checked) {
+    background: rgba(16, 185, 129, 0.15) !important;
+    border-color: rgba(16, 185, 129, 0.4) !important;
+}
+
+.dark-theme .warning-text {
+    background: rgba(239, 68, 68, 0.12) !important;
+    border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+/* Dark Theme için Photo Container */
+.dark-theme .photo-container {
+    background: var(--bg-secondary) !important;
+    border: 2px dashed var(--border-color) !important;
+}
+
+.dark-theme .photo-container:hover {
+    border-color: var(--accent-color) !important;
+    background: var(--bg-tertiary) !important;
+}
+
+.dark-theme .photo-instruction {
+    color: var(--accent-color) !important;
+}
+
+.dark-theme .photo-instruction:hover {
+    color: var(--accent-hover) !important;
+}
+
+.dark-theme .photo-info {
+    background: var(--bg-primary) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.dark-theme .file-info {
+    color: var(--text-secondary) !important;
+}
+
+/* ============================================
+   RESPONSİVE TASARIM
+   ============================================ */
+
+/* Responsive Design - Final Check Alert */
+@media (max-width: 768px) {
+    .final-check-alert .alert {
+        padding: 25px 20px;
+        border-radius: 16px;
+        margin: 30px 0;
+    }
+    
+    .check-title {
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+    
+    .checklist {
+        gap: 12px;
+        margin: 20px 0;
+    }
+    
+    .checklist-item {
+        padding: 15px 18px;
+        gap: 12px;
+    }
+    
+    .checklist-item:hover {
+        transform: translateY(-2px);
+    }
+    
+    .checklist-item input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+    }
+    
+    .checklist-item label {
+        font-size: 14px;
+    }
+    
+    .warning-text {
+        padding: 15px;
+        font-size: 13px;
+        margin-top: 20px;
+    }
+    
+    .checklist::after {
+        display: none;
+    }
+    
+    /* Location Picker Responsive Düzeltmeler */
+    .location-picker-wrapper {
+        margin: 20px 0 25px 0;
+        min-height: 400px;
+    }
+    
+    .location-picker-wrapper ::ng-deep .map-section {
+        min-height: 350px;
+    }
+    
+    .location-picker-wrapper ::ng-deep .map-container {
+        height: 350px !important;
+        min-height: 350px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .map-element {
+        min-height: 350px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .leaflet-container {
+        min-height: 350px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .coordinate-inputs {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .location-picker-wrapper ::ng-deep .search-input-container {
+        flex-direction: column;
+    }
+
+    /* Responsive marker düzeltmeleri */
+    .location-picker-wrapper ::ng-deep .leaflet-marker-icon {
+        width: 20px !important;
+        height: 33px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .leaflet-marker-shadow {
+        width: 33px !important;
+        height: 33px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .custom-marker {
+        width: 25px !important;
+        height: 25px !important;
+    }
+
+    .form-container {
+        margin: 0.5rem;
+        padding: 1.5rem;
+        border-radius: 16px;
+    }
+
+    .step-indicators {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .step-indicator {
+        flex: none;
+        justify-content: center;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .checkbox-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .navigation-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .step-info {
+        order: -1;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .summary-content {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .feature-list {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .feature-checkboxes {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .loading-content {
+        margin: 20px;
+        padding: 30px 20px;
+    }
+    
+    .empty-state {
+        padding: 30px 15px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .coordinate-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .capacity-legend {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .summary-content {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .location-actions {
+        width: 100%;
+        flex-direction: row;
+    }
+    
+    .btn-outline-primary,
+    .btn-outline-secondary {
+        flex: 1;
+        text-align: center;
+    }
+
+    /* Responsive Fotoğraf Stilleri */
+    .photo-container {
+        max-width: 100%;
+        height: 180px;
+        margin: 12px 0;
+    }
+    
+    .photo-placeholder img {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .photo-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 12px;
+    }
+    
+    .photo-info .btn-sm {
+        align-self: flex-end;
+        width: auto;
+    }
+    
+    .photo-instruction {
+        font-size: 13px;
+        margin: 10px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .final-check-alert .alert {
+        padding: 20px 15px;
+        border-radius: 14px;
+    }
+    
+    .check-title {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+    
+    .checklist {
+        gap: 10px;
+        margin: 15px 0;
+    }
+    
+    .checklist-item {
+        padding: 12px 15px;
+        gap: 10px;
+        border-radius: 12px;
+    }
+    
+    .checklist-item input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .checklist-item label {
+        font-size: 13px;
+    }
+    
+    .warning-text {
+        padding: 12px;
+        font-size: 12px;
+    }
+    
+    .location-picker-wrapper {
+        min-height: 350px;
+    }
+    
+    .location-picker-wrapper ::ng-deep .map-section {
+        min-height: 300px;
+    }
+    
+    .location-picker-wrapper ::ng-deep .map-container {
+        height: 300px !important;
+        min-height: 300px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .map-element {
+        min-height: 300px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .leaflet-container {
+        min-height: 300px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .location-picker-container {
+        padding: 12px;
+    }
+
+    /* Mobile marker düzeltmeleri */
+    .location-picker-wrapper ::ng-deep .leaflet-marker-icon {
+        width: 18px !important;
+        height: 30px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .leaflet-marker-shadow {
+        width: 30px !important;
+        height: 30px !important;
+    }
+    
+    .location-picker-wrapper ::ng-deep .custom-marker {
+        width: 22px !important;
+        height: 22px !important;
+    }
+
+    .form-container {
+        padding: 1rem;
+    }
+
+    .step-indicators {
+        font-size: 0.875rem;
+    }
+
+    .btn {
+        padding: 0.875rem 1rem;
+        font-size: 0.875rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .item-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    
+    .btn-sm {
+        width: 100%;
+    }
+    
+    .checkbox-item {
+        padding: 12px;
+    }
+    
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .photo-container {
+        height: 160px;
+        margin: 10px 0;
+    }
+    
+    .photo-placeholder img {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .photo-instruction {
+        font-size: 12px;
+    }
+    
+    .photo-info {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+}
+
+/* ============================================
+   ERİŞİLEBİLİRLİK
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .final-check-alert .alert,
+    .checklist-item,
+    .checklist-item input[type="checkbox"] {
+        transition: none;
+        animation: none;
+    }
+    
+    .final-check-alert .alert::before {
+        animation: none;
+    }
+    
+    .checklist::after {
+        animation: none;
+    }
+}
+
+/* Focus States for Accessibility */
+.btn:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+}
+
+.checklist-item:focus-within {
+    outline: 3px solid var(--accent-light);
+    outline-offset: 2px;
+    border-color: var(--accent-color);
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .final-check-alert .alert {
+        border-width: 3px;
+        background: var(--bg-primary);
+    }
+    
+    .checklist-item {
+        border-width: 2px;
+        background: var(--bg-primary);
+    }
+    
+    .checklist-item input[type="checkbox"]:checked {
+        background: var(--success-color);
+        border-color: var(--success-color);
+    }
+}
+
+/* Print Styles */
+@media print {
+    .final-check-alert .alert {
+        background: white;
+        border: 2px solid #ccc;
+        box-shadow: none;
+        break-inside: avoid;
+    }
+    
+    .checklist-item {
+        background: #f9f9f9;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+    }
+    
+    .final-check-alert .alert::before,
+    .checklist::after {
+        display: none;
+    }
+}

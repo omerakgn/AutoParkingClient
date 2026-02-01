@@ -1,0 +1,160 @@
+<div class="parking-spots-container">
+  
+  <div class="header-section">
+    
+    <div class="top-bar">
+      <div class="page-title">
+        <h2>Park Yönetimi</h2>
+        <p *ngIf="selectedAutoPark">{{ selectedAutoPark.info.address }}</p>
+        <p *ngIf="!selectedAutoPark">Lütfen işlem yapılacak otoparkı seçiniz</p>
+        
+        <div class="stats-row" *ngIf="selectedAutoPark && !isLoading">
+           <div class="stat-pill">
+             <span>Kapasite:</span>
+             <strong>{{ selectedAutoPark.info.totalSpots }}</strong>
+           </div>
+           <div class="stat-pill" *ngIf="parkingSpots.length > 0">
+             <span>Doluluk:</span>
+             <strong>%{{ getOccupancyRate() }}</strong>
+           </div>
+        </div>
+      </div>
+
+      <div class="autopark-selector-group">
+        <select 
+          id="autoParkSelect"
+          [(ngModel)]="autoParkId"
+          (change)="onAutoParkChange($any($event.target).value)"
+          class="select-corporate"
+          [disabled]="isLoadingAutoParks"
+        >
+          <option [ngValue]="null" disabled selected>Otopark Seçiniz...</option>
+          <option *ngFor="let autoPark of autoParks; trackBy: trackByAutoParkId" [value]="autoPark.id">
+            {{ autoPark.info.name }}
+          </option>
+        </select>
+        
+        <button class="btn-refresh" (click)="refreshList()" [disabled]="isLoading" title="Yenile">
+          🔄
+        </button>
+      </div>
+    </div>
+
+    <div class="filters-toolbar" *ngIf="selectedAutoPark && !isLoading && !error">
+      
+      <div class="search-box">
+        <input 
+          type="text" 
+          [(ngModel)]="searchSpotNumber"
+          (ngModelChange)="onSearchChange()"
+          placeholder="Spot No Ara (Örn: A-101)..."
+          class="input-corporate"
+        >
+        <button *ngIf="searchSpotNumber" (click)="clearSearch()" class="btn-icon-only">✕</button>
+      </div>
+
+      <div class="filter-group">
+        <select [(ngModel)]="sortOption" (change)="onSortChange()" class="select-corporate" style="min-width: 140px;">
+          <option value="spotNumber-asc">A-Z Sırala</option>
+          <option value="spotNumber-desc">Z-A Sırala</option>
+          <option value="status">Duruma Göre</option>
+        </select>
+
+        <select [(ngModel)]="selectedFilter" (change)="onFilterChange()" class="select-corporate" style="min-width: 140px;">
+          <option value="all">Tümü</option>
+          <option value="occupied">Dolu</option>
+          <option value="available">Boş</option>
+          <option value="active">Kullanıma Açık</option>
+          <option value="inactive">Kullanım Dışı</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+         <select [(ngModel)]="selectedFloor" (change)="onFilterChange()" class="select-corporate" style="min-width: 100px;">
+          <option [ngValue]="null">Tüm Katlar</option>
+          <option *ngFor="let floor of getFloors()" [ngValue]="floor">{{ floor }}. Kat</option>
+        </select>
+      </div>
+
+      <button *ngIf="hasActiveFilters()" (click)="clearAllFilters()" class="btn-text">
+        Filtreleri Temizle
+      </button>
+      
+      <span style="margin-left: auto; font-size: 0.85rem; color: var(--text-muted);">
+        {{ filteredSpots.length }} Kayıt
+      </span>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading || isLoadingAutoParks" class="loading-state">
+    <div class="spinner"></div>
+    <p>Veriler yükleniyor...</p>
+  </div>
+
+  <div *ngIf="error && !isLoading" class="error-state">
+    <span class="state-icon">⚠️</span>
+    <p>{{ error }}</p>
+    <button (click)="loadParkingSpots()" class="btn-text">Tekrar Dene</button>
+  </div>
+
+  <div *ngIf="!selectedAutoPark && !isLoadingAutoParks && autoParks.length > 0" class="empty-state">
+    <span class="state-icon">👆</span>
+    <p>İşlem yapmak için yukarıdan bir otopark seçiniz.</p>
+  </div>
+
+  <div *ngIf="!isLoading && !error && selectedAutoPark && filteredSpots.length > 0" class="spots-grid">
+    
+    <div 
+      *ngFor="let spot of filteredSpots; trackBy: trackBySpotId" 
+      class="spot-card"
+      [class.inactive]="!spot.isActive"
+      (click)="viewSpotDetails(spot)"
+    >
+      <div class="card-header">
+        <div class="spot-id-wrapper">
+          <span class="spot-number">{{ spot.spotNumber }}</span>
+          <span class="spot-floor">{{ spot.floor }}. Kat</span>
+        </div>
+        
+        <div class="status-badge" 
+             [class.occupied]="spot.isActive && spot.isOccupied" 
+             [class.available]="spot.isActive && !spot.isOccupied"
+             [class.inactive]="!spot.isActive">
+          {{ !spot.isActive ? 'Kullanım Dışı' : (spot.isOccupied ? 'Dolu' : 'Müsait') }}
+        </div>
+      </div>
+
+      <div class="card-content">
+        <div class="info-row" style="margin-bottom: 0.5rem;">
+          <span class="type-indicator">
+            <span>{{ getSpotTypeIcon(spot.spotType) }}</span> 
+            {{ getSpotTypeName(spot.spotType) }}
+          </span>
+        </div>
+
+        <div class="info-row" *ngIf="spot.isActive && spot.isOccupied && spot.vehicleId">
+          <span class="icon">🚗</span>
+          <span class="vehicle-plate">{{ spot.vehicleId }}</span>
+        </div>
+        
+        <div class="info-row" *ngIf="spot.isActive && !spot.isOccupied" style="opacity: 0.6;">
+            <span class="icon">✨</span>
+            <span>Park etmeye hazır</span>
+        </div>
+
+        <div class="info-row" *ngIf="!spot.isActive" style="color: var(--text-muted); font-style: italic;">
+          <span class="icon">🚫</span>
+          <span>Hizmet verilemiyor</span>
+      </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div *ngIf="!isLoading && !error && selectedAutoPark && filteredSpots.length === 0" class="empty-state">
+    <span class="state-icon">🔍</span>
+    <p>Aradığınız kriterlere uygun park alanı bulunamadı.</p>
+    <button (click)="clearAllFilters()" class="btn-text">Filtreleri Temizle</button>
+  </div>
+
+</div>

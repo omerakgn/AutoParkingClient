@@ -1,6 +1,7 @@
 import { Token } from "./token";
 
 export class LoginResponse{
+    Uid? : string;
     token: string = '';
     success: boolean | undefined;
     isFirstLogin: boolean | undefined;
@@ -8,4 +9,5 @@ export class LoginResponse{
     expiresIn?: number;
     allowedActions?: string[];
     message?:string;
+    role!: 'worker' | 'admin';
 }

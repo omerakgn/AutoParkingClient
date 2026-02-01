@@ -9,7 +9,7 @@ export class SpinnerService {
 
   showSpinner(spinnerNameType: SpinnerType,spinnerTime: number){
     this.spinner.show(spinnerNameType);
-    console.log("showSpinner", spinnerNameType);
+   
     setTimeout(() => this.hideSpinner(spinnerNameType),spinnerTime);
 
   }

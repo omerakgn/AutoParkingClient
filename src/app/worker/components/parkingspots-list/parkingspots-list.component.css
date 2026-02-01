@@ -1,0 +1,431 @@
+/* worker-parkingspots-list.component.css */
+
+/* ============================================
+   VARIABLES & BASE
+   Kurumsal Renk Paleti ve Temel Ayarlar
+   ============================================ */
+:host {
+  --primary-color: #2563eb;       /* Kurumsal Mavi */
+  --primary-hover: #1d4ed8;
+  --bg-page: #f8fafc;            /* Çok açık gri/mavi tonlu arka plan */
+  --bg-card: #ffffff;
+  --bg-input: #ffffff;
+  --bg-hover: #f1f5f9;
+  --bg-inactive-slot: #f1f5f9;
+
+  --text-main: #0f172a;          /* Koyu Lacivert/Siyah */
+  --text-muted: #64748b;
+  --border-subtle: #e2e8f0;
+  
+  --status-success-bg: #dcfce7;
+  --status-success-text: #166534;
+  --status-occupied-bg: #fee2e2;
+  --status-occupied-text: #991b1b;
+  --status-inactive-bg: #334155; 
+  --status-inactive-text: #ffffff;
+
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --radius-std: 12px;
+
+  --select-arrow-color: %2364748b; 
+}
+
+/* --- DARK THEME OVERRIDES --- */
+:host-context(.dark-theme) {
+  --primary-color: #3b82f6;
+  --primary-hover: #60a5fa;
+
+  --bg-page: #0f172a;
+  --bg-card: #1e293b;
+  --bg-input: #1e293b;
+  --bg-hover: #334155;
+  --bg-inactive-slot: #0f172a;
+
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  
+  --border-subtle: #334155;
+
+  --status-success-bg: #064e3b;
+  --status-success-text: #6ee7b7;
+  --status-occupied-bg: #7f1d1d;
+  --status-occupied-text: #fca5a5;
+  
+  --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+  --shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+
+   --select-arrow-color: %2394a3b8;
+}
+
+
+/* ============================================
+   LAYOUT & HEADER
+   ============================================ */
+.parking-spots-container {
+  padding: 2rem;
+  max-width: 1600px;
+  margin: 0 auto;
+  background-color: var(--bg-page);
+  min-height: 100vh;
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.header-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-std);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-card);
+}
+
+/* Üst Kısım */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Worker panelinde otopark seçimi olmadığı için ortaladık */
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.page-title h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+
+.page-title p {
+  margin: 0.25rem 0 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Sağ Üst Aksiyonlar (Refresh & Stats) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* İstatistik Kartları */
+.stats-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg-hover);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.stat-pill strong {
+  color: var(--text-main);
+}
+
+/* ============================================
+   FILTERS TOOLBAR
+   ============================================ */
+.filters-toolbar {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 1.5rem;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  max-width: 400px;
+}
+
+.filter-group {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* ============================================
+   FORM ELEMENTS
+   ============================================ */
+.select-corporate,
+.input-corporate {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.input-corporate {
+  padding-right: 2.5rem;
+}
+
+.select-corporate {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 2.5rem;
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.25em 1.25em;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='var(--select-arrow-color)' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+}
+
+.select-corporate option {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+}
+
+.select-corporate:focus,
+.input-corporate:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Butonlar */
+.btn-refresh {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-refresh:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background: var(--bg-hover);
+}
+
+.btn-icon-only {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.btn-icon-only:hover {
+  color: var(--text-main);
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: all 0.2s;
+}
+
+.btn-text:hover {
+  color: var(--primary-color);
+  text-decoration-color: var(--primary-color);
+}
+
+/* ============================================
+   SPOTS GRID (Modern Card)
+   ============================================ */
+.spots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.spot-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-std);
+  padding: 1.25rem;
+  position: relative;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+.spot-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--primary-color);
+}
+
+/* Card Header */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.spot-id-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.spot-number {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.spot-floor {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Badges */
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  z-index: 10;
+}
+
+.status-badge.occupied { background: var(--status-occupied-bg); color: var(--status-occupied-text); }
+.status-badge.available { background: var(--status-success-bg); color: var(--status-success-text); }
+.status-badge.inactive { background: var(--status-inactive-bg); color: var(--status-inactive-text); border: 1px solid var(--border-subtle); }
+
+/* Card Content */
+.card-content {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1rem;
+  margin-top: auto;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.info-row .icon {
+  width: 20px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.vehicle-plate {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 600;
+  color: var(--text-main);
+  background: var(--bg-hover);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+}
+
+.type-indicator {
+  font-size: 0.85rem;
+  color: var(--text-main);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ============================================
+   INACTIVE STATE (Blur & Dashed)
+   ============================================ */
+.spot-card.inactive {
+  background-color: var(--bg-inactive-slot);
+  border-color: var(--border-subtle);
+  border-style: dashed;
+  user-select: none;
+  box-shadow: none;
+}
+
+.spot-card.inactive .card-content,
+.spot-card.inactive .spot-id-wrapper {
+  filter: blur(1.5px) grayscale(100%);
+  opacity: 0.5;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.spot-card.inactive:hover .card-content,
+.spot-card.inactive:hover .spot-id-wrapper {
+  filter: blur(0.5px) grayscale(50%);
+  opacity: 0.8;
+}
+
+/* ============================================
+   UTILITY STATES
+   ============================================ */
+.loading-state, .empty-state, .error-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--bg-card);
+  border-radius: var(--radius-std);
+  border: 1px dashed var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.state-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  display: block;
+  opacity: 0.5;
+}
+
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--border-subtle);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .parking-spots-container { padding: 1rem; }
+  .filters-toolbar { flex-direction: column; align-items: stretch; }
+  .top-bar { flex-direction: column; align-items: flex-start; }
+  .header-actions { width: 100%; justify-content: space-between; }
+  .search-box { max-width: 100%; }
+  .filter-group { display: grid; grid-template-columns: 1fr 1fr; }
+}

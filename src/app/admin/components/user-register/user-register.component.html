@@ -1,0 +1,262 @@
+<!-- ngx-spinner komponenti - sayfanın en altına ekleyin -->
+<ngx-spinner 
+  [bdColor]="'rgba(0,0,0,0.6)'" 
+  size="medium" 
+  [color]="'var(--bg-primary)'" 
+  type="ball-scale-multiple">
+  <p [style.color]="'var(--text-primary)'" [style.fontSize]="'16px'" [style.marginTop]="'10px'">
+    İşlem yapılıyor...
+  </p>
+</ngx-spinner>
+
+<div class="min-h-screen py-12 px-4">
+    <div class="max-w-2xl mx-auto">
+        <!-- Success Message -->
+        <div *ngIf="showSuccessMessage" class="success-message">
+            <div class="success-card">
+                <!-- Dinamik ikon -->
+                <div class="mb-4">
+                    <div *ngIf="!isUserExisted" class="success-icon">
+                        ✓
+                    </div>
+                    <div *ngIf="isUserExisted" class="update-icon">
+                        ⟳
+                    </div>
+                </div>
+                
+                <!-- Dinamik başlık -->
+                <h2 class="success-title">
+                    {{ isUserExisted ? 'Bilgiler Güncellendi!' : 'Kayıt Başarılı!' }}
+                </h2>
+                
+                <!-- Backend'den gelen mesaj -->
+                <p class="success-message-text">
+                    {{ successMessage }}
+                </p>
+                
+                <!-- Dinamik açıklama -->
+                <p *ngIf="!isUserExisted" class="success-description">
+                    En kısa sürede e-posta adresiniz üzerinden bilgilendirme yapılacaktır.
+                </p>
+                
+                <p *ngIf="isUserExisted" class="success-description">
+                    Mevcut kullanıcı bilgileriniz başarıyla güncellendi.
+                </p>
+                
+                <button 
+                    type="button"
+                    (click)="homePage()" 
+                    class="success-button">
+                    {{ 'Ana Sayfa' }}
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Form -->
+        <div *ngIf="!showSuccessMessage" class="form-card">
+            <!-- Header -->
+            <div class="form-header">
+                <div class="form-header-content">
+                    <i class="lucide-user-plus form-header-icon"></i>
+                    <div>
+                        <h1 class="form-title">İşletme Kayıt Formu</h1>
+                        <p class="form-subtitle">Bilgilerinizi eksiksiz doldurunuz</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="form-body">
+                <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+                                     
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="lucide-building"></i>
+                            <span>Şirket Adı *</span>
+                        </label>
+                        <input
+                            type="text"
+                            formControlName="businessName"
+                            class="form-input"
+                            [class.error]="hasFieldError('businessName')"
+                            placeholder="Şirket adınızı giriniz"
+                            required
+                        />
+                        <div 
+                            class="error-message" 
+                            [class.show]="hasFieldError('businessName')">
+                            {{ getFieldError('businessName') }}
+                        </div>
+                    </div>
+                    
+                    <!-- Ad Soyad -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="lucide-user"></i>
+                                <span>Ad *</span>
+                            </label>
+                            <input
+                                type="text"
+                                formControlName="name"
+                                class="form-input"
+                                [class.error]="hasFieldError('name')"
+                                placeholder="Adınızı giriniz"
+                                required
+                            />
+                            <div 
+                                class="error-message" 
+                                [class.show]="hasFieldError('name')">
+                                {{ getFieldError('name') }}
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="lucide-user"></i>
+                                <span>Soyad *</span>
+                            </label>
+                            <input
+                                type="text"
+                                formControlName="surname"
+                                class="form-input"
+                                [class.error]="hasFieldError('surname')"
+                                placeholder="Soyadınızı giriniz"
+                                required
+                            />
+                            <div 
+                                class="error-message" 
+                                [class.show]="hasFieldError('surname')">
+                                {{ getFieldError('surname') }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- İletişim Bilgileri -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="lucide-phone"></i>
+                                <span>Telefon *</span>
+                            </label>
+                            <input
+                                type="tel"
+                                formControlName="phonenumber"
+                                class="form-input"
+                                [class.error]="hasFieldError('phonenumber')"
+                                placeholder="555 123 45 67"
+                                required
+                            />
+                            <div 
+                                class="error-message" 
+                                [class.show]="hasFieldError('phonenumber')">
+                                {{ getFieldError('phonenumber') }}
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="lucide-mail"></i>
+                                <span>E-posta *</span>
+                            </label>
+                            <input
+                                type="email"
+                                formControlName="email"
+                                class="form-input"
+                                [class.error]="hasFieldError('email')"
+                                placeholder="ornek@email.com"
+                                required
+                            />
+                            <div 
+                                class="error-message" 
+                                [class.show]="hasFieldError('email')">
+                                {{ getFieldError('email') }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dosya Yüklemeleri -->
+                    <div class="file-section">
+                        <h3 class="file-section-title">Belgeler</h3>
+                        
+                        <!-- Kimlik Fotokopisi -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="lucide-file-text"></i>
+                                <span>Kimlik Fotokopisi *</span>
+                            </label>
+                            <div 
+                                class="file-upload-area" 
+                                [class.error]="hasFieldError('identityDocument')">
+                                <input
+                                    type="file"
+                                    (change)="onFileChange($event, 'identityDocument')"
+                                    accept=".jpg,.jpeg,.png,.pdf"
+                                    class="file-input"
+                                    id="identityDocument"
+                                    required
+                                />
+                                <label for="identityDocument" class="file-label">
+                                    <i class="lucide-upload file-upload-icon"></i>
+                                    <p class="file-text">
+                                        {{ files.identityDocument?.name || 'Dosya seçmek için tıklayın' }}
+                                    </p>
+                                    <p class="file-info">JPG, PNG veya PDF (Max 5MB)</p>
+                                </label>
+                            </div>
+                            <div 
+                                class="error-message" 
+                                [class.show]="hasFieldError('identityDocument')">
+                                {{ getFieldError('identityDocument') }}
+                            </div>
+                        </div>
+
+                         <!-- Ticari İşletme Ruhsatı -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="lucide-file-text"></i>
+                                <span>Ticari İşletme Ruhsatı *</span>
+                            </label>
+                            <div 
+                                class="file-upload-area" 
+                                [class.error]="hasFieldError('commercialLicense')">
+                                <input
+                                    type="file"
+                                    (change)="onFileChange($event, 'commercialLicense')"
+                                    accept=".jpg,.jpeg,.png,.pdf"
+                                    class="file-input"
+                                    id="commercialLicense"
+                                    required
+                                />
+                                <label for="commercialLicense" class="file-label">
+                                    <i class="lucide-upload file-upload-icon"></i>
+                                    <p class="file-text">
+                                        {{ files.commercialLicense?.name || 'Dosya seçmek için tıklayın' }}
+                                    </p>
+                                    <p class="file-info">JPG, PNG veya PDF (Max 5MB)</p>
+                                </label>
+                            </div>
+                            <div 
+                                class="error-message" 
+                                [class.show]="hasFieldError('commercialLicense')">
+                                {{ getFieldError('commercialLicense') }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="submit-section">
+                        <button
+                            type="submit"
+                            class="submit-button"
+                            [disabled]="isSubmitting"
+                            [class.loading]="isSubmitting">
+                            <span *ngIf="!isSubmitting">Kayıt Ol</span>
+                            <span *ngIf="isSubmitting">Kayıt yapılıyor...</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

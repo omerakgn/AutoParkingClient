@@ -1,0 +1,272 @@
+<!-- home.component.html -->
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="animated-bg">
+                <div class="bg-shape shape-1"></div>
+                <div class="bg-shape shape-2"></div>
+                <div class="bg-shape shape-3"></div>
+                <div class="bg-shape shape-4"></div>
+                <div class="bg-shape shape-5"></div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge fade-in">
+                    <span class="badge-icon">🅿️</span>
+                    <span>BeforePark Otopark Yönetim Sistemi</span>
+                </div>
+                <h1 class="hero-title slide-up">
+                    Otoparkınızı Kolay ve 
+                    <span class="highlight">Hızlı Yönetin</span>
+                </h1>
+                <p class="hero-description slide-up delay-1">
+                    Park yerlerinizi anlık takip edin, araç giriş-çıkışlarını kaydedin, 
+                    raporlarınızı görüntüleyin. İşinizi kolaylaştıran modern çözüm.
+                </p>
+                <div class="hero-buttons slide-up delay-2">
+                    <a href="#" routerLink="/userregister" class="btn btn-primary">
+                        <span>Hemen Deneyin</span>
+                        <svg class="btn-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                    <a (click)="scrollToSection('how-it-works')" class="btn btn-secondary">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 4V16M10 16L6 12M10 16L14 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Nasıl Çalışır?</span>
+                    </a>
+                </div>
+                
+                <!-- Hero Features -->
+                <div class="hero-features slide-up delay-3">
+                    <div class="hero-feature-item">
+                        <div class="feature-icon-small">✓</div>
+                        <span>Kolay Kurulum</span>
+                    </div>
+                    <div class="hero-feature-item">
+                        <div class="feature-icon-small">✓</div>
+                        <span>Anlık Takip</span>
+                    </div>
+                    <div class="hero-feature-item">
+                        <div class="feature-icon-small">✓</div>
+                        <span>Her Cihazdan Erişim</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">ÖZELLİKLER</span>
+                <h2>İhtiyacınız Olan Her Şey</h2>
+                <p>Otopark yönetiminizi profesyonelce yapmanız için gereken tüm araçlar</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <path d="M16 4V28M16 4L8 12M16 4L24 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M4 20H28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3>Park Yeri Takibi</h3>
+                    <p>Tüm park yerlerinizi anlık olarak görüntüleyin. Hangi alanlar dolu, hangileri boş hemen görebilirsiniz. Kat kat organize edin.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Anlık Görünüm</span>
+                        <span class="tag">Çoklu Kat</span>
+                    </div>
+                </div>
+
+
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <path d="M4 8H28M4 16H28M4 24H28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="8" cy="8" r="2" fill="currentColor"/>
+                                <circle cx="8" cy="16" r="2" fill="currentColor"/>
+                                <circle cx="8" cy="24" r="2" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3>Birden Fazla Otopark</h3>
+                    <p>Birden fazla şubeniz mi var? Hepsini tek yerden yönetin. Her lokasyon için ayrı kapasite ve doluluk bilgisi.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Çoklu Şube</span>
+                        <span class="tag">Tek Panel</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <circle cx="16" cy="10" r="4" stroke="currentColor" stroke-width="2.5"/>
+                                <path d="M24 26C24 21.5817 20.4183 18 16 18C11.5817 18 8 21.5817 8 26" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3>Çalışan Yönetim Paneli</h3>
+                    <p>Çalışanlarınızı sisteme ekleyin ve park alanlarının yönetimini güvenle devredin. Her çalışana özel yetkilendirme yapın.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Yetki Kontrolü</span>
+                        <span class="tag">Güvenli</span>
+                    </div>
+                </div>
+
+          
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">BAŞLARKEN</span>
+                <h2>3 Adımda Kullanmaya Başlayın</h2>
+                <p>Karmaşık işlemler yok, hemen kullanmaya başlayın</p>
+            </div>
+
+            <div class="steps-wrapper">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <div class="step-icon">
+                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                <path d="M20 35C28.2843 35 35 28.2843 35 20C35 11.7157 28.2843 5 20 5C11.7157 5 5 11.7157 5 20C5 28.2843 11.7157 35 20 35Z" stroke="currentColor" stroke-width="2.5"/>
+                                <path d="M20 15V25M15 20H25" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Üye Olun</h3>
+                        <p>E-posta adresiniz ile hesap oluşturun. Bilgileriniz onaylandıktan sonra sistemi kullanmaya başlayın</p>
+                    </div>
+                </div>
+
+                <div class="step-connector"></div>
+
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <div class="step-icon">
+                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                <path d="M10 15H30M10 20H30M10 25H20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M7.5 10H32.5C33.8807 10 35 11.1193 35 12.5V27.5C35 28.8807 33.8807 30 32.5 30H7.5C6.11929 30 5 28.8807 5 27.5V12.5C5 11.1193 6.11929 10 7.5 10Z" stroke="currentColor" stroke-width="2.5"/>
+                            </svg>
+                        </div>
+                        <h3>Otoparkınızı Tanımlayın</h3>
+                        <p>Otopark adı, adres, kapasite gibi temel bilgileri girin. Park alanlarınızı oluşturun.</p>
+                    </div>
+                </div>
+
+                <div class="step-connector"></div>
+
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <div class="step-icon">
+                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                <path d="M35 20L20 35L5 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M20 5V35" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Kullanmaya Başlayın</h3>
+                        <p>Araç giriş-çıkışlarını kaydedin, park yerlerini yönetin.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">AVANTAJLAR</span>
+                <h2>Neden BeforePark Kullanmalısınız?</h2>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Kolay Kullanım</h3>
+                    <p>Karmaşık menüler yok. Sade ve anlaşılır tasarım sayesinde herkes kolayca kullanabilir.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">📱</div>
+                    <h3>Her Cihazdan Erişim</h3>
+                    <p>Bilgisayar, tablet veya telefondan giriş yapın. Uygulama indirmeye gerek yok.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔒</div>
+                    <h3>Güvenli Veri Saklama</h3>
+                    <p>Verileriniz bulutta güvenle saklanır. Veri kaybı endişesi yaşamazsınız.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Anlık Güncellemeler</h3>
+                    <p>Yapılan değişiklikler anında sisteme yansır. Birden fazla kişi aynı anda çalışabilir.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">📊</div>
+                    <h3>Detaylı Raporlar</h3>
+                    <p>Doluluk oranları, araç sayıları ve kullanım istatistiklerinizi görün.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">♿</div>
+                    <h3>Farklı Araç Tipleri</h3>
+                    <p>Standart, motosiklet, kamyon, elektrikli ve engelli araç parkları için ayrı kategoriler.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-background">
+            <div class="cta-shape shape-1"></div>
+            <div class="cta-shape shape-2"></div>
+        </div>
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-icon-large">🚀</div>
+                <h2>Hemen Deneyin</h2>
+                <p>Otopark yönetiminizi kolaylaştırmak için bugün başlayın. Kurulum sadece birkaç dakika sürer.</p>
+                <a href="#" routerLink="/userregister" class="btn btn-white">
+                    <span>Kayıt Ol</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+               
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Component -->
+    <app-footer></app-footer>
+</body>

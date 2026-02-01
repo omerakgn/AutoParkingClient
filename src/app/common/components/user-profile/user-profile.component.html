@@ -1,0 +1,182 @@
+<!-- user-profile.component.html -->
+<div class="profile-container">
+  <div class="profile-card">
+    <!-- Header -->
+    <div class="profile-header">
+      <div class="header-content">
+        <div class="user-info">
+          <h2>{{ currentUser?.name }} {{ currentUser?.surname }}</h2>
+          <p class="business-name" *ngIf="currentUser?.businessName">
+            🏢 {{ currentUser!.businessName }}
+          </p>
+          <p class="user-email">📧 {{ currentUser?.email }}</p>
+          <p class="user-phone" *ngIf="currentUser?.phoneNumber">
+            📱 {{ currentUser!.phoneNumber }}
+          </p>
+          <p class="member-since" *ngIf="currentUser?.createdDate">
+            📅 Üyelik: {{ currentUser!.createdDate | date:'dd/MM/yyyy' }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-overlay" *ngIf="isLoading">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Profile Information Section -->
+    <div class="profile-section">
+      <div class="section-header">
+        <h3>Profil Bilgileri</h3>
+        <button 
+          class="btn-edit" 
+          *ngIf="!isEditMode" 
+          (click)="enableEditMode()"
+          [disabled]="isLoading">
+          ✏️ Düzenle
+        </button>
+      </div>
+
+      <form [formGroup]="profileForm" (ngSubmit)="onSubmitProfile()">
+        <div class="form-row">
+          <div class="form-group" [class.error]="profileForm.get('name')?.invalid && profileForm.get('name')?.touched">
+            <label for="name">İsim *</label>
+            <input 
+              type="text" 
+              id="name" 
+              formControlName="name"
+              [readonly]="!isEditMode"
+              placeholder="İsminizi giriniz">
+            <span class="error-message" *ngIf="profileForm.get('name')?.invalid && profileForm.get('name')?.touched">
+              {{ formErrors.name }}
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="surname">Soyisim</label>
+            <input 
+              type="text" 
+              id="surname" 
+              formControlName="surname"
+              [readonly]="!isEditMode"
+              placeholder="Soyisminizi giriniz">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="businessName">İşletme Adı</label>
+          <input 
+            type="text" 
+            id="businessName" 
+            formControlName="businessName"
+            [readonly]="!isEditMode"
+            placeholder="İşletme adınızı giriniz">
+        </div>
+
+        <div class="form-group" [class.error]="profileForm.get('phoneNumber')?.invalid && profileForm.get('phoneNumber')?.touched">
+          <label for="phoneNumber">Telefon Numarası</label>
+          <input 
+            type="tel" 
+            id="phoneNumber" 
+            formControlName="phoneNumber"
+            [readonly]="!isEditMode"
+            placeholder="5XXXXXXXXX">
+          <span class="error-message" *ngIf="profileForm.get('phoneNumber')?.invalid && profileForm.get('phoneNumber')?.touched">
+            {{ formErrors.phoneNumber }}
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-posta Adresi</label>
+          <input 
+            type="email" 
+            id="email" 
+            formControlName="email"
+            readonly>
+          <span class="help-text">
+            ℹ️ E-posta adresi değiştirilemez
+          </span>
+        </div>
+
+        <div class="form-actions" *ngIf="isEditMode">
+          <button type="button" class="btn btn-secondary" (click)="cancelEdit()">
+            İptal
+          </button>
+          <button 
+            type="submit" 
+            class="btn btn-primary" 
+            [disabled]="profileForm.invalid || isLoading">
+            💾 Kaydet
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Password Change Section -->
+    <div class="profile-section password-section">
+      <div class="section-header">
+        <h3>Şifre Değiştir</h3>
+        <button 
+          class="btn-toggle" 
+          (click)="togglePasswordSection()"
+          [disabled]="isLoading">
+          {{ showPasswordSection ? '▲' : '▼' }}
+        </button>
+      </div>
+
+      <div class="password-form-container" *ngIf="showPasswordSection">
+        <form [formGroup]="passwordForm" (ngSubmit)="onSubmitPassword()">
+          <div class="form-group" [class.error]="passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched">
+            <label for="newPassword">Yeni Şifre</label>
+            <div class="password-input-wrapper">
+              <input 
+                [type]="showNewPassword ? 'text' : 'password'" 
+                id="newPassword" 
+                formControlName="newPassword"
+                placeholder="Yeni şifrenizi giriniz">
+              <button 
+                type="button" 
+                class="toggle-password-btn" 
+                (click)="togglePasswordVisibility('new')">
+                {{ showNewPassword ? '👁️' : '👁️‍🗨️' }}
+              </button>
+            </div>
+            <span class="error-message" *ngIf="passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched">
+              {{ passwordErrors.newPassword }}
+            </span>
+          </div>
+
+          <div class="form-group" [class.error]="passwordForm.hasError('passwordMismatch') && passwordForm.get('confirmPassword')?.touched">
+            <label for="confirmPassword">Yeni Şifre (Tekrar)</label>
+            <div class="password-input-wrapper">
+              <input 
+                [type]="showConfirmPassword ? 'text' : 'password'" 
+                id="confirmPassword" 
+                formControlName="confirmPassword"
+                placeholder="Yeni şifrenizi tekrar giriniz">
+              <button 
+                type="button" 
+                class="toggle-password-btn" 
+                (click)="togglePasswordVisibility('confirm')">
+                {{ showConfirmPassword ? '👁️' : '👁️‍🗨️' }}
+              </button>
+            </div>
+            <span class="error-message" *ngIf="passwordForm.hasError('passwordMismatch') && passwordForm.get('confirmPassword')?.touched">
+              {{ passwordErrors.confirmPassword }}
+            </span>
+          </div>
+
+          <div class="form-actions">
+            <button 
+              type="submit" 
+              class="btn btn-primary full-width" 
+              [disabled]="passwordForm.invalid || isLoading">
+              🔒 Şifreyi Değiştir
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

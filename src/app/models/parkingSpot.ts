@@ -1,8 +1,10 @@
 import { ParkingSpotType } from "../enums/parkingspottype";
 
 export interface ParkingSpot {
-  id?: string;
+ id?: string;
   spotNumber: string;
+  isOccupied: boolean;
+  vehicleId?: string;
   floor: number;
   spotType: ParkingSpotType;
   isActive: boolean;

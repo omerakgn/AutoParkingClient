@@ -1,0 +1,62 @@
+<!-- delete-confirm-dialog.component.html -->
+<h2 mat-dialog-title>
+  <div class="dialog-title-content">
+    <span class="delete-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+        <line x1="10" y1="11" x2="10" y2="17"/>
+        <line x1="14" y1="11" x2="14" y2="17"/>
+      </svg>
+    </span>
+    {{ data.title }}
+  </div>
+</h2>
+
+<mat-dialog-content>
+  <div class="delete-dialog-content">
+    <!-- Özel mesaj varsa -->
+    <p *ngIf="data.message" class="main-message">
+      {{ data.message }}
+    </p>
+    
+    <!-- Varsayılan silme mesajı -->
+    <p *ngIf="!data.message && data.itemName" class="main-message">
+      <strong class="item-name">{{ data.itemName }}</strong>
+      <span *ngIf="data.itemType"> {{ data.itemType }}</span>
+      silinecektir.
+    </p>
+    
+    <!-- Genel silme mesajı -->
+    <p *ngIf="!data.message && !data.itemName" class="main-message">
+      Bu öğeyi silmek istediğinizden emin misiniz?
+    </p>
+    
+    <!-- Uyarı mesajı -->
+    <div *ngIf="data.isDangerous" class="warning-box">
+      <div class="warning-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <p class="warning-text">
+        {{ data.warningMessage || 'Bu işlem geri alınamaz. Silindikten sonra veriler kurtarılamaz.' }}
+      </p>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button class="cancel-button" (click)="onCancel()">
+    {{ data.cancelText }}
+  </button>
+  <button mat-button class="delete-button" [class.dangerous]="data.isDangerous" (click)="onConfirm()">
+    <span class="button-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+      </svg>
+    </span>
+    {{ data.confirmText }}
+  </button>
+</mat-dialog-actions>

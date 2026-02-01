@@ -1,84 +1,82 @@
-/* shared/bootstrap-modal/bootstrap-modal.component.css */
+/* shared/image-modal/image-modal.component.css */
 
 /* ============================================
-   BOOTSTRAP MODAL DARK THEME OVERRIDES
+   IMAGE MODAL DARK THEME VARIABLES
    ============================================ */
 
-/* Host element dark theme detection */
-:host-context(.dark-theme) .modal-content,
-:host-context(body.dark-theme) .modal-content,
-.dark-theme .modal-content,
-body.dark-theme .modal-content {
+:root {
+  --bg-primary: #1f2937;
+  --bg-secondary: #111827;
+  --bg-tertiary: #374151;
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+  --border-color: #4b5563;
+  --border-hover: #6b7280;
+  --accent-color: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-light: rgba(59, 130, 246, 0.25);
+  --success-color: #10b981;
+  --error-color: #ef4444;
+  --warning-color: #f59e0b;
+  --warning-bg: rgba(245, 158, 11, 0.1);
+  --error-bg: rgba(239, 68, 68, 0.1);
+  --success-bg: rgba(16, 185, 129, 0.1);
+}
+
+/* ============================================
+   IMAGE MODAL SPECIFIC STYLES
+   ============================================ */
+
+/* Modal Dialog Configuration */
+.image-modal .modal-dialog {
+  max-width: 120vw !important;
+  width: auto !important;
+  margin: 2rem auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: calc(100vh - 4rem) !important;
+}
+
+/* Modal Content Container */
+.image-modal .modal-content {
   background-color: var(--bg-primary) !important;
   border: 2px solid var(--border-color) !important;
   border-radius: 15px !important;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9) !important;
+  width: auto !important;
+  max-width: 95vw !important;
+  max-height: 90vh !important;
+  overflow: hidden !important;
   color: var(--text-primary) !important;
 }
 
-/* Fallback for when CSS variables are not available */
-:host-context(.dark-theme) .modal-content,
-:host-context(body.dark-theme) .modal-content,
-.dark-theme .modal-content,
-body.dark-theme .modal-content {
-  background-color: #1f2937 !important;
-  border-color: #4b5563 !important;
-  color: #f9fafb !important;
-}
+/* ============================================
+   MODAL HEADER STYLES
+   ============================================ */
 
-/* Modal Genel Stilleri */
-.modal {
-  z-index: 999999;
-}
-
-/* Modal Header - Enhanced Dark Theme Support */
-:host-context(.dark-theme) .modal-header,
-:host-context(body.dark-theme) .modal-header,
-.dark-theme .modal-header,
-body.dark-theme .modal-header {
-  background: linear-gradient(135deg, var(--bg-secondary, #111827), var(--bg-primary, #1f2937)) !important;
-  border-bottom: 2px solid var(--border-color, #4b5563) !important;
+.image-modal .modal-header {
+  background: linear-gradient(135deg, var(--bg-secondary), var(--bg-primary)) !important;
+  border-bottom: 2px solid var(--border-color) !important;
   border-radius: 15px 15px 0 0 !important;
-  padding: 1.5rem !important;
+  padding: 1rem 1.5rem !important;
+  min-height: auto !important;
 }
 
-:host-context(.dark-theme) .modal-title,
-:host-context(body.dark-theme) .modal-title,
-.dark-theme .modal-title,
-body.dark-theme .modal-title {
-  font-size: 1.25rem !important;
+.image-modal .modal-title {
+  font-size: 1.1rem !important;
   font-weight: 600 !important;
-  color: var(--text-primary, #f9fafb) !important;
+  color: var(--text-primary) !important;
   margin: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 400px !important;
 }
 
-/* Modal Body - Enhanced Dark Theme Support */
-:host-context(.dark-theme) .modal-body,
-:host-context(body.dark-theme) .modal-body,
-.dark-theme .modal-body,
-body.dark-theme .modal-body {
-  background-color: var(--bg-primary, #1f2937) !important;
-  padding: 2rem !important;
-  color: var(--text-primary, #f9fafb) !important;
-}
-
-/* Modal Footer - Enhanced Dark Theme Support */
-:host-context(.dark-theme) .modal-footer,
-:host-context(body.dark-theme) .modal-footer,
-.dark-theme .modal-footer,
-body.dark-theme .modal-footer {
-  background: linear-gradient(135deg, var(--bg-primary, #1f2937), var(--bg-secondary, #111827)) !important;
-  border-top: 2px solid var(--border-color, #4b5563) !important;
-  border-radius: 0 0 15px 15px !important;
-  padding: 1.5rem !important;
-}
-
-/* Close Button Dark Theme - Enhanced */
-:host-context(.dark-theme) .btn-close-white,
-:host-context(body.dark-theme) .btn-close-white,
-.dark-theme .btn-close-white,
-body.dark-theme .btn-close-white,
-.btn-close-white {
+/* Close Button Styling */
+.image-modal .btn-close {
   filter: invert(1) grayscale(100%) brightness(200%) !important;
   opacity: 0.8 !important;
   transition: all 0.3s ease !important;
@@ -86,340 +84,298 @@ body.dark-theme .btn-close-white,
   height: 1.5rem !important;
 }
 
-:host-context(.dark-theme) .btn-close-white:hover,
-:host-context(body.dark-theme) .btn-close-white:hover,
-.dark-theme .btn-close-white:hover,
-body.dark-theme .btn-close-white:hover,
-.btn-close-white:hover {
+.image-modal .btn-close:hover {
   opacity: 1 !important;
   transform: scale(1.1) !important;
   filter: invert(1) grayscale(100%) brightness(300%) !important;
 }
 
-:host-context(.dark-theme) .btn-close-white:focus,
-:host-context(body.dark-theme) .btn-close-white:focus,
-.dark-theme .btn-close-white:focus,
-body.dark-theme .btn-close-white:focus,
-.btn-close-white:focus {
-  box-shadow: 0 0 0 0.25rem var(--accent-light, rgba(59, 130, 246, 0.25)) !important;
-  opacity: 1 !important;
-}
-
-/* Modal Backdrop Dark Theme - Enhanced */
-:host-context(.dark-theme) .modal-backdrop,
-:host-context(body.dark-theme) .modal-backdrop,
-.dark-theme .modal-backdrop,
-body.dark-theme .modal-backdrop,
-.modal-backdrop {
-  background-color: rgba(0, 0, 0, 0.8) !important;
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-}
-
-:host-context(.dark-theme) .modal-backdrop.show,
-:host-context(body.dark-theme) .modal-backdrop.show,
-.dark-theme .modal-backdrop.show,
-body.dark-theme .modal-backdrop.show,
-.modal-backdrop.show {
+.image-modal .btn-close:focus {
+  box-shadow: 0 0 0 0.25rem var(--accent-light) !important;
   opacity: 1 !important;
 }
 
 /* ============================================
-   FORM ELEMENTS DARK THEME IN MODAL
+   MODAL BODY STYLES
    ============================================ */
 
-.modal-body .form-label {
-  color: var(--text-primary) !important;
-  font-weight: 600 !important;
-  margin-bottom: 0.75rem !important;
+.image-modal .modal-body {
+  background-color: var(--bg-primary) !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  min-height: 300px !important;
+  max-height: calc(90vh - 140px) !important;
+  overflow: hidden !important;
 }
 
-.modal-body .form-control,
-.modal-body .form-select {
-  background-color: var(--bg-secondary) !important;
-  border: 2px solid var(--border-color) !important;
-  color: var(--text-primary) !important;
-  font-size: 0.95rem !important;
-  padding: 0.75rem 1rem !important;
+/* Image Container */
+.image-modal .image-container {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+/* Main Image Styling */
+.image-modal .modal-image {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
   border-radius: 8px !important;
-  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+  transition: transform 0.3s ease !important;
+  cursor: grab !important;
 }
 
-.modal-body .form-control:focus,
-.modal-body .form-select:focus {
-  background-color: var(--bg-secondary) !important;
-  border-color: var(--accent-color) !important;
-  box-shadow: 0 0 0 0.25rem var(--accent-light) !important;
-  color: var(--text-primary) !important;
-  outline: none !important;
+.image-modal .modal-image:active {
+  cursor: grabbing !important;
 }
 
-.modal-body .form-control::placeholder {
+.image-modal .modal-image:hover {
+  transform: scale(1.02) !important;
+}
+
+/* ============================================
+   LOADING AND ERROR STATES
+   ============================================ */
+
+/* Loading State */
+.image-modal .image-loading {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
   color: var(--text-muted) !important;
-  opacity: 0.8 !important;
+  text-align: center !important;
 }
 
-/* Input Group Dark Theme */
-.modal-body .input-group-text {
-  background-color: var(--bg-tertiary) !important;
-  border: 2px solid var(--border-color) !important;
-  color: var(--text-primary) !important;
-  font-weight: 500 !important;
-}
-
-/* Form Validation */
-.modal-body .form-control.is-invalid,
-.modal-body .form-select.is-invalid {
-  border-color: var(--error-color) !important;
-  box-shadow: 0 0 0 0.25rem rgba(239, 68, 68, 0.25) !important;
-}
-
-.modal-body .invalid-feedback {
-  display: block !important;
-  color: var(--error-color) !important;
-  font-size: 0.875rem !important;
-  margin-top: 0.5rem !important;
-  font-weight: 500 !important;
-}
-
-/* Form Text */
-.modal-body .form-text {
-  color: var(--text-muted) !important;
-  font-size: 0.825rem !important;
-  margin-top: 0.5rem !important;
-}
-
-.modal-body .form-text.text-success {
-  color: var(--success-color) !important;
-}
-
-/* Switch Toggle Dark Theme */
-.modal-body .form-check-input {
-  background-color: var(--bg-tertiary) !important;
-  border: 2px solid var(--border-color) !important;
+.image-modal .loading-spinner {
   width: 3rem !important;
-  height: 1.5rem !important;
+  height: 3rem !important;
+  border: 3px solid var(--border-color) !important;
+  border-top: 3px solid var(--accent-color) !important;
+  border-radius: 50% !important;
+  animation: spin 1s linear infinite !important;
+  margin: 0 auto 1rem auto !important;
 }
 
-.modal-body .form-check-input:checked {
-  background-color: var(--success-color) !important;
-  border-color: var(--success-color) !important;
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
-.modal-body .form-check-input:focus {
-  box-shadow: 0 0 0 0.25rem var(--accent-light) !important;
-}
-
-.modal-body .form-check-label {
-  color: var(--text-primary) !important;
-  font-weight: 500 !important;
-  margin-left: 1rem !important;
-}
-
-/* ============================================
-   CARD COMPONENTS IN MODAL
-   ============================================ */
-
-.modal-body .card {
-  background-color: var(--bg-secondary) !important;
-  border: 2px solid var(--border-color) !important;
-  border-radius: 12px !important;
-}
-
-.modal-body .card-header {
-  background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary)) !important;
-  border-bottom: 1px solid var(--border-color) !important;
-  border-radius: 12px 12px 0 0 !important;
-  padding: 1rem 1.25rem !important;
-}
-
-.modal-body .card-title {
-  color: var(--text-primary) !important;
-  font-size: 1rem !important;
-  font-weight: 600 !important;
-  margin: 0 !important;
-}
-
-.modal-body .card-body {
-  padding: 1.25rem !important;
-}
-
-/* ============================================
-   BADGE COMPONENTS IN MODAL
-   ============================================ */
-
-.modal-body .badge {
-  font-size: 0.8rem !important;
-  font-weight: 600 !important;
-  padding: 0.5rem 0.75rem !important;
-  border-radius: 20px !important;
-}
-
-.modal-body .badge.bg-success {
-  background-color: var(--success-color) !important;
-  color: #ffffff !important;
-}
-
-.modal-body .badge.bg-danger {
-  background-color: var(--error-color) !important;
-  color: #ffffff !important;
-}
-
-.modal-body .badge.bg-warning {
-  background-color: var(--warning-color) !important;
-  color: #000000 !important;
-}
-
-.modal-body .badge.bg-info {
-  background-color: var(--accent-color) !important;
-  color: #ffffff !important;
-}
-
-/* ============================================
-   ALERT COMPONENTS IN MODAL
-   ============================================ */
-
-.modal-body .alert {
-  border-radius: 12px !important;
-  border: 2px solid !important;
-  font-weight: 500 !important;
-  margin-bottom: 1rem !important;
-}
-
-.modal-body .alert-warning {
-  background-color: var(--warning-bg) !important;
-  border-color: var(--warning-color) !important;
-  color: var(--warning-color) !important;
-}
-
-.modal-body .alert-danger {
-  background-color: var(--error-bg) !important;
-  border-color: var(--error-color) !important;
+/* Error State */
+.image-modal .image-error {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
   color: var(--error-color) !important;
-}
-
-.modal-body .alert-success {
-  background-color: var(--success-bg) !important;
-  border-color: var(--success-color) !important;
-  color: var(--success-color) !important;
-}
-
-.modal-body .alert-info {
-  background-color: var(--accent-light) !important;
-  border-color: var(--accent-color) !important;
-  color: var(--accent-color) !important;
-}
-
-.modal-body .alert-link {
-  color: inherit !important;
-  font-weight: 600 !important;
-  text-decoration: underline !important;
-}
-
-.modal-body .alert-link:hover {
-  opacity: 0.8 !important;
+  text-align: center !important;
 }
 
 /* ============================================
-   BUTTON COMPONENTS IN MODAL
+   ZOOM CONTROLS
    ============================================ */
 
-.modal-body .btn,
-.modal-footer .btn {
+.image-modal .zoom-controls {
+  position: absolute !important;
+  top: 1rem !important;
+  right: 1rem !important;
+  display: flex !important;
+  gap: 0.5rem !important;
+  z-index: 10 !important;
+  transition: opacity 0.3s ease !important;
+}
+
+.image-modal .zoom-btn {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: rgba(0, 0, 0, 0.7) !important;
+  border: 2px solid var(--border-color) !important;
+  color: white !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  font-weight: bold !important;
+  font-size: 1.2rem !important;
+}
+
+.image-modal .zoom-btn:hover {
+  background: var(--accent-color) !important;
+  border-color: var(--accent-color) !important;
+  transform: scale(1.1) !important;
+}
+
+.image-modal .zoom-btn:focus {
+  outline: 2px solid var(--accent-color) !important;
+  outline-offset: 2px !important;
+}
+
+.image-modal .zoom-btn:active {
+  transform: scale(0.95) !important;
+}
+
+/* ============================================
+   MODAL FOOTER STYLES
+   ============================================ */
+
+.image-modal .modal-footer {
+  background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary)) !important;
+  border-top: 2px solid var(--border-color) !important;
+  border-radius: 0 0 15px 15px !important;
+  padding: 1rem 1.5rem !important;
+  min-height: auto !important;
+}
+
+.image-modal .image-info {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 1rem !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+}
+
+/* Image Details */
+.image-modal .image-details {
+  display: flex !important;
+  gap: 1.5rem !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+}
+
+.image-modal .detail-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  color: var(--text-secondary) !important;
+  font-size: 0.875rem !important;
+}
+
+.image-modal .detail-icon {
+  color: var(--accent-color) !important;
+  font-size: 1rem !important;
+}
+
+.image-modal .detail-value {
   font-weight: 500 !important;
-  padding: 0.75rem 1.5rem !important;
+  color: var(--text-primary) !important;
+}
+
+/* ============================================
+   ACTION BUTTONS
+   ============================================ */
+
+.image-modal .modal-actions {
+  display: flex !important;
+  gap: 0.75rem !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+}
+
+.image-modal .btn-action {
+  padding: 0.5rem 1rem !important;
   border-radius: 8px !important;
-  border: none !important;
+  border: 2px solid var(--border-color) !important;
+  background: var(--bg-tertiary) !important;
+  color: var(--text-primary) !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
   transition: all 0.3s ease !important;
   text-decoration: none !important;
   display: inline-flex !important;
   align-items: center !important;
-  justify-content: center !important;
   gap: 0.5rem !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
 }
 
-.modal-body .btn:hover,
-.modal-footer .btn:hover {
+.image-modal .btn-action:hover {
+  background: var(--accent-color) !important;
+  border-color: var(--accent-color) !important;
+  color: white !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
+  text-decoration: none !important;
 }
 
-.modal-body .btn:disabled,
-.modal-footer .btn:disabled {
-  opacity: 0.6 !important;
-  cursor: not-allowed !important;
-  transform: none !important;
-  box-shadow: none !important;
+.image-modal .btn-action:focus {
+  outline: 2px solid var(--accent-color) !important;
+  outline-offset: 2px !important;
 }
 
-.modal-body .btn-success,
-.modal-footer .btn-success {
-  background: linear-gradient(135deg, var(--success-color), #20c997) !important;
-  color: #ffffff !important;
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3) !important;
+.image-modal .btn-action:active {
+  transform: translateY(0) !important;
 }
 
-.modal-body .btn-success:hover,
-.modal-footer .btn-success:hover {
-  background: linear-gradient(135deg, #20c997, var(--success-color)) !important;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4) !important;
-  color: #ffffff !important;
+/* Download Button Variant */
+.image-modal .btn-action.btn-download {
+  background: var(--success-color) !important;
+  border-color: var(--success-color) !important;
+  color: white !important;
 }
 
-.modal-body .btn-primary,
-.modal-footer .btn-primary {
-  background: linear-gradient(135deg, var(--accent-color), var(--accent-hover)) !important;
-  color: #ffffff !important;
-  box-shadow: 0 2px 8px var(--accent-light) !important;
+.image-modal .btn-action.btn-download:hover {
+  background: #0d9f6e !important;
+  border-color: #0d9f6e !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
 }
 
-.modal-body .btn-primary:hover,
-.modal-footer .btn-primary:hover {
-  background: linear-gradient(135deg, var(--accent-hover), var(--accent-color)) !important;
-  box-shadow: 0 4px 12px var(--accent-light) !important;
-  color: #ffffff !important;
+/* ============================================
+   BACKDROP STYLING
+   ============================================ */
+
+.image-modal .modal-backdrop,
+.image-modal + .modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.9) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
 }
 
-.modal-body .btn-secondary,
-.modal-footer .btn-secondary {
-  background: linear-gradient(135deg, var(--text-secondary), #5a6268) !important;
-  color: #ffffff !important;
-  box-shadow: 0 2px 8px rgba(108, 117, 125, 0.3) !important;
+.image-modal .modal-backdrop.show,
+.image-modal + .modal-backdrop.show {
+  opacity: 1 !important;
 }
 
-.modal-body .btn-secondary:hover,
-.modal-footer .btn-secondary:hover {
-  background: linear-gradient(135deg, #5a6268, var(--text-secondary)) !important;
-  box-shadow: 0 4px 12px rgba(108, 117, 125, 0.4) !important;
-  color: #ffffff !important;
+/* ============================================
+   FULLSCREEN MODE
+   ============================================ */
+
+.image-modal.fullscreen .modal-dialog {
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  margin: 0 !important;
 }
 
-.modal-body .btn-outline-danger,
-.modal-footer .btn-outline-danger {
-  border: 2px solid var(--error-color) !important;
-  color: var(--error-color) !important;
-  background: transparent !important;
+.image-modal.fullscreen .modal-content {
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  border-radius: 0 !important;
+  border: none !important;
 }
 
-.modal-body .btn-outline-danger:hover,
-.modal-footer .btn-outline-danger:hover {
-  background: var(--error-color) !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4) !important;
+.image-modal.fullscreen .modal-header {
+  border-radius: 0 !important;
 }
 
-.modal-body .btn-danger,
-.modal-footer .btn-danger {
-  background: linear-gradient(135deg, var(--error-color), #c82333) !important;
-  color: #ffffff !important;
-  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3) !important;
+.image-modal.fullscreen .modal-footer {
+  border-radius: 0 !important;
 }
 
-.modal-body .btn-danger:hover,
-.modal-footer .btn-danger:hover {
-  background: linear-gradient(135deg, #c82333, var(--error-color)) !important;
-  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4) !important;
-  color: #ffffff !important;
+.image-modal.fullscreen .modal-body {
+  max-height: calc(100vh - 120px) !important;
 }
 
 /* ============================================
@@ -428,164 +384,180 @@ body.dark-theme .modal-backdrop.show,
 
 /* Large screens - lg */
 @media (min-width: 992px) {
-  .modal-lg {
-    max-width: 900px !important;
-  }
-  
-  .modal-xl {
-    max-width: 1140px !important;
+  .image-modal .modal-dialog {
+    max-width: 1200px !important;
   }
 }
 
 /* Medium screens - md */
 @media (max-width: 991.98px) {
-  .modal-dialog {
-    max-width: 90% !important;
-    margin: 1rem auto !important;
+  .image-modal .modal-dialog {
+    margin: 1.5rem !important;
+    max-width: calc(100vw - 3rem) !important;
   }
-  
-  .modal-header,
-  .modal-body,
-  .modal-footer {
+
+  .image-modal .modal-content {
+    max-height: calc(100vh - 3rem) !important;
+  }
+
+  .image-modal .modal-body {
+    max-height: calc(100vh - 200px) !important;
+    min-height: 280px !important;
+  }
+
+  .image-modal .modal-header,
+  .image-modal .modal-footer {
     padding: 1.25rem !important;
   }
-  
-  .modal-title {
-    font-size: 1.1rem !important;
+
+  .image-modal .modal-title {
+    font-size: 1rem !important;
+    max-width: 300px !important;
   }
-  
-  .btn {
-    padding: 0.625rem 1.25rem !important;
-    font-size: 0.9rem !important;
+
+  .image-modal .image-details {
+    gap: 1rem !important;
+  }
+
+  .image-modal .detail-item {
+    font-size: 0.8rem !important;
   }
 }
 
 /* Small screens - sm */
 @media (max-width: 767.98px) {
-  .modal-dialog {
-    max-width: 95% !important;
-    margin: 0.5rem auto !important;
+  .image-modal .modal-dialog {
+    margin: 1rem !important;
+    max-width: calc(100vw - 2rem) !important;
   }
-  
-  .modal-body {
-    max-height: 60vh !important;
-    overflow-y: auto !important;
+
+  .image-modal .modal-content {
+    max-height: calc(100vh - 2rem) !important;
   }
-  
-  .modal-header,
-  .modal-body,
-  .modal-footer {
+
+  .image-modal .modal-body {
+    max-height: calc(100vh - 180px) !important;
+    min-height: 250px !important;
+  }
+
+  .image-modal .modal-header,
+  .image-modal .modal-footer {
     padding: 1rem !important;
   }
-  
-  .modal-title {
+
+  .image-modal .modal-title {
+    font-size: 0.95rem !important;
+    max-width: 250px !important;
+  }
+
+  .image-modal .zoom-controls {
+    top: 0.5rem !important;
+    right: 0.5rem !important;
+    gap: 0.25rem !important;
+  }
+
+  .image-modal .zoom-btn {
+    width: 35px !important;
+    height: 35px !important;
     font-size: 1rem !important;
   }
-  
-  .form-control,
-  .form-select {
-    font-size: 0.9rem !important;
-    padding: 0.625rem 0.875rem !important;
-  }
-  
-  .btn {
-    padding: 0.5rem 1rem !important;
-    font-size: 0.85rem !important;
-  }
-  
-  /* Footer'da butonları dikey dizme */
-  .modal-footer {
+
+  .image-modal .modal-actions {
     flex-direction: column !important;
+    width: 100% !important;
     gap: 0.5rem !important;
   }
-  
-  .modal-footer .btn {
+
+  .image-modal .btn-action {
     width: 100% !important;
+    justify-content: center !important;
+    padding: 0.75rem 1rem !important;
+  }
+
+  .image-modal .image-info {
+    flex-direction: column !important;
+    gap: 0.75rem !important;
+  }
+
+  .image-modal .image-details {
+    justify-content: center !important;
+    flex-wrap: wrap !important;
   }
 }
 
 /* Extra small screens - xs */
 @media (max-width: 575.98px) {
-  .modal-dialog {
-    max-width: 98% !important;
-    margin: 0.25rem auto !important;
+  .image-modal .modal-dialog {
+    margin: 0.5rem !important;
   }
-  
-  .modal-body {
-    max-height: 55vh !important;
+
+  .image-modal .modal-body {
+    min-height: 200px !important;
+    max-height: calc(100vh - 160px) !important;
+  }
+
+  .image-modal .modal-header,
+  .image-modal .modal-footer {
     padding: 0.75rem !important;
   }
-  
-  .modal-header,
-  .modal-footer {
-    padding: 0.75rem !important;
-  }
-  
-  .modal-title {
-    font-size: 0.95rem !important;
-  }
-  
-  .form-label {
+
+  .image-modal .modal-title {
     font-size: 0.9rem !important;
-    margin-bottom: 0.5rem !important;
+    max-width: 200px !important;
   }
-  
-  .form-control,
-  .form-select {
-    font-size: 0.85rem !important;
-    padding: 0.5rem 0.75rem !important;
+
+  .image-modal .zoom-controls {
+    top: 0.25rem !important;
+    right: 0.25rem !important;
   }
-  
-  .input-group-text {
-    padding: 0.5rem 0.75rem !important;
+
+  .image-modal .zoom-btn {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 0.9rem !important;
   }
-  
-  .btn {
-    padding: 0.5rem 0.75rem !important;
+
+  .image-modal .image-details {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+  }
+
+  .image-modal .detail-item {
+    font-size: 0.75rem !important;
+  }
+
+  .image-modal .btn-action {
     font-size: 0.8rem !important;
-  }
-  
-  .card-header,
-  .card-body {
-    padding: 0.75rem !important;
-  }
-  
-  .alert {
-    padding: 0.75rem !important;
-    font-size: 0.85rem !important;
-  }
-  
-  .badge {
-    font-size: 0.7rem !important;
-    padding: 0.375rem 0.625rem !important;
+    padding: 0.625rem 0.875rem !important;
   }
 }
 
 /* ============================================
-   SCROLLBAR STYLING FOR MODAL
+   SCROLLBAR STYLING
    ============================================ */
 
-.modal-body::-webkit-scrollbar {
+.image-modal .modal-body::-webkit-scrollbar {
   width: 8px !important;
 }
 
-.modal-body::-webkit-scrollbar-track {
+.image-modal .modal-body::-webkit-scrollbar-track {
   background: var(--bg-primary) !important;
   border-radius: 4px !important;
 }
 
-.modal-body::-webkit-scrollbar-thumb {
+.image-modal .modal-body::-webkit-scrollbar-thumb {
   background: var(--border-color) !important;
   border-radius: 4px !important;
   border: 1px solid var(--bg-primary) !important;
 }
 
-.modal-body::-webkit-scrollbar-thumb:hover {
+.image-modal .modal-body::-webkit-scrollbar-thumb:hover {
   background: var(--border-hover) !important;
 }
 
 /* Firefox scrollbar */
-.modal-body {
+.image-modal .modal-body {
   scrollbar-width: thin !important;
   scrollbar-color: var(--border-color) var(--bg-primary) !important;
 }
@@ -594,192 +566,71 @@ body.dark-theme .modal-backdrop.show,
    ANIMATION IMPROVEMENTS
    ============================================ */
 
-.modal.fade .modal-dialog {
-  transform: translate(0, -50px) !important;
+.image-modal.fade .modal-dialog {
+  transform: translate(0, -50px) scale(0.8) !important;
   transition: transform 0.3s ease-out !important;
 }
 
-.modal.show .modal-dialog {
-  transform: none !important;
+.image-modal.show .modal-dialog {
+  transform: translate(0, 0) scale(1) !important;
 }
 
 /* Smooth transitions for all interactive elements */
-.modal-body .form-control,
-.modal-body .form-select,
-.modal-body .btn,
-.modal-footer .btn,
-.modal-body .form-check-input,
-.modal-body .alert {
+.image-modal .btn-action,
+.image-modal .zoom-btn,
+.image-modal .btn-close,
+.image-modal .modal-image {
   transition: all 0.3s ease !important;
 }
 
+/* ============================================
+   ACCESSIBILITY IMPROVEMENTS
+   ============================================ */
+
 /* Focus states for accessibility */
-.modal-body .form-control:focus,
-.modal-body .form-select:focus,
-.modal-body .btn:focus,
-.modal-footer .btn:focus,
-.modal-body .form-check-input:focus {
+.image-modal .btn-action:focus,
+.image-modal .zoom-btn:focus,
+.image-modal .btn-close:focus {
   outline: 2px solid var(--accent-color) !important;
   outline-offset: 2px !important;
 }
 
-/* ============================================
-   SELECT OPTION STYLING
-   ============================================ */
-
-.modal-body .form-select {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23d1d5db' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m1 6 7 7 7-7'/%3e%3c/svg%3e") !important;
-  background-repeat: no-repeat !important;
-  background-position: right 0.75rem center !important;
-  background-size: 16px 12px !important;
-  padding-right: 3rem !important;
-}
-
-.modal-body .form-select option {
-  background-color: var(--bg-secondary) !important;
-  color: var(--text-primary) !important;
-}
-
-.modal-body .form-select option:disabled {
-  color: var(--text-muted) !important;
-  background-color: var(--bg-tertiary) !important;
-}
-
-/* ============================================
-   FULLSCREEN MODAL SUPPORT
-   ============================================ */
-
-.modal-fullscreen {
-  width: 100vw !important;
-  max-width: none !important;
-  height: 100vh !important;
-  margin: 0 !important;
-}
-
-.modal-fullscreen .modal-content {
-  height: 100vh !important;
-  border: none !important;
-  border-radius: 0 !important;
-}
-
-.modal-fullscreen .modal-body {
-  flex: 1 1 auto !important;
-  overflow-y: auto !important;
-  max-height: none !important;
-}
-
-/* ============================================
-   LOADING STATE STYLES
-   ============================================ */
-
-.modal-body .btn.loading {
-  position: relative !important;
-  color: transparent !important;
-  pointer-events: none !important;
-}
-
-.modal-body .btn.loading::after,
-.modal-footer .btn.loading::after {
-  content: '' !important;
-  position: absolute !important;
-  top: 50% !important;
-  left: 50% !important;
-  transform: translate(-50%, -50%) !important;
-  width: 16px !important;
-  height: 16px !important;
-  border: 2px solid transparent !important;
-  border-top: 2px solid currentColor !important;
-  border-radius: 50% !important;
-  animation: spin 1s linear infinite !important;
-  color: white !important;
-}
-
-@keyframes spin {
-  0% { transform: translate(-50%, -50%) rotate(0deg); }
-  100% { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-/* ============================================
-   DARK/LIGHT THEME TOGGLE SUPPORT
-   ============================================ */
-
-/* Light theme overrides (when .light-theme class is present) */
-:host-context(.light-theme) .modal-content {
-  background-color: #ffffff !important;
-  border-color: #e5e7eb !important;
-  color: #1f2937 !important;
-}
-
-:host-context(.light-theme) .modal-header {
-  background: linear-gradient(135deg, #f8fafc, #ffffff) !important;
-  border-bottom-color: #e5e7eb !important;
-}
-
-:host-context(.light-theme) .modal-title {
-  color: #1f2937 !important;
-}
-
-:host-context(.light-theme) .modal-body {
-  background-color: #ffffff !important;
-  color: #1f2937 !important;
-}
-
-:host-context(.light-theme) .modal-footer {
-  background: linear-gradient(135deg, #ffffff, #f8fafc) !important;
-  border-top-color: #e5e7eb !important;
-}
-
-:host-context(.light-theme) .btn-close-white {
-  filter: invert(0) grayscale(0) brightness(0.2) !important;
-}
-
-:host-context(.light-theme) .modal-backdrop {
-  background-color: rgba(0, 0, 0, 0.5) !important;
-}
-
-/* ============================================
-   HIGH CONTRAST MODE SUPPORT
-   ============================================ */
-
+/* High contrast mode support */
 @media (prefers-contrast: high) {
-  .modal-content {
+  .image-modal .modal-content {
     border-width: 3px !important;
     border-color: var(--text-primary) !important;
   }
   
-  .modal-backdrop {
-    background-color: rgba(0, 0, 0, 0.9) !important;
+  .image-modal .modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.95) !important;
     backdrop-filter: none !important;
   }
   
-  .btn {
-    border: 2px solid var(--text-primary) !important;
-  }
-  
-  .form-control,
-  .form-select {
+  .image-modal .btn-action,
+  .image-modal .zoom-btn {
     border-width: 3px !important;
   }
 }
 
-/* ============================================
-   REDUCED MOTION SUPPORT
-   ============================================ */
-
+/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
-  .modal.fade .modal-dialog,
-  .modal-body *,
-  .modal-footer *,
-  .modal-header * {
+  .image-modal.fade .modal-dialog,
+  .image-modal .btn-action,
+  .image-modal .zoom-btn,
+  .image-modal .btn-close,
+  .image-modal .modal-image,
+  .image-modal .loading-spinner {
     transition: none !important;
     animation: none !important;
   }
   
-  .modal-backdrop {
+  .image-modal .modal-backdrop {
     backdrop-filter: none !important;
   }
   
-  .btn:hover {
+  .image-modal .btn-action:hover,
+  .image-modal .zoom-btn:hover {
     transform: none !important;
   }
 }
@@ -789,17 +640,61 @@ body.dark-theme .modal-backdrop.show,
    ============================================ */
 
 @media print {
-  .modal,
-  .modal-backdrop {
+  .image-modal,
+  .image-modal .modal-backdrop {
     display: none !important;
   }
+}
+
+/* ============================================
+   THEME VARIANTS
+   ============================================ */
+
+/* Light theme overrides */
+:host-context(.light-theme) .image-modal .modal-content,
+.light-theme .image-modal .modal-content {
+  background-color: #ffffff !important;
+  border-color: #e5e7eb !important;
+  color: #1f2937 !important;
+}
+
+:host-context(.light-theme) .image-modal .modal-header,
+.light-theme .image-modal .modal-header {
+  background: linear-gradient(135deg, #f8fafc, #ffffff) !important;
+  border-bottom-color: #e5e7eb !important;
+}
+
+:host-context(.light-theme) .image-modal .modal-title,
+.light-theme .image-modal .modal-title {
+  color: #1f2937 !important;
+}
+
+:host-context(.light-theme) .image-modal .modal-body,
+.light-theme .image-modal .modal-body {
+  background-color: #ffffff !important;
+}
+
+:host-context(.light-theme) .image-modal .modal-footer,
+.light-theme .image-modal .modal-footer {
+  background: linear-gradient(135deg, #ffffff, #f8fafc) !important;
+  border-top-color: #e5e7eb !important;
+}
+
+:host-context(.light-theme) .image-modal .btn-close,
+.light-theme .image-modal .btn-close {
+  filter: invert(0) grayscale(0) brightness(0.2) !important;
+}
+
+:host-context(.light-theme) .image-modal .modal-backdrop,
+.light-theme .image-modal .modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.6) !important;
 }
 
 /* ============================================
    CUSTOM UTILITY CLASSES
    ============================================ */
 
-.modal-body .text-gradient {
+.image-modal .text-gradient {
   background: linear-gradient(135deg, var(--accent-color), var(--success-color));
   -webkit-background-clip: text;
   background-clip: text;
@@ -807,59 +702,18 @@ body.dark-theme .modal-backdrop.show,
   font-weight: 600;
 }
 
-.modal-body .border-gradient {
+.image-modal .border-gradient {
   border: 2px solid;
   border-image: linear-gradient(135deg, var(--accent-color), var(--success-color)) 1;
 }
 
-/* ============================================
-   COMPONENT SPECIFIC OVERRIDES
-   ============================================ */
-
-/* Form validation enhancements */
-.modal-body .was-validated .form-control:valid {
-  border-color: var(--success-color) !important;
-  padding-right: calc(1.5em + 0.75rem) !important;
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%2316a34a' d='m2.3 6.73.94-.94 2.94 2.94.94-.94L2.3 2.94z'/%3e%3c/svg%3e") !important;
-  background-repeat: no-repeat !important;
-  background-position: right calc(0.375em + 0.1875rem) center !important;
-  background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem) !important;
+/* Auto-hide controls for mobile */
+.image-modal .zoom-controls.auto-hide {
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
 }
 
-.modal-body .was-validated .form-control:invalid {
-  border-color: var(--error-color) !important;
-  padding-right: calc(1.5em + 0.75rem) !important;
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath d='m5.8 4.6 4.8 4.8 M4.2 4.2l4.8 4.8'/%3e%3c/svg%3e") !important;
-  background-repeat: no-repeat !important;
-  background-position: right calc(0.375em + 0.1875rem) center !important;
-  background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem) !important;
-}
-
-/* Custom checkbox and radio styling */
-.modal-body .form-check-input[type="checkbox"] {
-  border-radius: 0.375em !important;
-}
-
-.modal-body .form-check-input[type="radio"] {
-  border-radius: 50% !important;
-}
-
-.modal-body .form-check-input:checked[type="checkbox"] {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3e%3cpath fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'/%3e%3c/svg%3e") !important;
-}
-
-.modal-body .form-check-input:checked[type="radio"] {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='white'/%3e%3c/svg%3e") !important;
-}
-
-/* ============================================
-   Z-INDEX MANAGEMENT
-   ============================================ */
-
-.modal {
-  z-index: 1055 !important;
-}
-
-.modal-backdrop {
-  z-index: 1050 !important;
+.image-modal .zoom-controls.auto-hide:hover,
+.image-modal .zoom-controls.auto-hide.show {
+  opacity: 1;
 }

@@ -1,0 +1,207 @@
+<!-- basic-info-step.component.html - DÜZELTİLMİŞ VERSİYON -->
+
+<div class="form-step active" [formGroup]="formGroup">
+  <h2>Temel Bilgiler</h2>
+
+  <!-- Başlık Uyarısı -->
+  <div class="alert alert-info">
+    <p>
+      Otoparkınızın temel bilgilerini doğru bir şekilde doldurunuz. 
+      Özellikle konum bilgisi ve fotoğraflar müşterilerin sizi bulabilmesi için kritik öneme sahiptir.
+    </p>
+  </div>
+
+  <!-- 🆕 Bootstrap Modal ile Otopark Fotoğrafları Yükleme -->
+  <div class="form-group photo-upload-section">
+    <label class="form-label">Otopark Fotoğrafları</label>
+    
+    <app-photo-upload
+      [photos]="photos"
+      [maxPhotos]="10"
+      [maxFileSize]="5242880"
+      [acceptedFormats]="['image/jpeg', 'image/png', 'image/jpg', 'image/webp']"
+      [isUploading]="false"
+      [uploadProgress]="0"
+      (photosChanged)="onPhotosChanged($event)"
+      (photoUploaded)="onPhotoUploaded($event)"
+      (photoRemoved)="onPhotoRemoved($event)"
+      (mainPhotoChanged)="onMainPhotoChanged($event)"
+      (photosReordered)="onPhotosReordered($event)">
+    </app-photo-upload>
+    
+    <!-- Fotoğraf İpuçları -->
+    <div class="photo-tips">
+      <h5>📸 İyi Fotoğraf İpuçları:</h5>
+      <ul>
+        <li>🌅 Gündüz çekilen, aydınlık fotoğraflar tercih edin</li>
+        <li>🚗 Giriş-çıkış noktalarını gösterin</li>
+        <li>🏢 Otopark tabelasını içeren bir fotoğraf ekleyin</li>
+        <li>📏 Genel alan görünümünü gösteren geniş açılı çekimler yapın</li>
+        <li>🚫 Kişisel bilgiler içeren plaka vs. çekmeyin</li>
+        <li>👑 İlk sıradaki fotoğraf <strong>vitrin fotoğrafı</strong> olarak kullanılacaktır</li>
+        <li>🖼️ Fotoğrafları büyütmek için üzerine tıklayın</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Otopark Adı -->
+  <div class="form-group" [class.error]="isFieldInvalid('name')">
+    <label for="name" class="form-label required">Otopark Adı</label>
+    <input 
+      type="text" 
+      id="name" 
+      formControlName="name"
+      class="form-control"
+      [class.error]="isFieldInvalid('name')"
+      placeholder="Örn: Merkez Otopark, Alışveriş Merkezi Parkı">
+    <div class="error-message" *ngIf="isFieldInvalid('name')">
+      {{ getFieldError('name') }}
+    </div>
+  </div>
+
+  <!-- Adres -->
+  <div class="form-group" [class.error]="isFieldInvalid('address')">
+    <label for="address" class="form-label required">Tam Adres</label>
+    <input 
+      type="text" 
+      id="address" 
+      formControlName="address"
+      class="form-control"
+      [class.error]="isFieldInvalid('address')"
+      placeholder="Mahalle, sokak, no, ilçe, il bilgilerini giriniz">
+    <div class="error-message" *ngIf="isFieldInvalid('address')">
+      {{ getFieldError('address') }}
+    </div>
+    <small class="help-text">
+      <span class="help-icon">📍</span>
+      Bu adres müşterilere gösterilecektir. Mümkün olduğunca detaylı yazınız.
+    </small>
+  </div>
+
+  <div class="form-row">
+  <div class="form-group half-width" [class.error]="isFieldInvalid('city')">
+    <label for="city" class="form-label required">Şehir</label>
+    <input 
+      type="text" 
+      id="city" 
+      formControlName="city"
+      class="form-control"
+      [class.error]="isFieldInvalid('city')"
+      placeholder="Örn: İstanbul">
+    <div class="error-message" *ngIf="isFieldInvalid('city')">
+      {{ getFieldError('city') }}
+    </div>
+  </div>
+
+  <div class="form-group half-width" [class.error]="isFieldInvalid('district')">
+    <label for="district" class="form-label required">İlçe</label>
+    <input 
+      type="text" 
+      id="district" 
+      formControlName="district"
+      class="form-control"
+      [class.error]="isFieldInvalid('district')"
+      placeholder="Örn: Kadıköy">
+    <div class="error-message" *ngIf="isFieldInvalid('district')">
+      {{ getFieldError('district') }}
+    </div>
+  </div>
+</div>
+
+
+  <!-- Kat ve Alan Sayısı -->
+  <div class="form-row">
+    <div class="form-group half-width" [class.error]="isFieldInvalid('parkingFloors')">
+      <label for="parkingFloors" class="form-label required">Kat Sayısı</label>
+      <input 
+        type="number" 
+        id="parkingFloors" 
+        formControlName="parkingFloors"
+        class="form-control"
+        [class.error]="isFieldInvalid('parkingFloors')"
+        placeholder="Örn: 3"
+        min="1" 
+        max="10">
+      <div class="error-message" *ngIf="isFieldInvalid('parkingFloors')">
+        {{ getFieldError('parkingFloors') }}
+      </div>
+    </div>
+
+    <div class="form-group half-width" [class.error]="isFieldInvalid('totalSpots')">
+      <label for="totalSpots" class="form-label required">Toplam Alan Sayısı</label>
+      <input 
+        type="number" 
+        id="totalSpots" 
+        formControlName="totalSpots"
+        class="form-control"
+        [class.error]="isFieldInvalid('totalSpots')"
+        placeholder="Örn: 50"
+        min="1" 
+        max="1000">
+      <div class="error-message" *ngIf="isFieldInvalid('totalSpots')">
+        {{ getFieldError('totalSpots') }}
+      </div>
+    </div>
+  </div>
+
+  <!-- LOCATION PICKER COMPONENT -->
+  <div class="location-picker-wrapper">
+    <div class="form-group">
+      <label class="form-label required">Konum Seçimi</label>
+      
+      <!-- Mevcut kullanımınız aynen devam ediyor -->
+      <app-location-picker
+        #locationPicker
+        [initialLatitude]="41.0082"
+        [initialLongitude]="28.9784"
+        [initialZoom]="13"
+        [useUserLocation]="true"
+        (locationSelected)="onLocationSelected($event)"
+        (locationConfirmed)="onLocationConfirmed($event)"
+        (locationError)="onLocationError($event)">
+      </app-location-picker>
+      
+      <div class="error-message" *ngIf="isFieldInvalid('latitude')">
+        {{ getFieldError('latitude') }}
+      </div>
+      <div class="error-message" *ngIf="isFieldInvalid('longitude')">
+        {{ getFieldError('longitude') }}
+      </div>
+    </div>
+  </div>
+
+  
+
+  <!-- Son Kontrol Uyarısı -->
+  <div class="final-check-alert">
+    <div class="alert alert-warning">
+      <h4 class="check-title">⚠️ İlerlemeden Önce Kontrol Ediniz</h4>
+      <div class="checklist">
+        <div class="checklist-item">
+          <input type="checkbox" id="check-name" disabled [checked]="formGroup.get('name')?.valid">
+          <label for="check-name">Otopark adı doğru mu?</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="check-address" disabled [checked]="formGroup.get('address')?.valid && formGroup.get('city')?.valid && formGroup.get('district')?.valid">
+          <label for="check-address">Adres, şehir ve ilçe bilgisi tam mı?</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="check-location" disabled [checked]="formGroup.get('latitude')?.valid && formGroup.get('longitude')?.valid">
+          <label for="check-location">Haritadaki konum doğru mu?</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="check-capacity" disabled [checked]="formGroup.get('totalSpots')?.valid">
+          <label for="check-capacity">Toplam alan sayısı doğru mu?</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="check-photos" disabled [checked]="photos.length > 0">
+          <label for="check-photos">Fotoğraflar uygun mu? (Vitrin fotoğrafı seçildi mi?)</label>
+        </div>
+      </div>
+      <p class="warning-text">
+        <strong>Önemli:</strong> Bu bilgiler değiştirilmesi zor olduğu için lütfen dikkatli kontrol ediniz.
+        Vitrin fotoğrafı müşterilere ilk gösterilecek fotoğraftır.
+      </p>
+    </div>
+  </div>
+</div>

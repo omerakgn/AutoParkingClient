@@ -2,7 +2,7 @@
 
 import { Injectable } from '@angular/core';
 import { CompleteAutoParkResponse } from '../models/responses/complete-autopark-response.model';
-import { Observable } from 'rxjs';
+import { identity, Observable } from 'rxjs';
 import { ParkingSpot } from '../models/parkingSpot';
 import { Pricing } from '../models/pricing';
 import { AutoPark } from '../models/auto-park.model';
@@ -28,7 +28,7 @@ export class CompleteAutoParkService {
   private prepareCompleteAutoParkData(formData: any): FormData {
     const formDataToSend = new FormData();
     
-    console.log('🔍 Service: Worker pattern ile aynı gönderim');
+ 
     
     // Veriyi al
     let autoParkInfo: any;
@@ -51,23 +51,16 @@ export class CompleteAutoParkService {
       parkingSpots = formData.parkingSpots || [];
     }
 
-    console.log('🔍 Service: Data kontrol:');
-    console.log('   📄 autoParkInfo:', !!autoParkInfo);
-    console.log('   📁 parkingLotImages:', parkingLotImages.length, 'dosya');
-    console.log('   📄 pricing:', pricing.length);
-    console.log('   📄 workers:', workers.length);
-    console.log('   📄 parkingSpots:', parkingSpots.length);
 
     // 1. AutoPark JSON (sadece info)
     const autoParkData = {
       info: autoParkInfo
     };
     formDataToSend.append('autoPark', JSON.stringify(autoParkData));
-    console.log('✅ Service: autoPark JSON eklendi');
 
     // 2. Parking Images - Worker pattern ile tamamen aynı (numaralı key'ler)
     if (parkingLotImages && parkingLotImages.length > 0) {
-      console.log('✅ Service: ParkingLot Images ekleniyor (worker pattern - numaralı):', parkingLotImages.length);
+    
       
       // Worker pattern ile tamamen aynı: her dosya ayrı numaralı key
       parkingLotImages.forEach((image: File, index: number) => {
@@ -75,13 +68,13 @@ export class CompleteAutoParkService {
           // Worker pattern gibi: parkingLotImage_0, parkingLotImage_1, parkingLotImage_2
           const imageKey = `parkingLotImage_${index}`;
           formDataToSend.append(imageKey, image, image.name);
-          console.log(`✅ Service: ${imageKey} -> ${image.name} (${image.size} bytes)`);
+        
         } else {
-          console.log(`❌ Service: parkingLotImage_${index} File değil:`, typeof image);
+       
         }
       });
     } else {
-      console.log('ℹ️ Service: parkingLotImages yok');
+    
     }
 
     // 3. Pricing JSON
@@ -91,7 +84,7 @@ export class CompleteAutoParkService {
         pricePerMinute: parseFloat(p.pricePerMinute)
       }));
       formDataToSend.append('pricing', JSON.stringify(pricingData));
-      console.log(`✅ Service: pricing eklendi: ${pricingData.length} item`);
+     
     } else {
       formDataToSend.append('pricing', '[]');
     }
@@ -101,26 +94,38 @@ export class CompleteAutoParkService {
       const workersInfo: any[] = [];
       
       workers.forEach((worker: any, index: number) => {
+        // Worker bilgilerini ekle
         workersInfo.push({
+          id: worker.id || null,
           name: worker.name,
           surname: worker.surname,
           email: worker.email,
-          phoneNumber: worker.phoneNumber
+          phoneNumber: worker.phoneNumber,
+          identityDocument: worker.identityDocument || null // ✅ Mevcut belge
         });
 
-        if (worker.documentFile && worker.documentFile instanceof File) {
+        // ✅ Yeni dosya varsa ekle
+        const workerDoc = formData.workerDocuments?.[index];
+        if (workerDoc && workerDoc instanceof File) {
           const workerFileKey = `workerDocument_${index}`;
-          formDataToSend.append(workerFileKey, worker.documentFile, worker.documentFile.name);
-          console.log(`✅ Service: ${workerFileKey} -> ${worker.documentFile.name}`);
+          formDataToSend.append(workerFileKey, workerDoc, workerDoc.name);
+
+        } else {
+  
         }
       });
 
       formDataToSend.append('workers', JSON.stringify(workersInfo));
-      console.log(`✅ Service: workers JSON: ${workersInfo.length} worker`);
-    } else {
+    
+      
+      // Debug: Worker bilgilerini yazdır
+      workersInfo.forEach((w, i) => {
+       
+      });
+    } 
+    else {
       formDataToSend.append('workers', '[]');
     }
-
     // 5. ParkingSpots JSON
     if (parkingSpots && parkingSpots.length > 0) {
       const parkingSpotsData: Partial<ParkingSpot>[] = parkingSpots.map((spot: any) => ({
@@ -130,15 +135,13 @@ export class CompleteAutoParkService {
         isActive: spot.isActive !== false
       }));
       formDataToSend.append('parkingSpots', JSON.stringify(parkingSpotsData));
-      console.log(`✅ Service: parkingSpots eklendi: ${parkingSpotsData.length} spot`);
+ 
     } else {
       formDataToSend.append('parkingSpots', '[]');
     }
 
     // Final debug
-    console.log('🎯 Service: WORKER PATTERN FormData:');
-    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-    
+
     let hasAutoPark = false;
     let parkingImageCount = 0;
     let workerDocumentCount = 0;
@@ -149,32 +152,38 @@ export class CompleteAutoParkService {
       if (pair[0].startsWith('workerDocument_')) workerDocumentCount++;
       
       if (pair[1] instanceof File) {
-        console.log(`📁 ${pair[0]}: File(${pair[1].name}, ${pair[1].size} bytes)`);
       } else {
         const value = String(pair[1]);
         const preview = value.length > 50 ? value.substring(0, 50) + '...' : value;
-        console.log(`📄 ${pair[0]}: ${preview}`);
+     
       }
     }
     
-    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-    
-    console.log('📋 Worker Pattern Uyumluluk:');
-    console.log(`   ✅ autoPark JSON: ${hasAutoPark ? 'VAR' : 'YOK'}`);
-    console.log(`   ✅ parkingLotImage_X Files: ${parkingImageCount} adet`);
-    console.log(`   ✅ pricing JSON: VAR`);
-    console.log(`   ✅ workers JSON: VAR`);
-    console.log(`   ✅ parkingSpots JSON: VAR`);
-    console.log(`   ✅ workerDocument_X Files: ${workerDocumentCount} adet`);
-    console.log('   🎯 Worker pattern ile %100 aynı!');
+  
 
     return formDataToSend;
   }
 
-  updateCompleteAutoPark(id: string, formData: any): Observable<CompleteAutoParkResponse> {
+updateCompleteAutoPark(id: string, formData: any): Observable<CompleteAutoParkResponse> {
+
+  
+  // ✅ Workers ve dosyaları logla
+  if (formData.workers) {
+  
+    formData.workers.forEach((w: any, i: number) => {
+
+    });
+  }
+  
+  if (formData.workerDocuments) {
+ 
+    formData.workerDocuments.forEach((f: any, i: number) => {
+
+    });
+  }
+  
   const completeData = this.prepareCompleteAutoParkUpdateData(id, formData);
   
-  console.log("COMPLETE DATA :", formData);
   return this.httpClientService.put<CompleteAutoParkResponse>({
     controller: 'autopark',
     action: 'update-complete'
@@ -184,37 +193,48 @@ export class CompleteAutoParkService {
 private prepareCompleteAutoParkUpdateData(id: string, formData: any): FormData {
   const formDataToSend = new FormData();
   
+
+  
   formDataToSend.append('id', id);
   
+  // Veriyi al
   let autoParkInfo: any;
   let parkingLotImages: File[] = [];
   let existingImages: any[] = [];
   let pricing: any[] = [];
   let workers: any[] = [];
+  let workerDocuments: (File | null)[] = [];
   let parkingSpots: any[] = [];
 
   if (formData.autopark) {
     autoParkInfo = formData.autopark.info;
     parkingLotImages = formData.parkingLotImages || [];
-    existingImages = formData.existingImages || [];
+    existingImages = formData.existingImageIds || [];
     pricing = formData.pricing || [];
     workers = formData.workers || [];
+    workerDocuments = formData.workerDocuments || []; // ✅ BU ÇOK ÖNEMLİ!
     parkingSpots = formData.parkingSpots || [];
   }
 
+ 
+
+  // 1. AutoPark JSON
   const autoParkData = { info: autoParkInfo };
   formDataToSend.append('autoPark', JSON.stringify(autoParkData));
   formDataToSend.append('existingImages', JSON.stringify(existingImages));
 
+  // 2. Parking Lot Images
   if (parkingLotImages && parkingLotImages.length > 0) {
     parkingLotImages.forEach((image: File, index: number) => {
       if (image && image instanceof File) {
         const imageKey = `parkingLotImage_${index}`;
         formDataToSend.append(imageKey, image, image.name);
+       
       }
     });
   }
 
+  // 3. Pricing
   if (pricing && pricing.length > 0) {
     const pricingData = pricing.map((p: any) => ({
       id: p.id || null,
@@ -226,30 +246,44 @@ private prepareCompleteAutoParkUpdateData(id: string, formData: any): FormData {
     formDataToSend.append('pricing', '[]');
   }
 
+  // 4. ✅ WORKERS + DOCUMENTS - DÜZELTİLMİŞ!
   if (workers && workers.length > 0) {
     const workersInfo: any[] = [];
     
+    
     workers.forEach((worker: any, index: number) => {
-      workersInfo.push({
+      // Worker bilgilerini hazırla
+      const workerInfo = {
         id: worker.id || null,
         name: worker.name,
         surname: worker.surname,
         email: worker.email,
         phoneNumber: worker.phoneNumber,
-        existingDocumentUrl: worker.existingDocumentUrl || null
-      });
-
-      if (worker.documentFile && worker.documentFile instanceof File) {
+        identityDocument: worker.identityDocument || null
+      };
+      
+      workersInfo.push(workerInfo);
+      
+      
+      // ✅ YENİ DOSYA KONTROLÜ - DÜZELTİLMİŞ!
+      const workerDoc = workerDocuments[index];
+      
+      if (workerDoc && workerDoc instanceof File) {
         const workerFileKey = `workerDocument_${index}`;
-        formDataToSend.append(workerFileKey, worker.documentFile, worker.documentFile.name);
+        formDataToSend.append(workerFileKey, workerDoc, workerDoc.name);
+        
+      } else {
+       
       }
     });
 
     formDataToSend.append('workers', JSON.stringify(workersInfo));
+   
   } else {
     formDataToSend.append('workers', '[]');
   }
 
+  // 5. ParkingSpots
   if (parkingSpots && parkingSpots.length > 0) {
     const parkingSpotsData = parkingSpots.map((spot: any) => ({
       id: spot.id || null,
@@ -263,6 +297,26 @@ private prepareCompleteAutoParkUpdateData(id: string, formData: any): FormData {
     formDataToSend.append('parkingSpots', '[]');
   }
 
+  // ✅ FINAL DEBUG - FormData İçeriğini Logla
+
+  
+  let workerDocCount = 0;
+  for (let pair of formDataToSend.entries()) {
+    if (pair[0].startsWith('workerDocument_')) {
+      workerDocCount++;
+      const file = pair[1] as File;
+      
+    } else if (pair[1] instanceof File) {
+     
+    } else {
+      const value = String(pair[1]);
+      const preview = value.length > 100 ? value.substring(0, 100) + '...' : value;
+      
+    }
+  }
+  
+
+
   return formDataToSend;
 }
 getCompleteAutoPark(id: string): Observable<any> {
@@ -272,4 +326,11 @@ getCompleteAutoPark(id: string): Observable<any> {
     },id);
 }
 
+
+public deleteCompleteAutoPark(id: string): Observable<any> {
+  return this.httpClientService.delete({
+    controller: 'autopark',
+    action: 'delete-complete'
+  }, id);
+}
 }

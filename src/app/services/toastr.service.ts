@@ -1,6 +1,6 @@
 import { ComponentFactoryResolver, ComponentRef, Injectable, ViewContainerRef } from "@angular/core";
 import { ToastrMessage } from "../models/toastr-message";
-import { ToastrComponent } from "../components/toastr/toastr.component";
+import { ToastrComponent } from "../common/components/toastr/toastr.component";
 
 @Injectable({
   providedIn: 'root'

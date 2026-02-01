@@ -59,10 +59,10 @@ export class BootstrapModalComponent {
    * Modal'ı aç
    */
   openModal(): void {
-    console.log('🔥 Bootstrap Modal açılıyor...');
+ 
     
     if (this.isVisible) {
-      console.log('⚠️ Modal zaten açık!');
+      
       return;
     }
     
@@ -73,7 +73,7 @@ export class BootstrapModalComponent {
     this.isVisible = true;
     this.modalOpened.emit();
     
-    console.log('✅ Modal state değiştirildi: isVisible =', this.isVisible);
+   
     
     if (this.useBootstrapJS && this.bootstrapModalInstance) {
       this.bootstrapModalInstance.show();
@@ -89,7 +89,7 @@ export class BootstrapModalComponent {
     // Modal tamamen gösterildikten sonra
     setTimeout(() => {
       this.modalShown.emit();
-      console.log('🎉 Modal tamamen açıldı!');
+     
     }, 300);
   }
   
@@ -97,10 +97,10 @@ export class BootstrapModalComponent {
    * Modal'ı kapat
    */
   closeModal(): void {
-    console.log('🔥 Bootstrap Modal kapatılıyor...');
+ 
     
     if (!this.isVisible) {
-      console.log('⚠️ Modal zaten kapalı!');
+  
       return;
     }
     
@@ -111,7 +111,7 @@ export class BootstrapModalComponent {
     this.removeEscapeKeyListener();
     this.restoreFocus();
     
-    console.log('✅ Modal state değiştirildi: isVisible =', this.isVisible);
+
     
     if (this.useBootstrapJS && this.bootstrapModalInstance) {
       this.bootstrapModalInstance.hide();
@@ -120,7 +120,7 @@ export class BootstrapModalComponent {
     // Modal tamamen gizlendikten sonra
     setTimeout(() => {
       this.modalHidden.emit();
-      console.log('🎉 Modal tamamen kapatıldı!');
+  
     }, 300);
   }
   
@@ -150,15 +150,15 @@ export class BootstrapModalComponent {
    * Backdrop click event handler
    */
   onBackdropClick(event: Event): void {
-    console.log('🖱️ Backdrop click event:', event.target, event.currentTarget);
+
     
     // Sadece backdrop'a tıklandığında (modal-dialog'a değil)
     if (event.target === event.currentTarget && this.backdropClose) {
-      console.log('✅ Backdrop click - Modal kapatılıyor');
+
       this.backdropClicked.emit();
       this.closeModal();
     } else {
-      console.log('❌ Modal içeriğine tıklandı - Modal kapatılmayacak');
+
     }
   }
   
@@ -173,7 +173,7 @@ export class BootstrapModalComponent {
     if (!this.modalId || this.modalId === 'bootstrapModal') {
       this.modalId = 'modal_' + Math.random().toString(36).substr(2, 9);
     }
-    console.log('🆔 Modal ID:', this.modalId);
+
   }
   
   /**
@@ -197,12 +197,12 @@ export class BootstrapModalComponent {
           this.modalHidden.emit();
         });
         
-        console.log('✅ Bootstrap JS Modal initialized');
+     
       } else {
-        console.error('❌ Modal element bulunamadı:', this.modalId);
+       
       }
     } else {
-      console.warn('⚠️ Bootstrap JS bulunamadı');
+     
     }
   }
   
@@ -267,7 +267,7 @@ export class BootstrapModalComponent {
     this.escapeKeyListener = (event: Event) => {
       const keyboardEvent = event as KeyboardEvent;
       if (keyboardEvent.key === 'Escape' && this.isVisible) {
-        console.log('⌨️ ESC tuşuna basıldı - Modal kapatılıyor');
+      
         this.closeModal();
       }
     };

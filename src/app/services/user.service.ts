@@ -22,11 +22,11 @@ export class UserService {
   }
 
   // Get user by id
-  getUser(id: number): Observable<User> {
+  getUser(id?: string): Observable<User> {
     const requestParameter: Partial<RequestParameter> = {
       controller: "businessowner",
     };
-    return this.httpClient.get<User>(requestParameter, id.toString());
+    return this.httpClient.get<User>(requestParameter, id);
   }
 
   
@@ -50,20 +50,20 @@ export class UserService {
 }
 
   // Update user
-  updateUser(id: number, user: User): Observable<User> {
+  updateUser(id: string, user: User): Observable<User> {
     const requestParameter: Partial<RequestParameter> = {
       controller: "businessowner",
 
     };
-    return this.httpClient.put<User>(requestParameter, user, id.toString());
+    return this.httpClient.put<User>(requestParameter, user, id);
   }
 
   // Delete user
-  deleteUser(id: number): Observable<void> {
+  deleteUser(id: string): Observable<void> {
     const requestParameter: Partial<RequestParameter> = {
       controller: "businessowner",
     };
-    return this.httpClient.delete<void>(requestParameter, id.toString());
+    return this.httpClient.delete<void>(requestParameter, id);
   }
   login(email: string, password: string) {
     const requestParameter: Partial<RequestParameter> = {

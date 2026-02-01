@@ -1,0 +1,196 @@
+<div class="update-spot-container">
+  <ngx-spinner name="s1" type="square-jelly-box"></ngx-spinner>
+  
+  <div class="header-section">
+    <div class="header-left">
+      <button (click)="goBack()" class="btn-back">
+        ← Geri
+      </button>
+      <div class="header-title">
+         <h2>Spot Detay Yönetimi</h2>
+      </div>
+    </div>
+    <button (click)="refreshSpot()" class="btn-refresh" [disabled]="isLoading">
+      🔄 Yenile
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-simple">
+    <span>Spot detayları yükleniyor...</span>
+  </div>
+
+  <div *ngIf="error" class="error-simple">
+    <span class="error-text">{{ error }}</span>
+  </div>
+
+  <div *ngIf="successMessage" class="success-simple">
+    <span class="success-text">{{ successMessage }}</span>
+  </div>
+
+  <div *ngIf="currentSpot && !isLoading" class="content-wrapper">
+    
+    <div class="card-section" [class.inactive-spot]="!currentSpot.isActive">
+      <div class="spot-header">
+        <div class="spot-identity">
+          <span class="spot-icon">{{ getSpotTypeIcon(currentSpot.spotType) }}</span>
+          <div class="spot-details">
+            <h3>Spot {{ currentSpot.spotNumber }}</h3>
+            <span class="spot-type">{{ getSpotTypeName(currentSpot.spotType) }}</span>
+          </div>
+        </div>
+        
+        <div class="spot-status">
+          <span class="status-badge" 
+                [class.occupied]="currentSpot.isActive && currentSpot.isOccupied"
+                [class.available]="currentSpot.isActive && !currentSpot.isOccupied"
+                [class.inactive]="!currentSpot.isActive">
+             {{ !currentSpot.isActive ? 'Kullanım Dışı' : (currentSpot.isOccupied ? 'Dolu' : 'Müsait') }}
+          </span>
+        </div>
+      </div>
+      
+      <div class="spot-info-grid">
+        <div class="info-item">
+          <span class="info-label">Kat</span>
+          <span class="info-value">{{ currentSpot.floor }}. Kat</span>
+        </div>
+        <div class="info-item" *ngIf="currentSpot.vehicleId">
+          <span class="info-label">Plaka</span>
+          <span class="info-value">{{ currentSpot.vehicleId }}</span>
+        </div>
+         <div class="info-item">
+          <span class="info-label">Tip</span>
+          <span class="info-value">{{ getSpotTypeName(currentSpot.spotType) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-cards">
+      
+      <div class="card-section" *ngIf="!currentSpot.isOccupied && currentSpot.isActive">
+        <div class="action-header">
+          <h4>🚗 Araç Girişi</h4>
+          <p>Spot'a yeni bir araç park ettiğinde buradan kayıt oluşturun.</p>
+        </div>
+        
+        <div class="action-form">
+            <div class="form-group">
+              <label for="vehicleId">Araç Plaka / ID *</label>
+              <input 
+                type="text" 
+                id="vehicleId"
+                [(ngModel)]="vehicleId" 
+                placeholder="Örn: 34ABC123"
+                class="form-input"
+                maxlength="20"
+              >
+              <small class="help-text">En az 3 karakter giriniz</small>
+            </div>
+            
+            <div class="form-group">
+              <label for="plannedExitTime">Tahmini Çıkış Zamanı *</label>
+              <input 
+                type="datetime-local" 
+                id="plannedExitTime"
+                [(ngModel)]="plannedExitTime" 
+                class="form-input"
+                [min]="currentDateTime"
+              >
+            </div>
+          
+          <div class="duration-info" *ngIf="plannedExitTime && isPlannedExitTimeValid()">
+            <span>Süre:</span>
+            <strong>{{ calculateParkingDuration() }}</strong>
+          </div>
+          
+          <button 
+            (click)="occupySpot()" 
+            [disabled]="!canOccupySpot()"
+            class="btn-primary"
+          >
+            Girişi Kaydet
+          </button>
+        </div>
+      </div>
+
+      <div class="card-section" *ngIf="currentSpot.isOccupied">
+        <div class="action-header">
+          <h4>💨 Araç Çıkışı</h4>
+          <p>Araç ayrıldığında spotu tekrar müsait duruma getirin.</p>
+        </div>
+        
+        <div class="spot-info-grid" style="margin-bottom: 1.5rem;">
+          <div class="info-item">
+            <span class="info-label">Mevcut Araç</span>
+            <span class="info-value">{{ currentSpot.vehicleId }}</span>
+          </div>
+          <div class="info-item" *ngIf="currentSpot.occupiedSince">
+            <span class="info-label">Giriş Zamanı</span>
+            <span class="info-value">{{ formatDate(currentSpot.occupiedSince) }}</span>
+          </div>
+        </div>
+        
+        <button 
+          (click)="freeSpot()" 
+          [disabled]="!canFreeSpot()"
+          class="btn-warning"
+        >
+          Spot'u Boşalt
+        </button>
+      </div>
+
+      <div class="card-section">
+        <div class="action-header">
+          <h4>⚙️ Servis Durumu</h4>
+          <p>Bakım veya arıza durumunda spotu kullanıma kapatabilirsiniz.</p>
+        </div>
+        
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+           <div style="display: flex; align-items: center; gap: 0.5rem;">
+               <span class="info-label">Şu anki durum:</span>
+               <span class="status-badge" [class.available]="currentSpot.isActive" [class.inactive]="!currentSpot.isActive">
+                   {{ currentSpot.isActive ? 'Hizmete Açık' : 'Hizmet Dışı' }}
+               </span>
+           </div>
+
+           <button 
+            (click)="toggleActiveStatus()" 
+            [disabled]="!canToggleActive()"
+            class="btn-secondary"
+            style="width: auto; min-width: 150px;"
+          >
+            {{ currentSpot.isActive ? 'Kullanıma Kapat' : 'Kullanıma Aç' }}
+          </button>
+        </div>
+        
+        <small class="help-text" style="color: var(--warning-color); margin-top: 1rem;" *ngIf="currentSpot.isActive && currentSpot.isOccupied">
+           ⚠️ Dikkat: Spot pasif yapılırsa mevcut araç kaydı otomatik olarak sonlandırılacaktır.
+        </small>
+      </div>
+
+    </div>
+
+    <div class="card-section" *ngIf="currentSpot.freedAt || currentSpot.occupiedSince">
+      <div class="action-header">
+         <h4>📊 Son Hareketler</h4>
+      </div>
+      <div class="history-list">
+        <div class="history-item" *ngIf="currentSpot.occupiedSince">
+          <span class="history-icon">📥</span>
+          <div class="history-details">
+            <span class="history-action">Giriş Yapıldı</span>
+            <span class="history-date">{{ formatDate(currentSpot.occupiedSince) }}</span>
+          </div>
+        </div>
+        <div class="history-item" *ngIf="currentSpot.freedAt">
+          <span class="history-icon">📤</span>
+          <div class="history-details">
+            <span class="history-action">Çıkış Yapıldı</span>
+            <span class="history-date">{{ formatDate(currentSpot.freedAt) }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

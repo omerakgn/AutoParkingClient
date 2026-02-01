@@ -1,0 +1,492 @@
+/* ============================================
+   VARIABLES & THEME CONFIG
+   Tüm renk paleti değişkenler üzerinden yönetilir.
+   ============================================ */
+:host {
+  /* --- LIGHT THEME (Varsayılan) --- */
+  --primary-color: #2563eb;       /* Kurumsal Mavi */
+  --primary-hover: #1d4ed8;
+  
+  --bg-page: #f8fafc;            /* Sayfa Arka Planı */
+  --bg-card: #ffffff;            /* Kart Arka Planı */
+  --bg-input: #ffffff;           /* Input/Select Arka Planı */
+  --bg-hover: #f1f5f9;           /* Hover durumları için açık gri */
+  --bg-inactive-slot: #f1f5f9;   /* Kullanım dışı spot arka planı */
+
+  --text-main: #0f172a;          /* Ana Metin Rengi (Koyu Lacivert) */
+  --text-muted: #64748b;         /* İkincil Metin Rengi (Gri) */
+  --text-on-primary: #ffffff;    /* Primary üzerindeki metin */
+
+  --border-subtle: #e2e8f0;      /* İnce Kenarlıklar */
+  
+  /* Durum Renkleri (Badge'ler için) */
+  --status-success-bg: #dcfce7;
+  --status-success-text: #166534;
+  --status-occupied-bg: #fee2e2;
+  --status-occupied-text: #991b1b;
+  --status-inactive-bg: #334155; 
+  --status-inactive-text: #ffffff;
+
+  /* Gölgeler */
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  --radius-std: 12px;
+
+  /* Input oku için SVG rengi (Light mod için koyu gri) */
+  --select-arrow-color: %2364748b; 
+}
+
+/* --- DARK THEME OVERRIDES --- */
+/* Eğer bu komponentin bir üst elementinde .dark-theme sınıfı varsa bu değişkenler aktif olur */
+:host-context(.dark-theme) {
+  --primary-color: #3b82f6;       /* Koyu modda biraz daha parlak mavi */
+  --primary-hover: #60a5fa;
+
+  --bg-page: #0f172a;            /* Koyu Lacivert Arka Plan */
+  --bg-card: #1e293b;            /* Daha açık lacivert kartlar */
+  --bg-input: #1e293b;           /* Inputlar kartlarla aynı */
+  --bg-hover: #334155;           /* Hover için daha koyu gri/mavi */
+  --bg-inactive-slot: #0f172a;   /* Kullanım dışı spot (Sayfa rengine gömülür) */
+
+  --text-main: #f1f5f9;          /* Ana metin (Kırık Beyaz) */
+  --text-muted: #94a3b8;         /* İkincil metin (Açık Gri) */
+  
+  --border-subtle: #334155;      /* Kenarlıklar daha koyu */
+
+  /* Durum renklerini koyu zeminde okunacak şekilde ayarla */
+  --status-success-bg: #064e3b;
+  --status-success-text: #6ee7b7;
+  --status-occupied-bg: #7f1d1d;
+  --status-occupied-text: #fca5a5;
+  /* Inactive status aynı kalabilir, koyu zeminde iyi duruyor */
+
+  /* Koyu modda gölgeler daha belirsiz olmalı */
+  --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+  --shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+
+   /* Input oku için SVG rengi (Dark mod için açık gri) */
+   --select-arrow-color: %2394a3b8;
+}
+
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+.parking-spots-container {
+  padding: 2rem;
+  max-width: 1600px;
+  margin: 0 auto;
+  background-color: var(--bg-page);
+  min-height: 100vh;
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================
+   HEADER & FILTERS SECTION
+   ============================================ */
+
+.header-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-std);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s ease;
+}
+
+/* Üst Kısım: Başlık ve Otopark Seçimi */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.page-title h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+
+.page-title p {
+  margin: 0.25rem 0 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Otopark Seçici */
+.autopark-selector-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 300px;
+}
+
+/* İstatistik Kartları (Mini) */
+.stats-row {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  background: var(--bg-hover); /* Değişken kullanıldı */
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.stat-pill strong {
+  color: var(--text-main);
+}
+
+/* ============================================
+   FORM ELEMENTS (Inputs, Selects, Buttons)
+   ============================================ */
+
+/* Ortak Input Stili */
+.select-corporate,
+.input-corporate {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background-color: var(--bg-input); /* Değişken kullanıldı */
+  color: var(--text-main);
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.input-corporate {
+  padding-right: 2.5rem; /* X butonu için yer */
+}
+
+/* Select için özel ok işareti ayarı */
+.select-corporate {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 2.5rem;
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.25em 1.25em;
+  /* SVG rengini değişkenden alıyoruz */
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='var(--select-arrow-color)' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+}
+
+.select-corporate:focus,
+.input-corporate:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); /* Bu gölge rengi sabit kalabilir, çok rahatsız etmez */
+}
+
+/* Select Option'ları */
+.select-corporate option {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+}
+
+/* Butonlar */
+.btn-refresh {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card); /* Değişken */
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-refresh:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background: var(--bg-hover); /* Değişken */
+}
+
+.btn-icon-only {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.btn-icon-only:hover {
+  color: var(--text-main);
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: all 0.2s;
+}
+
+.btn-text:hover {
+  color: var(--primary-color);
+  text-decoration-color: var(--primary-color);
+}
+
+
+/* ============================================
+   FILTERS TOOLBAR LAYOUT
+   ============================================ */
+
+.filters-toolbar {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 1.5rem;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  max-width: 400px;
+}
+
+.filter-group {
+  display: flex;
+  gap: 0.75rem;
+}
+
+
+/* ============================================
+   SPOTS GRID (Clean Card Design)
+   ============================================ */
+
+.spots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.spot-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-std);
+  padding: 1.25rem;
+  position: relative;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+.spot-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--primary-color); /* Hover'da border rengi değişsin */
+}
+
+/* Kartın Üst Kısmı */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.spot-id-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.spot-number {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.spot-floor {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Durum Rozeti (Badge) */
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  z-index: 10;
+}
+
+.status-badge.occupied {
+  background-color: var(--status-occupied-bg);
+  color: var(--status-occupied-text);
+}
+
+.status-badge.available {
+  background-color: var(--status-success-bg);
+  color: var(--status-success-text);
+}
+
+/* Kartın İçeriği (Araç Bilgisi) */
+.card-content {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1rem;
+  margin-top: auto;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.info-row i, .info-row .icon {
+  width: 20px;
+  text-align: center;
+  color: var(--text-muted); /* İkon rengi de değişkene bağlandı */
+}
+
+.vehicle-plate {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 600;
+  color: var(--text-main);
+  background: var(--bg-hover); /* Plaka arkaplanı */
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+}
+
+.type-indicator {
+  font-size: 0.85rem;
+  color: var(--text-main);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ============================================
+   INACTIVE (KULLANIM DIŞI) STATE STYLES
+   ============================================ */
+
+.spot-card.inactive {
+  background-color: var(--bg-inactive-slot); /* Koyu modda farklı bg */
+  border-color: var(--border-subtle);
+  border-style: dashed;
+  user-select: none;
+  box-shadow: none; /* Pasif kartta gölge olmasın */
+}
+
+/* İçeriği Bulanıklaştır */
+.spot-card.inactive .card-content,
+.spot-card.inactive .spot-id-wrapper {
+  filter: blur(1.5px) grayscale(100%);
+  opacity: 0.5;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+/* Kullanım Dışı Rozeti */
+.status-badge.inactive {
+  background-color: var(--status-inactive-bg);
+  color: var(--status-inactive-text);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Hover'da biraz netleşsin */
+.spot-card.inactive:hover .card-content,
+.spot-card.inactive:hover .spot-id-wrapper {
+  filter: blur(0.5px) grayscale(50%);
+  opacity: 0.8;
+}
+
+/* ============================================
+   UTILITY STATES (Loading, Empty, Error)
+   ============================================ */
+
+.loading-state, .empty-state, .error-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--bg-card);
+  border-radius: var(--radius-std);
+  border: 1px dashed var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.state-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  display: block;
+  opacity: 0.5;
+}
+
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--border-subtle); /* Spinner rengi */
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .parking-spots-container {
+    padding: 1rem;
+  }
+  
+  .filters-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .search-box {
+    max-width: 100%;
+  }
+  
+  .filter-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .select-corporate, .input-corporate {
+    width: 100%;
+  }
+}

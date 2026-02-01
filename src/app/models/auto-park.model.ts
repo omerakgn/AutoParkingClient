@@ -13,6 +13,8 @@ export interface AutoPark {
 export interface AutoParkInfo {
   name: string;
   address: string;
+  city: string;
+  district: string;
   parkingFloors: number;
   latitude?: string;
   longitude?: string;

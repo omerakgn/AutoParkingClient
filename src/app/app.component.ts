@@ -14,7 +14,7 @@ export class AppComponent implements AfterViewInit {
   constructor(private toastrService: ToastrService) {}
 
   ngAfterViewInit() {
-     console.log('toastContainer:', this.toastContainer);
+    
     this.toastrService.setRootViewContainerRef(this.toastContainer);
   }
 }

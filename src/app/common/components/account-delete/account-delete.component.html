@@ -1,0 +1,77 @@
+<!-- account-delete.component.html -->
+<div class="delete-page">
+  <div class="container">
+
+    <div *ngIf="!submitted" class="delete-card">
+
+      <div class="card-icon">🗑️</div>
+      <h1>Hesap Silme Talebi</h1>
+      <p class="subtitle">Ayrılacağınız için üzgünüz. Talebi göndermeden önce <a href="mailto:info&#64;datakritik.com" class="text-link">info&#64;datakritik.com</a> adresiyle iletişime geçebilirsiniz.</p>
+
+      <div class="divider"></div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fullName">Ad Soyad <span class="required">*</span></label>
+          <input
+            id="fullName"
+            type="text"
+            class="form-input"
+            [class.error]="errors['fullName']"
+            [(ngModel)]="form.fullName"
+            placeholder="Adınız Soyadınız"
+          />
+          <span class="error-msg" *ngIf="errors['fullName']">Bu alan zorunludur.</span>
+        </div>
+        <div class="form-group">
+          <label for="email">E-posta <span class="required">*</span></label>
+          <input
+            id="email"
+            type="email"
+            class="form-input"
+            [class.error]="errors['email']"
+            [(ngModel)]="form.email"
+            placeholder="hesabiniz&#64;mail.com"
+          />
+          <span class="error-msg" *ngIf="errors['email']">Geçerli bir e-posta girin.</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="reason">Gerekçe <span class="optional">(opsiyonel)</span></label>
+        <textarea
+          id="reason"
+          class="form-input form-textarea"
+          [(ngModel)]="form.reason"
+          placeholder="Hesabınızı neden silmek istediğinizi paylaşabilirsiniz..."
+          rows="4"
+        ></textarea>
+      </div>
+
+      <div class="checkbox-group" [class.error]="errors['confirmed']">
+        <label class="checkbox-label">
+          <input type="checkbox" [(ngModel)]="form.confirmed" />
+          <span class="checkmark"></span>
+          <span>Hesabımın ve tüm verilerimin <strong>kalıcı olarak silineceğini</strong> anlıyor ve onaylıyorum.</span>
+        </label>
+        <span class="error-msg" *ngIf="errors['confirmed']">Devam etmek için onaylamanız gerekiyor.</span>
+      </div>
+
+      <button class="submit-btn" (click)="onSubmit()" [disabled]="loading">
+        <span *ngIf="!loading">Silme Talebini Gönder</span>
+        <span *ngIf="loading" class="loading-dots">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+
+    </div>
+
+    <!-- Başarı -->
+    <div *ngIf="submitted" class="delete-card success-card">
+      <div class="success-icon">✓</div>
+      <h2>Talebiniz Alındı</h2>
+      <p>Hesap silme talebiniz iletildi. İşlem tamamlandığında size e-posta ile bilgi verilecektir.</p>
+    </div>
+
+  </div>
+</div>

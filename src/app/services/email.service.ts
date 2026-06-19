@@ -28,4 +28,43 @@ export class EmailService {
         });
       });
   }
+
+  // İletişim formu
+  async sendContactEmail(form: {
+    fullName: string;
+    email: string;
+    phone?: string;
+    message: string;
+  }): Promise<any> {
+    const requestParameter: Partial<RequestParameter> = {
+      controller: "email",
+      action: "send-contact"
+    };
+
+    return new Promise((resolve, reject) => {
+      this.httpClient.post<any>(requestParameter, form).subscribe({
+        next: res => resolve(res),
+        error: err => reject(err)
+      });
+    });
+  }
+
+  // Hesap silme talebi
+  async sendDeleteRequestEmail(form: {
+    fullName: string;
+    email: string;
+    reason?: string;
+  }): Promise<any> {
+    const requestParameter: Partial<RequestParameter> = {
+      controller: "email",
+      action: "send-delete-request"
+    };
+
+    return new Promise((resolve, reject) => {
+      this.httpClient.post<any>(requestParameter, form).subscribe({
+        next: res => resolve(res),
+        error: err => reject(err)
+      });
+    });
+  }
 }

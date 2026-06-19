@@ -41,6 +41,18 @@ import { DeleteConfirmDialogComponent } from './shared/dialogs/delete-confirm-di
 import { UserProfileComponent } from './common/components/user-profile/user-profile.component';
 import { FooterComponent } from './common/components/footer/footer.component';
 import { environment } from '../environments/environment.prod';
+import { TermsPrivacyComponent } from './common/components/terms-privacy/terms-privacy.component';
+import { EulaComponent } from './common/components/eula/eula.component';
+import { ContactComponent } from './common/components/contact/contact.component';
+import { AccountDeleteComponent } from './common/components/account-delete/account-delete.component';
+import { AboutComponent } from './common/components/about/about.component';
+import { BusinessModelComponent } from './common/components/business-model/business-model.component';
+import { FaqComponent } from './common/components/faq/faq.component';
+import { TermsServiceComponent } from './common/components/terms-service/terms-service.component';
+import { CancellationPolicyComponent } from './common/components/cancellation-policy/cancellation-policy.component';
+import { MobileModule } from './mobile/mobile.module';
+import { MainLayoutComponent } from './layouts/main-layout/main-layout.component';
+import { BlankLayoutComponent } from './layouts/blank-layout/blank-layout.component';
 
 const firebaseConfig = {
   apiKey: "AIzaSyBZl_5cLtvID8EXH34W8pOG-B4uMPM6ppo",
@@ -55,9 +67,7 @@ const firebaseConfig = {
 @NgModule({
   declarations: [
     AppComponent,
-    
-    HomeComponent,
-    
+    HomeComponent,    
     ChangepasswordComponent,
     ToastrComponent,
     ChangePasswordWithMailComponent,
@@ -66,6 +76,17 @@ const firebaseConfig = {
     DeleteConfirmDialogComponent,
     UserProfileComponent,
     FooterComponent,
+    TermsPrivacyComponent,
+    EulaComponent,
+    ContactComponent,
+    AccountDeleteComponent,
+    AboutComponent,
+    BusinessModelComponent,
+    FaqComponent,
+    TermsServiceComponent,
+    CancellationPolicyComponent,
+    MainLayoutComponent,
+    BlankLayoutComponent,
 
     
   ],
@@ -96,10 +117,10 @@ const firebaseConfig = {
     FormsModule,
     DragDropModule,
     MatDialogModule,
-    MatButtonModule,
-    
+    MatButtonModule, 
     WorkerModule,
-    AdminModule
+    AdminModule,
+    MobileModule
 
     
    

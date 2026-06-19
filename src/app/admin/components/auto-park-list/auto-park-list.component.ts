@@ -164,6 +164,6 @@ export class AutoParkListComponent implements OnInit {
   }
 
   onEditClick(autoPark: any) {
-    this.router.navigate(['/autopark/edit', autoPark.id]);
+    this.router.navigate(['admin/autopark/edit', autoPark.id]);
   }
 }

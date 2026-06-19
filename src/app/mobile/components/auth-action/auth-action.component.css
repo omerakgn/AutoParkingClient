@@ -1,0 +1,561 @@
+/* ── Variables ────────────────────────────────────────────────────────────── */
+:host {
+  --bee-yellow:       #FFC300;
+  --bee-orange:       #FF6B00;
+  --bee-dark:         #1A1A2E;
+  --bee-surface:      rgba(255, 255, 255, 0.85);
+  --bee-muted:        #6B7280;
+  --bee-border:       rgba(255, 195, 0, 0.25);
+  --bee-error:        #EF4444;
+  --bee-success:      #10B981;
+  --radius-lg:        20px;
+  --radius-md:        14px;
+  --radius-sm:        10px;
+  --shadow-card:      0 32px 80px rgba(0,0,0,0.14), 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* ── Page ─────────────────────────────────────────────────────────────────── */
+.bee-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(145deg, #FF6B00 0%, #FFA500 30%, #FFC300 60%, #FFE066 100%);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Arka plan desen efekti */
+.bee-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255,107,0,0.2) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255,195,0,0.1) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Hareketli blur topları */
+.bee-page::after {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  top: -100px;
+  right: -100px;
+  pointer-events: none;
+  z-index: 0;
+  animation: float 8s ease-in-out infinite;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+.bee-header {
+  padding: 32px 20px 16px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.bee-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bee-logo__app-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  box-shadow:
+    0 4px 16px rgba(0,0,0,0.2),
+    0 0 0 2px rgba(255,255,255,0.4);
+  object-fit: cover;
+}
+
+.bee-logo__text {
+  font-size: 30px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.8px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+/* ── Container ────────────────────────────────────────────────────────────── */
+.bee-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 20px 32px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Card ─────────────────────────────────────────────────────────────────── */
+.bee-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bee-surface);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 44px 40px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-top: none;
+  position: relative;
+  overflow: hidden;
+  animation: card-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.1) both;
+}
+
+/* Kart üst renkli şerit */
+.bee-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--bee-orange), var(--bee-yellow));
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  transition: background 0.4s ease;
+}
+
+.bee-card--success::before {
+  background: linear-gradient(90deg, #059669, var(--bee-success));
+}
+
+.bee-card--error::before {
+  background: linear-gradient(90deg, #DC2626, var(--bee-error));
+}
+
+/* Kart iç parıltı */
+.bee-card::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .bee-card {
+    padding: 36px 24px;
+    border-radius: var(--radius-md);
+  }
+}
+
+/* ── States ───────────────────────────────────────────────────────────────── */
+.bee-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.bee-state__title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--bee-dark);
+  margin: 20px 0 10px;
+  letter-spacing: -0.4px;
+}
+
+.bee-state__desc {
+  font-size: 15px;
+  color: var(--bee-muted);
+  line-height: 1.65;
+  margin: 0;
+  max-width: 320px;
+}
+
+.bee-state--form {
+  align-items: stretch;
+  text-align: center;
+}
+
+.bee-state--form .bee-state__desc {
+  align-self: center;
+  margin-bottom: 28px;
+}
+
+/* ── Icon Circles ─────────────────────────────────────────────────────────── */
+.bee-icon-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Hale efekti */
+.bee-icon-circle::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  opacity: 0.2;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+.bee-icon-circle svg {
+  width: 34px;
+  height: 34px;
+  position: relative;
+  z-index: 1;
+}
+
+.bee-icon-circle--primary {
+  background: linear-gradient(135deg, var(--bee-orange), var(--bee-yellow));
+  box-shadow: 0 10px 28px rgba(255, 107, 0, 0.4), 0 0 0 1px rgba(255,255,255,0.3);
+}
+.bee-icon-circle--primary::after {
+  background: linear-gradient(135deg, var(--bee-orange), var(--bee-yellow));
+}
+
+.bee-icon-circle--success {
+  background: linear-gradient(135deg, #059669, var(--bee-success));
+  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.4), 0 0 0 1px rgba(255,255,255,0.3);
+  animation: bee-pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.bee-icon-circle--success::after {
+  background: linear-gradient(135deg, #059669, var(--bee-success));
+}
+
+.bee-icon-circle--error {
+  background: linear-gradient(135deg, #DC2626, var(--bee-error));
+  box-shadow: 0 10px 28px rgba(239, 68, 68, 0.35), 0 0 0 1px rgba(255,255,255,0.3);
+}
+.bee-icon-circle--error::after {
+  background: linear-gradient(135deg, #DC2626, var(--bee-error));
+}
+
+/* ── Loading Spinner ──────────────────────────────────────────────────────── */
+.bee-spinner {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bee-spinner__ring {
+  position: absolute;
+  inset: 0;
+  border: 3px solid rgba(255, 107, 0, 0.15);
+  border-top-color: var(--bee-orange);
+  border-right-color: var(--bee-yellow);
+  border-radius: 50%;
+  animation: bee-spin 0.9s linear infinite;
+}
+
+.bee-spinner__icon {
+  width: 30px;
+  height: 30px;
+}
+
+/* ── Badge & Hints ────────────────────────────────────────────────────────── */
+.bee-badge {
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, rgba(255,243,204,0.9), rgba(255,232,176,0.9));
+  border: 1px solid rgba(255, 195, 0, 0.5);
+  color: #b33d00;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(255,107,0,0.15);
+}
+
+.bee-hint {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--bee-muted);
+  background: rgba(249, 250, 251, 0.8);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(229, 231, 235, 0.8);
+  line-height: 1.55;
+}
+
+.bee-email-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, rgba(255,243,204,0.9), rgba(255,232,176,0.9));
+  color: #b33d00;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 195, 0, 0.4);
+  word-break: break-all;
+}
+
+/* ── Divider ──────────────────────────────────────────────────────────────── */
+.bee-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,195,0,0.3), transparent);
+  margin: 4px 0 20px;
+  align-self: stretch;
+}
+
+/* ── Form ─────────────────────────────────────────────────────────────────── */
+.bee-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.bee-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.bee-field__label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bee-dark);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.bee-field__input-wrap {
+  position: relative;
+}
+
+.bee-field__input {
+  width: 100%;
+  padding: 13px 46px 13px 16px;
+  border: 1.5px solid rgba(229, 231, 235, 0.8);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  color: var(--bee-dark);
+  background: rgba(250, 250, 250, 0.7);
+  backdrop-filter: blur(4px);
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.bee-field__input::placeholder {
+  color: #B0B7C3;
+}
+
+.bee-field__input:focus {
+  border-color: var(--bee-orange);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.1), 0 2px 8px rgba(255,107,0,0.1);
+}
+
+.bee-field__eye {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: #B0B7C3;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.bee-field__eye svg {
+  width: 18px;
+  height: 18px;
+}
+
+.bee-field__eye:hover {
+  color: var(--bee-orange);
+}
+
+.bee-field__error {
+  font-size: 12px;
+  color: var(--bee-error);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bee-field__error::before {
+  content: '⚠';
+  font-size: 11px;
+}
+
+.bee-field--error .bee-field__input {
+  border-color: var(--bee-error);
+  background: rgba(255, 245, 245, 0.8);
+}
+
+.bee-field--error .bee-field__input:focus {
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+/* ── Password Strength ────────────────────────────────────────────────────── */
+.bee-password-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  color: rgba(229, 231, 235, 0.8);
+  line-height: 1;
+  padding: 2px 0;
+}
+
+.bee-password-hint span {
+  transition: color 0.25s, transform 0.25s;
+}
+
+.bee-password-hint__dot--active {
+  color: var(--bee-orange);
+  transform: scale(1.2);
+}
+
+.bee-password-hint__label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--bee-muted);
+  margin-left: 6px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* ── Button ───────────────────────────────────────────────────────────────── */
+.bee-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--bee-orange) 0%, #FFB700 100%);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow:
+    0 6px 20px rgba(255, 107, 0, 0.45),
+    0 2px 6px rgba(255, 107, 0, 0.3),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin-top: 6px;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Parlama efekti */
+.bee-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.4s ease;
+}
+
+.bee-btn:hover:not(:disabled)::after {
+  left: 150%;
+}
+
+.bee-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 28px rgba(255, 107, 0, 0.5),
+    0 4px 10px rgba(255, 107, 0, 0.3);
+}
+
+.bee-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.35);
+}
+
+.bee-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.bee-btn--loading {
+  pointer-events: none;
+}
+
+.bee-btn__spinner {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: bee-spin 0.7s linear infinite;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+.bee-footer {
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.bee-footer p {
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+/* ── Animations ───────────────────────────────────────────────────────────── */
+@keyframes bee-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bee-pop {
+  0%   { transform: scale(0.4); opacity: 0; }
+  60%  { transform: scale(1.15); }
+  80%  { transform: scale(0.95); }
+  100% { transform: scale(1);    opacity: 1; }
+}
+
+@keyframes card-in {
+  0%   { opacity: 0; transform: translateY(24px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1);    opacity: 0.2; }
+  50%       { transform: scale(1.18); opacity: 0.08; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0)    rotate(0deg); }
+  50%       { transform: translateY(30px) rotate(5deg); }
+}

@@ -503,3 +503,218 @@ input:focus + .theme-slider {
     display: none; /* desktop'ta gizle */
   }
 }
+/* ============================================
+   FANCY DROPDOWN — navbar.component.css'e ekleyin
+   ============================================ */
+
+/* Dropdown menü — genişletilmiş stil */
+.dropdown-menu-fancy {
+  min-width: 260px !important;
+  padding: 0.875rem 0 !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--border-color) !important;
+  background: var(--bg-primary-alpha) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.15), 
+              0 4px 16px rgba(30, 64, 175, 0.08) !important;
+  animation: dropdownFadeIn 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Bölüm başlığı */
+.dropdown-header-item {
+  padding: 0.375rem 1.25rem 0.5rem;
+}
+
+.dropdown-section-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  opacity: 0.7;
+}
+
+/* Ayırıcı çizgi */
+.dropdown-divider-fancy {
+  margin: 0.625rem 1.25rem !important;
+  border-color: var(--border-color) !important;
+  opacity: 0.6;
+}
+
+/* Dropdown item — icon + içerik düzeni */
+.dropdown-menu-fancy .dropdown-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.875rem !important;
+  padding: 0.625rem 1.25rem !important;
+  border-radius: 0 !important;
+  transition: all 0.2s ease !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Sol kenar accent çizgisi */
+.dropdown-menu-fancy .dropdown-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10%;
+  height: 80%;
+  width: 3px;
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+  border-radius: 0 3px 3px 0;
+  opacity: 0;
+  transform: scaleY(0);
+  transition: all 0.2s ease;
+}
+
+/* Gradient overlay — hover'da soldan sağa */
+.dropdown-menu-fancy .dropdown-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(37, 99, 235, 0.08) 0%,
+    transparent 100%
+  );
+  transition: width 0.3s ease;
+  z-index: 0;
+}
+
+.dropdown-menu-fancy .dropdown-item:hover::before {
+  width: 100%;
+}
+
+.dropdown-menu-fancy .dropdown-item:hover::after {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.dropdown-menu-fancy .dropdown-item:hover {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  transform: translateX(4px) !important;
+}
+
+/* Icon kutusu */
+.dropdown-item-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, 
+    rgba(37, 99, 235, 0.12) 0%, 
+    rgba(59, 130, 246, 0.08) 100%
+  );
+  border: 1px solid rgba(37, 99, 235, 0.15);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-color);
+  font-size: 0.875rem;
+  transition: all 0.25s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.dropdown-menu-fancy .dropdown-item:hover .dropdown-item-icon {
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+  border-color: transparent;
+  color: white;
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* Metin bloğu */
+.dropdown-item-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.dropdown-item-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+  transition: color 0.2s ease;
+}
+
+.dropdown-item-desc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  line-height: 1.2;
+  transition: color 0.2s ease;
+}
+
+.dropdown-menu-fancy .dropdown-item:hover .dropdown-item-title {
+  color: var(--accent-color);
+}
+
+/* ============================================
+   MOBİL — dropdown tam genişlik
+   ============================================ */
+
+@media (max-width: 991px) {
+  .dropdown-menu-fancy {
+    min-width: unset !important;
+    width: 100% !important;
+    border-radius: 12px !important;
+    margin-left: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    background: var(--accent-light) !important;
+    animation: none !important;
+  }
+
+  .dropdown-menu-fancy .dropdown-item:hover {
+    transform: translateX(0) !important;
+  }
+
+  .dropdown-item-desc {
+    display: none; /* mobilde desc gizle, sade görünsün */
+  }
+
+  .dropdown-item-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ============================================
+   DARK THEME
+   ============================================ */
+
+.dark-theme .dropdown-menu-fancy {
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4),
+              0 4px 16px rgba(30, 64, 175, 0.15) !important;
+}
+
+.dark-theme .dropdown-item-icon {
+  background: linear-gradient(135deg,
+    rgba(59, 130, 246, 0.15) 0%,
+    rgba(37, 99, 235, 0.1) 100%
+  );
+  border-color: rgba(59, 130, 246, 0.2);
+}

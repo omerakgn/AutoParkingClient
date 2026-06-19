@@ -2,26 +2,24 @@
   <div class="container-fluid">
     
     <!-- Brand -->
-    <a class="navbar-brand" routerLink="" *ngIf="!isWorker()"  (click)="onNavLinkClick()">
-      <h2>BeforePark</h2>
-    </a>
-    <a class="navbar-brand"  *ngIf="isWorker()"  >
-      <i><img src="../../../assets/cardImgBlue.png" style="width: 30px;"></i>
-      <h2>BeforePark Personel Paneli</h2>
-    </a>
-    <!-- ✅ Tema switch mobilde hamburgerin solunda olacak -->
+<a class="navbar-brand brand-main" routerLink="" *ngIf="!isWorker()" (click)="onNavLinkClick()">
+  <i><img src="../../../assets/icon-blue.ico" class="brand-icon" alt="BeforePark"></i>
+  <span class="brand-text">Before<span class="brand-accent">Park</span></span>
+</a>
+
+<a class="navbar-brand brand-worker" *ngIf="isWorker()">
+  <i><img src="../../../assets/icon-blue.ico" class="brand-icon" alt="BeforePark"></i>
+  <span class="brand-text">Before<span class="brand-accent">Park</span> <span class="brand-badge">Personel Paneli</span></span>
+</a>
+
+    <!-- Tema switch mobilde -->
     <div class="theme-switch-mobile d-lg-none">
       <div class="theme-toggle-container">
         <span class="theme-label">
           <i class="fas fa-sun theme-icon" [class.active]="!isDark"></i>
         </span>
         <label class="theme-switch">
-          <input 
-            type="checkbox" 
-            [(ngModel)]="isDark"
-            (change)="onThemeToggle()"
-            aria-label="Koyu tema açık/kapalı"
-          >
+          <input type="checkbox" [(ngModel)]="isDark" (change)="onThemeToggle()" aria-label="Koyu tema açık/kapalı">
           <span class="theme-slider"></span>
         </label>
         <span class="theme-label">
@@ -30,31 +28,24 @@
       </div>
     </div>
 
-    <!-- Hamburger Menu -->
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
-            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" 
+    <!-- Hamburger -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
             aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <!-- Collapse Content -->
     <div class="collapse navbar-collapse" id="navbarSupportedContent" #navbarCollapse>
       <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
 
-        <!-- ✅ Desktop için tema switch -->
+        <!-- Desktop tema switch -->
         <li class="nav-item theme-switch-item d-none d-lg-flex">
-          <!-- Aynı içerik buraya da kalabilir -->
           <div class="theme-toggle-container">
             <span class="theme-label">
               <i class="fas fa-sun theme-icon" [class.active]="!isDark"></i>
             </span>
             <label class="theme-switch">
-              <input 
-                type="checkbox" 
-                [(ngModel)]="isDark"
-                (change)="onThemeToggle()"
-                aria-label="Koyu tema açık/kapalı"
-              >
+              <input type="checkbox" [(ngModel)]="isDark" (change)="onThemeToggle()" aria-label="Koyu tema açık/kapalı">
               <span class="theme-slider"></span>
             </label>
             <span class="theme-label">
@@ -63,60 +54,119 @@
           </div>
         </li>
 
-            <li class="nav-item" *ngIf="isAdmin()" (click)="onNavLinkClick()">
-              <a class="nav-link " routerLink="autopark">
-                <i class="fas fa-parking nav-icon"></i>
-                Otoparklar
+        <!-- KURUMSAL -->
+        <li class="nav-item dropdown" *ngIf="!isWorker()">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-building nav-icon"></i>
+            Kurumsal
+          </a>
+          <ul class="dropdown-menu">
+            <li>
+              <a class="dropdown-item" routerLink="/about" (click)="onNavLinkClick()">
+                <i class="fas fa-info-circle me-2"></i>Hakkımızda
               </a>
             </li>
-                        <li class="nav-item" *ngIf="isAdmin()" (click)="goToAdminSpotsList()">
-              <a class="nav-link " role="button">
-                <i class="fas fa-parking nav-icon"></i>
-                Spotlar
+            <li>
+              <a class="dropdown-item" routerLink="/business-model" (click)="onNavLinkClick()">
+                <i class="fas fa-briefcase me-2"></i>İş Modeli
               </a>
             </li>
+              <li>
+              <a class="dropdown-item" routerLink="/faq" (click)="onNavLinkClick()">
+                <i class="fas fa-briefcase me-2"></i>Sıkça Sorulan Sorular
+              </a>
+            </li>
+          </ul>
+        </li>
 
-            <li class="nav-item" *ngIf="isWorker()" (click)="goToSpotsList()">
-              <a class="nav-link " role="button">
-                <i class="fas fa-parking nav-icon"></i>
-                Spotlar
+        <!-- DESTEK -->
+        <li class="nav-item dropdown" *ngIf="!isWorker()">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-life-ring nav-icon"></i>
+            Destek
+          </a>
+          <ul class="dropdown-menu">
+            <li>
+              <a class="dropdown-item" routerLink="/contact" (click)="onNavLinkClick()">
+                <i class="fas fa-envelope me-2"></i>İletişim
               </a>
             </li>
-            
-            <li class="nav-item dropdown" *ngIf="!authService.isAuthenticated" >
-              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <i class="fas fa-sign-in-alt nav-icon"></i>
-                Giriş Yap
+            <li>
+              <a class="dropdown-item" routerLink="/terms-service" (click)="onNavLinkClick()">
+                <i class="fas fa-shield-alt me-2"></i>Kullanıcı Sözleşmesi
               </a>
-              <ul class="dropdown-menu">
-                <li><a class="dropdown-item" routerLink="login" (click)="onNavLinkClick()">
-                  <i class="fas fa-user me-2"></i>Giriş Yap
-                </a></li>
-                <li><a class="dropdown-item" routerLink="userregister" (click)="onNavLinkClick()">
-                  <i class="fas fa-user-plus me-2"></i>Kayıt Ol
-                </a></li>
-              </ul>
             </li>
-            
-            <li class="nav-item dropdown" *ngIf="authService.isAuthenticated">
-              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <i class="fas fa-user-circle nav-icon"></i>
-                Hesabım 
+            <li>
+              <a class="dropdown-item" routerLink="/eula" (click)="onNavLinkClick()">
+                <i class="fas fa-file-contract me-2"></i>Son Kullanıcı Lisans Sözleşmesi
               </a>
-              <ul class="dropdown-menu">
-                <li><a class="dropdown-item" *ngIf="isAdmin()" routerLink="/userprofile" (click)="onNavLinkClick()">
-                  <i class="fas fa-user-edit me-2"></i>Profil 
-                </a></li>
-                <li><a class="dropdown-item" style="cursor:pointer" (click)="signOut()">
-                  <i class="fas fa-sign-out-alt me-2"></i>Çıkış Yap
-                </a></li>
-              </ul>
             </li>
-         
-        </ul>
-      </div>
+          </ul>
+        </li>
+
+        <!-- Admin linkleri -->
+        <li class="nav-item" *ngIf="isAdmin()" (click)="onNavLinkClick()">
+          <a class="nav-link" routerLink="admin/autopark">
+            <i class="fas fa-parking nav-icon"></i>
+            Otoparklar
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="isAdmin()" (click)="goToAdminSpotsList()">
+          <a class="nav-link" role="button">
+            <i class="fas fa-parking nav-icon"></i>
+            Spotlar
+          </a>
+        </li>
+
+        <!-- Worker linkleri -->
+        <li class="nav-item" *ngIf="isWorker()" (click)="goToSpotsList()">
+          <a class="nav-link" role="button">
+            <i class="fas fa-parking nav-icon"></i>
+            Spotlar
+          </a>
+        </li>
+
+        <!-- GİRİŞ YAP -->
+        <li class="nav-item dropdown" *ngIf="!authService.isAuthenticated">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-sign-in-alt nav-icon"></i>
+            Giriş Yap
+          </a>
+          <ul class="dropdown-menu">
+            <li>
+              <a class="dropdown-item" routerLink="login" (click)="onNavLinkClick()">
+                <i class="fas fa-user me-2"></i>Giriş Yap
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="userregister" (click)="onNavLinkClick()">
+                <i class="fas fa-user-plus me-2"></i>Kayıt Ol
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- HESABIM -->
+        <li class="nav-item dropdown" *ngIf="authService.isAuthenticated">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-user-circle nav-icon"></i>
+            Hesabım
+          </a>
+          <ul class="dropdown-menu">
+            <li>
+              <a class="dropdown-item" *ngIf="isAdmin()" routerLink="/userprofile" (click)="onNavLinkClick()">
+                <i class="fas fa-user-edit me-2"></i>Profil
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" style="cursor:pointer" (click)="signOut()">
+                <i class="fas fa-sign-out-alt me-2"></i>Çıkış Yap
+              </a>
+            </li>
+          </ul>
+        </li>
+
+      </ul>
     </div>
+  </div>
 </nav>
-
-
-
